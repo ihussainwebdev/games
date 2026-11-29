@@ -146,6 +146,11 @@
           <div class="text-[8px] md:text-[10px] font-semibold uppercase tracking-widest text-slate-400 leading-none mb-0.5">Distance</div>
           <div id="hud-distance" class="font-mono-num text-xs md:text-xl font-bold text-slate-200 leading-none">0.00 <span class="text-[10px] md:text-xs font-normal text-slate-400">km</span></div>
         </div>
+        <!-- Wireless Phone Controller Live Badge -->
+        <div id="hud-remote-badge" class="hidden items-center gap-1.5 pl-2 border-l border-white/10">
+          <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+          <span class="font-mono-num text-[9px] md:text-[11px] font-bold text-emerald-300 uppercase">PHONE LINKED</span>
+        </div>
       </div>
 
       <!-- Borderless Minimalist Car Audio Icons (Speaker Toggle + < || >) -->
@@ -205,7 +210,7 @@
 
     <!-- Right Controls: Compact Icon Pills on Mobile, Labeled Buttons on Desktop -->
     <div class="glass-hud rounded-xl md:rounded-2xl p-1 md:px-3 md:py-2 flex items-center gap-1 md:gap-2 pointer-events-auto">
-      <!-- Desktop-only Horn button (Mobile uses dedicated thumb-zone Horn near right pedals) -->
+      <!-- Desktop-only Horn button -->
       <button id="btn-horn" type="button" title="Horn + Dipper Flash (H)"
         class="hidden md:flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-amber-500/15 hover:bg-amber-500/25 border border-amber-400/35 text-xs font-semibold text-amber-200 transition cursor-pointer">
         <svg class="w-4 h-4 text-amber-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
@@ -243,7 +248,7 @@
         </svg>
       </button>
 
-      <button id="btn-settings" type="button" title="Settings & MP3 Playlist (ESC)"
+      <button id="btn-settings" type="button" title="Settings, Remote Controller & MP3 Playlist (ESC)"
         class="w-8 h-8 md:w-auto md:h-auto flex items-center justify-center md:p-1.5 rounded-lg md:rounded-xl bg-white/5 hover:bg-white/15 border border-white/10 text-slate-200 hover:text-sky-300 transition cursor-pointer active:scale-90">
         <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
           <circle cx="12" cy="12" r="3"/>
@@ -253,7 +258,7 @@
     </div>
   </div>
 
-  <!-- Minimal Digital Speed / Gear Pill (Desktop Only — Mobile uses live 3D BMW Dashboard Cluster) -->
+  <!-- Minimal Digital Speed / Gear Pill (Desktop Only) -->
   <div id="hud-speed-pill" class="fixed bottom-3 left-1/2 -translate-x-1/2 z-20 pointer-events-none hidden md:flex items-center gap-3 glass-hud rounded-full px-4 py-1.5">
     <span id="hud-gear" class="font-mono-num text-xs font-extrabold px-2 py-0.5 rounded-full bg-sky-500/20 text-sky-300 border border-sky-400/30">D1</span>
     <span id="hud-speed" class="font-mono-num text-lg font-extrabold text-white">0</span>
@@ -261,14 +266,13 @@
     <span id="hud-oncoming-warn" class="hidden font-mono-num text-[10px] font-bold uppercase tracking-wider text-amber-300 bg-amber-500/15 border border-amber-400/30 px-2 py-0.5 rounded-full">ONCOMING LANE</span>
   </div>
 
-  <!-- Mobile Oncoming Lane Pill (Compact, only appears when driving in wrong-way lane) -->
+  <!-- Mobile Oncoming Lane Pill -->
   <div id="mobile-oncoming-pill" class="fixed bottom-2.5 left-1/2 -translate-x-1/2 z-20 pointer-events-none md:hidden hidden">
     <span class="font-mono-num text-[9px] font-bold uppercase tracking-wider text-amber-300 bg-amber-500/20 border border-amber-400/40 px-2.5 py-0.5 rounded-full backdrop-blur-sm">ONCOMING</span>
   </div>
 
-  <!-- Standard Mobile Racing Touch Controls (Ergonomic Thumb Zones, Low Visual Footprint) -->
+  <!-- Standard Mobile Racing Touch Controls -->
   <div id="mobile-controls" class="fixed safe-bottom-controls z-20 flex items-end justify-between pointer-events-none hidden">
-    <!-- Left Thumb Zone: Compact Steer Left / Right (48x48px standard arcade touch size) -->
     <div class="flex items-center gap-2 pointer-events-auto">
       <button id="touch-left" type="button" aria-label="Steer Left"
         class="touch-btn w-12 h-12 rounded-xl flex items-center justify-center text-white/90">
@@ -284,9 +288,7 @@
       </button>
     </div>
 
-    <!-- Right Thumb Zone: Compact Horn + Slim Brake & Tall Gas Pedals -->
     <div class="flex items-end gap-2 pointer-events-auto">
-      <!-- Compact Circular Horn Button in Natural Right-Thumb Arc -->
       <button id="touch-horn" type="button" aria-label="Horn and Flash"
         class="touch-btn touch-btn-horn w-9 h-9 rounded-full flex items-center justify-center text-amber-300/90 mb-0.5">
         <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
@@ -295,7 +297,6 @@
         </svg>
       </button>
 
-      <!-- Slim Ergonomic Brake Pedal (46x48px) -->
       <button id="touch-brake" type="button" aria-label="Brake"
         class="touch-btn touch-btn-brake w-[46px] h-12 rounded-xl flex items-center justify-center text-rose-400/95">
         <svg class="w-6 h-6" viewBox="0 0 36 36" fill="none">
@@ -307,7 +308,6 @@
         </svg>
       </button>
 
-      <!-- Slim Tall Accelerator / Gas Pedal (46x60px) -->
       <button id="touch-gas" type="button" aria-label="Accelerate"
         class="touch-btn w-[46px] h-[60px] rounded-xl flex items-center justify-center text-sky-300/95">
         <svg class="w-6 h-8" viewBox="0 0 36 44" fill="none">
@@ -336,10 +336,21 @@
         Pitch-black wet highway with zero streetlights. Navigate solely by your beam cone, oncoming headlights, and glowing tail-lamps.
       </p>
 
-      <button id="btn-start" type="button"
-        class="w-full py-3.5 px-6 rounded-2xl bg-gradient-to-r from-sky-500 to-blue-600 hover:from-sky-400 hover:to-blue-500 text-white font-bold text-sm sm:text-base tracking-wide shadow-lg shadow-sky-500/25 transition transform active:scale-[0.98] cursor-pointer">
-        START ENGINE
-      </button>
+      <div class="flex flex-col gap-2.5">
+        <button id="btn-start" type="button"
+          class="w-full py-3.5 px-6 rounded-2xl bg-gradient-to-r from-sky-500 to-blue-600 hover:from-sky-400 hover:to-blue-500 text-white font-bold text-sm sm:text-base tracking-wide shadow-lg shadow-sky-500/25 transition transform active:scale-[0.98] cursor-pointer">
+          START ENGINE
+        </button>
+
+        <button id="btn-start-connect-phone" type="button"
+          class="w-full py-2.5 px-4 rounded-2xl bg-white/5 hover:bg-white/10 border border-white/15 text-sky-300 font-bold text-xs tracking-wide transition flex items-center justify-center gap-2 cursor-pointer">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="5" y="2" width="14" height="20" rx="2" ry="2"/>
+            <line x1="12" y1="18" x2="12.01" y2="18" stroke-width="2.5" stroke-linecap="round"/>
+          </svg>
+          <span>PHONE REMOTE / CONNECT CODE</span>
+        </button>
+      </div>
 
       <div class="mt-4 pt-3.5 border-t border-white/10 grid grid-cols-2 gap-2 text-[11px] text-slate-400 text-left">
         <div><span class="text-slate-200 font-semibold">W / S</span> — Gas &amp; Brake</div>
@@ -347,7 +358,7 @@
         <div><span class="text-slate-200 font-semibold">F</span> — Lights (OFF / LOW / HIGH)</div>
         <div><span class="text-slate-200 font-semibold">H</span> — Dual Horn + Flash</div>
         <div><span class="text-slate-200 font-semibold">V</span> — Wiper Speed</div>
-        <div><span class="text-slate-200 font-semibold">Lanes 1–2</span> — Oncoming Traffic</div>
+        <div><span class="text-slate-200 font-semibold">ESC</span> — Phone Link &amp; Settings</div>
       </div>
     </div>
   </div>
@@ -382,13 +393,13 @@
     </div>
   </div>
 
-  <!-- Settings & Custom MP3 Playlist Pause Modal -->
+  <!-- Settings, Wireless Phone Controller & MP3 Playlist Modal -->
   <div id="overlay-settings" class="fixed inset-0 z-40 hidden items-center justify-center bg-slate-950/80 backdrop-blur-md p-4">
     <div class="glass-hud max-w-md w-full rounded-3xl p-5 sm:p-7 border border-white/15 flex flex-col gap-4 max-h-[92vh] overflow-y-auto">
       <div class="flex items-center justify-between">
         <div>
           <div class="text-[10px] font-bold uppercase tracking-widest text-sky-400">Game Paused</div>
-          <h2 class="text-xl sm:text-2xl font-extrabold text-white tracking-tight">Settings &amp; Car Audio</h2>
+          <h2 class="text-xl sm:text-2xl font-extrabold text-white tracking-tight">Settings &amp; Remote</h2>
         </div>
         <button id="btn-settings-close" type="button" aria-label="Close Settings"
           class="p-2 rounded-xl bg-white/5 hover:bg-white/15 border border-white/10 text-slate-300 hover:text-white transition cursor-pointer">
@@ -409,6 +420,84 @@
           class="py-3 px-4 rounded-2xl bg-white/10 hover:bg-white/15 border border-white/15 text-slate-100 font-bold text-xs sm:text-sm tracking-wide transition transform active:scale-[0.98] cursor-pointer">
           RESTART
         </button>
+      </div>
+
+      <!-- Wireless Mobile Steering Controller (Share Code / Add Code) -->
+      <div class="border-t border-white/10 pt-3.5 flex flex-col gap-2.5">
+        <div class="flex items-center justify-between gap-2">
+          <div class="flex items-center gap-2">
+            <svg class="w-4 h-4 text-sky-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+              <rect x="5" y="2" width="14" height="20" rx="2" ry="2"/>
+              <line x1="12" y1="18" x2="12.01" y2="18" stroke-width="2.5" stroke-linecap="round"/>
+            </svg>
+            <span class="text-xs font-bold text-slate-200">Mobile Remote Steering</span>
+          </div>
+          <span id="peer-status-badge" class="font-mono-num text-[10px] font-bold px-2 py-0.5 rounded-full bg-amber-500/15 text-amber-300 border border-amber-400/30">
+            GENERATING...
+          </span>
+        </div>
+
+        <!-- Tabs: Share Code (PC Host) vs Add Code (Mobile Controller) -->
+        <div class="grid grid-cols-2 gap-1.5 bg-slate-950/70 p-1 rounded-xl border border-white/10">
+          <button id="tab-share-code" type="button"
+            class="py-1.5 px-2.5 rounded-lg bg-sky-500/25 border border-sky-400/50 text-sky-200 font-bold text-xs tracking-wide transition cursor-pointer">
+            SHARE CODE (PC)
+          </button>
+          <button id="tab-add-code" type="button"
+            class="py-1.5 px-2.5 rounded-lg bg-transparent border border-transparent text-slate-400 hover:text-slate-200 font-bold text-xs tracking-wide transition cursor-pointer">
+            ADD CODE (PHONE)
+          </button>
+        </div>
+
+        <!-- Panel 1: Share Code (Unique 4-Digit Code per Browser Session) -->
+        <div id="panel-share-code" class="bg-white/5 border border-white/10 rounded-2xl p-3 flex flex-col gap-2">
+          <div class="text-[11px] text-slate-400 leading-snug">
+            Open this same site on your phone, tap <span class="text-slate-200 font-semibold">Settings &rarr; Add Code</span>, and enter this unique code:
+          </div>
+          <div class="flex items-center justify-between gap-2 bg-slate-950/80 border border-sky-400/30 rounded-xl px-3.5 py-2.5">
+            <div>
+              <div class="text-[9px] font-bold uppercase tracking-widest text-slate-400">Your Unique Room Code</div>
+              <div id="host-room-code" class="font-mono-num text-2xl sm:text-3xl font-extrabold tracking-[0.25em] text-sky-300">
+                ----
+              </div>
+            </div>
+            <div class="flex items-center gap-1.5">
+              <button id="btn-copy-code" type="button" title="Copy Code"
+                class="px-2.5 py-2 rounded-xl bg-sky-500/20 hover:bg-sky-500/30 border border-sky-400/40 text-sky-200 text-xs font-bold transition cursor-pointer">
+                COPY
+              </button>
+              <button id="btn-regen-code" type="button" title="Generate New Code"
+                class="p-2 rounded-xl bg-white/5 hover:bg-white/15 border border-white/10 text-slate-300 hover:text-white transition cursor-pointer">
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                  <polyline points="23 4 23 10 17 10"/>
+                  <path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/>
+                </svg>
+              </button>
+            </div>
+          </div>
+          <div id="host-conn-info" class="text-[11px] font-medium text-slate-400 flex items-center gap-1.5">
+            <span class="w-2 h-2 rounded-full bg-slate-500"></span>
+            <span>Waiting for mobile controller to connect...</span>
+          </div>
+        </div>
+
+        <!-- Panel 2: Add Code (Connect Mobile as Steering Wheel + Pedals + Horn) -->
+        <div id="panel-add-code" class="hidden bg-white/5 border border-white/10 rounded-2xl p-3 flex-col gap-2.5">
+          <div class="text-[11px] text-slate-400 leading-snug">
+            Enter the 4-digit code shown on your PC / Laptop screen to turn this phone into a wireless steering wheel:
+          </div>
+          <div class="flex items-center gap-2">
+            <input id="input-join-code" type="text" inputmode="numeric" maxlength="4" placeholder="1234"
+              class="w-full font-mono-num text-center text-xl font-extrabold tracking-[0.3em] bg-slate-950/90 border border-white/20 focus:border-sky-400 rounded-xl py-2 px-3 text-white outline-none" />
+            <button id="btn-connect-code" type="button"
+              class="px-4 py-2.5 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-600 hover:from-emerald-400 hover:to-teal-500 text-white font-bold text-xs tracking-wider uppercase shadow-lg shadow-emerald-500/20 transition cursor-pointer shrink-0">
+              CONNECT
+            </button>
+          </div>
+          <div id="join-conn-status" class="text-[11px] text-slate-400">
+            Ready to pair with PC host.
+          </div>
+        </div>
       </div>
 
       <!-- Graphics Quality -->
@@ -509,6 +598,116 @@
     </div>
   </div>
 
+  <!-- Dedicated Wireless Mobile Steering Wheel & Pedals Controller View (Shown on Phone when Connected) -->
+  <div id="remote-controller-ui" class="fixed inset-0 z-50 hidden flex-col justify-between bg-[#050811] p-3 sm:p-5 select-none">
+    <!-- Top Remote Status Bar -->
+    <div class="flex items-center justify-between gap-2 glass-hud rounded-2xl px-3.5 py-2">
+      <div class="flex items-center gap-2">
+        <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse"></span>
+        <span class="font-mono-num text-xs font-extrabold text-emerald-300 tracking-wider">CONNECTED TO PC</span>
+        <span id="remote-code-display" class="font-mono-num text-xs font-bold px-2 py-0.5 rounded bg-white/10 text-slate-200">#----</span>
+      </div>
+
+      <!-- Live Telemetry Mirrored from PC -->
+      <div class="flex items-center gap-3">
+        <div class="text-center">
+          <span id="remote-telemetry-speed" class="font-mono-num text-base sm:text-lg font-extrabold text-white">0</span>
+          <span class="text-[10px] text-slate-400 font-semibold ml-0.5">KM/H</span>
+        </div>
+        <span id="remote-telemetry-gear" class="font-mono-num text-xs font-extrabold px-2 py-0.5 rounded bg-sky-500/20 text-sky-300 border border-sky-400/30">P</span>
+      </div>
+
+      <!-- Quick Utility Toggles & Disconnect -->
+      <div class="flex items-center gap-1.5">
+        <button id="remote-btn-lights" type="button" title="Toggle Headlights"
+          class="px-2.5 py-1.5 rounded-xl bg-sky-500/15 active:bg-sky-500/35 border border-sky-400/35 text-sky-200 text-xs font-bold cursor-pointer">
+          BEAM
+        </button>
+        <button id="remote-btn-wipers" type="button" title="Toggle Wipers"
+          class="px-2.5 py-1.5 rounded-xl bg-emerald-500/15 active:bg-emerald-500/35 border border-emerald-400/35 text-emerald-200 text-xs font-bold cursor-pointer">
+          WIPER
+        </button>
+        <button id="remote-btn-gyro" type="button" title="Toggle Phone Tilt Steering"
+          class="px-2.5 py-1.5 rounded-xl bg-white/10 active:bg-white/20 border border-white/15 text-slate-200 text-xs font-bold cursor-pointer">
+          TILT: OFF
+        </button>
+        <button id="remote-btn-disconnect" type="button"
+          class="px-2.5 py-1.5 rounded-xl bg-rose-500/20 active:bg-rose-500/40 border border-rose-400/40 text-rose-200 text-xs font-bold cursor-pointer">
+          EXIT
+        </button>
+      </div>
+    </div>
+
+    <!-- Main Cockpit Controller Deck: Left Steering Wheel + Center Horn + Right Brake & Gas -->
+    <div class="flex-1 flex items-center justify-between gap-4 py-2 px-1 sm:px-4">
+      <!-- Left Side: Interactive Rotary Steering Wheel -->
+      <div class="flex flex-col items-center justify-center">
+        <div id="remote-wheel-zone" class="relative w-44 h-44 sm:w-56 sm:h-56 rounded-full flex items-center justify-center touch-none cursor-grab active:cursor-grabbing">
+          <svg id="remote-wheel-svg" class="w-full h-full drop-shadow-[0_10px_28px_rgba(0,0,0,0.85)] transition-transform duration-75" viewBox="0 0 220 220">
+            <!-- Outer Leather Rim -->
+            <circle cx="110" cy="110" r="94" fill="none" stroke="#181b22" stroke-width="22"/>
+            <circle cx="110" cy="110" r="94" fill="none" stroke="#334155" stroke-width="2"/>
+            <!-- Red 12-o'clock Racing Center Stripe -->
+            <rect x="105" y="6" width="10" height="20" rx="3" fill="#ef4444"/>
+            <!-- Spokes -->
+            <path d="M24 110 H82 M138 110 H196 M110 138 V196" stroke="#1e222b" stroke-width="18" stroke-linecap="round"/>
+            <path d="M32 110 H78 M142 110 H188" stroke="#94a3b8" stroke-width="3" stroke-linecap="round"/>
+            <!-- Center Airbag Hub -->
+            <circle cx="110" cy="110" r="34" fill="#0f172a" stroke="#38bdf8" stroke-width="2.5"/>
+            <circle cx="110" cy="110" r="14" fill="#1d4ed8"/>
+            <path d="M110 96 V124 M96 110 H124" stroke="#ffffff" stroke-width="2"/>
+          </svg>
+        </div>
+        <div class="font-mono-num text-[10px] text-slate-400 mt-1 tracking-wider uppercase">
+          Drag Wheel or Enable Tilt
+        </div>
+      </div>
+
+      <!-- Center: Big Dual-Tone Horn + Dipper Flash Pad -->
+      <div class="flex flex-col items-center justify-center gap-3">
+        <button id="remote-btn-horn" type="button"
+          class="w-20 h-20 sm:w-24 sm:h-24 rounded-full bg-amber-500/20 active:bg-amber-500/45 border-2 border-amber-400/55 flex flex-col items-center justify-center text-amber-300 shadow-lg shadow-amber-500/15 transition transform active:scale-90 cursor-pointer">
+          <svg class="w-8 h-8 mb-1" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <path d="M11 5L6 9H2v6h4l5 4V5z"/>
+            <path d="M15.54 8.46a5 5 0 0 1 0 7.07"/>
+            <path d="M19.07 4.93a10 10 0 0 1 0 14.14"/>
+          </svg>
+          <span class="font-mono-num text-[10px] font-extrabold tracking-wider">HORN</span>
+        </button>
+
+        <button id="remote-btn-start-engine" type="button"
+          class="px-3.5 py-2 rounded-xl bg-sky-500/20 active:bg-sky-500/40 border border-sky-400/45 text-sky-200 font-mono-num text-[10px] font-bold tracking-wider uppercase cursor-pointer">
+          START / RETRY
+        </button>
+      </div>
+
+      <!-- Right Side: Ergonomic Brake & Accelerator Pedals -->
+      <div class="flex items-end gap-3 sm:gap-4">
+        <button id="remote-btn-brake" type="button"
+          class="w-20 h-36 sm:w-24 sm:h-44 rounded-2xl bg-rose-500/20 active:bg-rose-500/45 border-2 border-rose-400/55 flex flex-col items-center justify-center text-rose-300 shadow-lg shadow-rose-500/15 transition transform active:scale-95 cursor-pointer">
+          <svg class="w-9 h-9 mb-2" viewBox="0 0 36 36" fill="none">
+            <rect x="6" y="8" width="24" height="17" rx="4" fill="currentColor" fill-opacity="0.25" stroke="currentColor" stroke-width="2.2"/>
+            <line x1="12" y1="12.5" x2="12" y2="20.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+            <line x1="18" y1="12.5" x2="18" y2="20.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+            <line x1="24" y1="12.5" x2="24" y2="20.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+          <span class="font-mono-num text-xs font-extrabold tracking-wider">BRAKE</span>
+        </button>
+
+        <button id="remote-btn-gas" type="button"
+          class="w-20 h-44 sm:w-24 sm:h-52 rounded-2xl bg-sky-500/20 active:bg-sky-500/45 border-2 border-sky-400/60 flex flex-col items-center justify-center text-sky-200 shadow-lg shadow-sky-500/20 transition transform active:scale-95 cursor-pointer">
+          <svg class="w-9 h-11 mb-2" viewBox="0 0 36 44" fill="none">
+            <path d="M12 5C12 3.34315 13.3431 2 15 2H21C22.6569 2 24 3.34315 24 5L26 32C26 33.6569 24.6569 35 23 35H13C11.3431 35 10 33.6569 10 32L12 5Z" fill="currentColor" fill-opacity="0.25" stroke="currentColor" stroke-width="2.2"/>
+            <line x1="15" y1="10" x2="21" y2="10" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+            <line x1="14.5" y1="17" x2="21.5" y2="17" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+            <line x1="14" y1="24" x2="22" y2="24" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+          <span class="font-mono-num text-xs font-extrabold tracking-wider">RACE</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
   <!-- Mobile Portrait Orientation Blocker Overlay -->
   <div id="portrait-blocker" class="fixed inset-0 z-50 hidden flex-col items-center justify-center bg-[#020306]/95 backdrop-blur-xl p-6 text-center">
     <div class="glass-hud max-w-sm w-full rounded-3xl p-8 flex flex-col items-center border border-sky-400/25">
@@ -524,12 +723,21 @@
       <p class="text-xs sm:text-sm text-slate-400 leading-relaxed mb-6">
         Turn your phone sideways for full-screen cockpit visibility and responsive touch pedals.
       </p>
-      <button id="btn-force-landscape" type="button"
-        class="w-full py-3 px-5 rounded-2xl bg-sky-500/20 hover:bg-sky-500/30 border border-sky-400/40 text-sky-300 text-xs font-bold uppercase tracking-wider transition cursor-pointer">
-        ENTER FULLSCREEN LANDSCAPE
-      </button>
+      <div class="w-full flex flex-col gap-2.5">
+        <button id="btn-force-landscape" type="button"
+          class="w-full py-3 px-5 rounded-2xl bg-sky-500/20 hover:bg-sky-500/30 border border-sky-400/40 text-sky-300 text-xs font-bold uppercase tracking-wider transition cursor-pointer">
+          ENTER FULLSCREEN LANDSCAPE
+        </button>
+        <button id="btn-portrait-add-code" type="button"
+          class="w-full py-3 px-5 rounded-2xl bg-emerald-500/20 hover:bg-emerald-500/30 border border-emerald-400/40 text-emerald-300 text-xs font-bold uppercase tracking-wider transition cursor-pointer">
+          CONNECT AS PHONE CONTROLLER (ADD CODE)
+        </button>
+      </div>
     </div>
   </div>
+
+  <!-- PeerJS (WebRTC Browser-to-Browser Direct Connection for Mobile Controller) -->
+  <script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
 
   <!-- Three.js r128 with automatic backup CDN -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
@@ -1022,6 +1230,12 @@
           left: false,
           right: false,
           brake: false
+        },
+        remoteInput: {
+          active: false,
+          steer: 0,   // continuous -1.0 to +1.0 from mobile wheel or gyroscope
+          gas: false,
+          brake: false
         }
       };
 
@@ -1029,6 +1243,7 @@
         hudScore: document.getElementById('hud-score'),
         hudCombo: document.getElementById('hud-combo'),
         hudDistance: document.getElementById('hud-distance'),
+        hudRemoteBadge: document.getElementById('hud-remote-badge'),
         hudGear: document.getElementById('hud-gear'),
         hudSpeed: document.getElementById('hud-speed'),
         hudOncomingWarn: document.getElementById('hud-oncoming-warn'),
@@ -1122,8 +1337,8 @@
       // CAR STEREO MP3 PLAYLIST ENGINE (INDEXEDDB PERSISTENCE + AUTO-ADVANCE)
       // =========================================================================
       const mp3State = {
-        savedTracks: [],    // [{ id, name, blob }]
-        draftTracks: [],    // working copy inside settings modal
+        savedTracks: [],
+        draftTracks: [],
         audioOn: false,
         trackPaused: false,
         currentIndex: 0,
@@ -1246,7 +1461,6 @@
         mp3State.player.play().catch(() => {});
       }
 
-      // Automatically move to next track, and loop from last back to first (or loop single track)
       mp3State.player.addEventListener('ended', () => {
         if (!mp3State.audioOn || !mp3State.savedTracks.length) return;
         const nextIdx = (mp3State.currentIndex + 1) % mp3State.savedTracks.length;
@@ -1301,7 +1515,6 @@
         });
       }
 
-      // Load saved MP3 tracks on startup
       Mp3Store.loadAll().then((tracks) => {
         mp3State.savedTracks = tracks;
         mp3State.draftTracks = tracks.map((t) => ({ ...t }));
@@ -1319,6 +1532,447 @@
       }
 
       // =========================================================================
+      // WIRELESS MOBILE CONTROLLER (PEERJS WEBRTC — UNIQUE CODE PER BROWSER)
+      // =========================================================================
+      const remoteLink = {
+        peer: null,
+        conn: null,
+        hostCode: '',
+        isControllerMode: false,
+        wheelAngle: 0,
+        wheelDragging: false,
+        gyroEnabled: false,
+        touchSteer: 0,
+        gyroSteer: 0,
+        gas: false,
+        brake: false,
+        horn: false,
+        lastTelemetryTime: 0
+      };
+
+      const remoteDom = {
+        tabShare: document.getElementById('tab-share-code'),
+        tabAdd: document.getElementById('tab-add-code'),
+        panelShare: document.getElementById('panel-share-code'),
+        panelAdd: document.getElementById('panel-add-code'),
+        hostCodeText: document.getElementById('host-room-code'),
+        hostConnInfo: document.getElementById('host-conn-info'),
+        peerStatusBadge: document.getElementById('peer-status-badge'),
+        btnCopyCode: document.getElementById('btn-copy-code'),
+        btnRegenCode: document.getElementById('btn-regen-code'),
+        inputJoinCode: document.getElementById('input-join-code'),
+        btnConnectCode: document.getElementById('btn-connect-code'),
+        joinStatus: document.getElementById('join-conn-status'),
+        controllerUi: document.getElementById('remote-controller-ui'),
+        codeDisplay: document.getElementById('remote-code-display'),
+        telSpeed: document.getElementById('remote-telemetry-speed'),
+        telGear: document.getElementById('remote-telemetry-gear'),
+        wheelZone: document.getElementById('remote-wheel-zone'),
+        wheelSvg: document.getElementById('remote-wheel-svg'),
+        btnGyro: document.getElementById('remote-btn-gyro')
+      };
+
+      function generateUniqueFourDigitCode() {
+        const array = new Uint32Array(1);
+        if (window.crypto && window.crypto.getRandomValues) {
+          window.crypto.getRandomValues(array);
+          return String(1000 + (array[0] % 9000));
+        }
+        return String(Math.floor(1000 + Math.random() * 9000));
+      }
+
+      function switchRemoteTab(tabName) {
+        const isShare = tabName === 'share';
+        remoteDom.tabShare.classList.toggle('bg-sky-500/25', isShare);
+        remoteDom.tabShare.classList.toggle('border-sky-400/50', isShare);
+        remoteDom.tabShare.classList.toggle('text-sky-200', isShare);
+        remoteDom.tabShare.classList.toggle('bg-transparent', !isShare);
+        remoteDom.tabShare.classList.toggle('border-transparent', !isShare);
+        remoteDom.tabShare.classList.toggle('text-slate-400', !isShare);
+
+        remoteDom.tabAdd.classList.toggle('bg-emerald-500/25', !isShare);
+        remoteDom.tabAdd.classList.toggle('border-emerald-400/50', !isShare);
+        remoteDom.tabAdd.classList.toggle('text-emerald-200', !isShare);
+        remoteDom.tabAdd.classList.toggle('bg-transparent', isShare);
+        remoteDom.tabAdd.classList.toggle('border-transparent', isShare);
+        remoteDom.tabAdd.classList.toggle('text-slate-400', isShare);
+
+        remoteDom.panelShare.classList.toggle('hidden', !isShare);
+        remoteDom.panelShare.classList.toggle('flex', isShare);
+        remoteDom.panelAdd.classList.toggle('hidden', isShare);
+        remoteDom.panelAdd.classList.toggle('flex', !isShare);
+      }
+
+      remoteDom.tabShare.addEventListener('click', () => switchRemoteTab('share'));
+      remoteDom.tabAdd.addEventListener('click', () => switchRemoteTab('add'));
+
+      function updateHostStatusUi(statusText, badgeText, badgeType) {
+        remoteDom.peerStatusBadge.textContent = badgeText;
+        remoteDom.peerStatusBadge.classList.remove(
+          'bg-amber-500/15', 'text-amber-300', 'border-amber-400/30',
+          'bg-sky-500/15', 'text-sky-300', 'border-sky-400/30',
+          'bg-emerald-500/15', 'text-emerald-300', 'border-emerald-400/30',
+          'bg-rose-500/15', 'text-rose-300', 'border-rose-400/30'
+        );
+        if (badgeType === 'connected') {
+          remoteDom.peerStatusBadge.classList.add('bg-emerald-500/15', 'text-emerald-300', 'border-emerald-400/30');
+          remoteDom.hostConnInfo.innerHTML = `<span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span><span class="text-emerald-300 font-semibold">${statusText}</span>`;
+        } else if (badgeType === 'ready') {
+          remoteDom.peerStatusBadge.classList.add('bg-sky-500/15', 'text-sky-300', 'border-sky-400/30');
+          remoteDom.hostConnInfo.innerHTML = `<span class="w-2 h-2 rounded-full bg-sky-400 animate-pulse"></span><span>${statusText}</span>`;
+        } else if (badgeType === 'error') {
+          remoteDom.peerStatusBadge.classList.add('bg-rose-500/15', 'text-rose-300', 'border-rose-400/30');
+          remoteDom.hostConnInfo.innerHTML = `<span class="w-2 h-2 rounded-full bg-rose-400"></span><span class="text-rose-300">${statusText}</span>`;
+        } else {
+          remoteDom.peerStatusBadge.classList.add('bg-amber-500/15', 'text-amber-300', 'border-amber-400/30');
+          remoteDom.hostConnInfo.innerHTML = `<span class="w-2 h-2 rounded-full bg-amber-400 animate-pulse"></span><span>${statusText}</span>`;
+        }
+      }
+
+      function initHostPeer(retriesLeft = 4) {
+        if (typeof Peer === 'undefined') {
+          updateHostStatusUi('PeerJS CDN unavailable (check internet)', 'OFFLINE', 'error');
+          return;
+        }
+        if (remoteLink.peer) {
+          try { remoteLink.peer.destroy(); } catch (e) {}
+          remoteLink.peer = null;
+        }
+
+        const code = generateUniqueFourDigitCode();
+        remoteLink.hostCode = code;
+        remoteDom.hostCodeText.textContent = code;
+        updateHostStatusUi('Generating unique room code...', 'CONNECTING', 'wait');
+
+        const peerId = `drd-highway-host-${code}`;
+        const peer = new Peer(peerId, { debug: 0 });
+        remoteLink.peer = peer;
+
+        peer.on('open', () => {
+          updateHostStatusUi('Waiting for mobile controller to connect...', 'READY', 'ready');
+        });
+
+        peer.on('connection', (conn) => {
+          if (remoteLink.conn && remoteLink.conn.open) {
+            try { remoteLink.conn.close(); } catch (e) {}
+          }
+          remoteLink.conn = conn;
+
+          conn.on('open', () => {
+            state.remoteInput.active = true;
+            ui.hudRemoteBadge.classList.remove('hidden');
+            ui.hudRemoteBadge.classList.add('flex');
+            updateHostStatusUi('Mobile controller paired & active!', 'LINKED', 'connected');
+            showToast('PHONE CONTROLLER CONNECTED!', 'text-emerald-300 border-emerald-400/50');
+            if (state.pausedBySettings) {
+              closeSettingsModal();
+            }
+            if (state.mode === 'START') {
+              startGame();
+            }
+          });
+
+          conn.on('data', (msg) => {
+            if (!msg || typeof msg !== 'object') return;
+            if (msg.type === 'ctrl') {
+              state.remoteInput.active = true;
+              state.remoteInput.steer = Math.max(-1, Math.min(1, Number(msg.steer) || 0));
+              state.remoteInput.gas = Boolean(msg.gas);
+              state.remoteInput.brake = Boolean(msg.brake);
+              triggerHorn(Boolean(msg.horn));
+            } else if (msg.type === 'action') {
+              if (msg.cmd === 'lights') cycleHeadlights();
+              else if (msg.cmd === 'wipers') cycleWiperMode();
+              else if (msg.cmd === 'start' && (state.mode === 'START' || state.mode === 'CRASHED')) {
+                startGame();
+              }
+            }
+          });
+
+          const onDisconnect = () => {
+            state.remoteInput.active = false;
+            state.remoteInput.steer = 0;
+            state.remoteInput.gas = false;
+            state.remoteInput.brake = false;
+            triggerHorn(false);
+            ui.hudRemoteBadge.classList.add('hidden');
+            ui.hudRemoteBadge.classList.remove('flex');
+            updateHostStatusUi('Phone disconnected. Waiting for code...', 'READY', 'ready');
+            showToast('PHONE CONTROLLER DISCONNECTED', 'text-amber-300 border-amber-400/40');
+          };
+
+          conn.on('close', onDisconnect);
+          conn.on('error', onDisconnect);
+        });
+
+        peer.on('error', (err) => {
+          if (err && err.type === 'unavailable-id' && retriesLeft > 0) {
+            initHostPeer(retriesLeft - 1);
+          } else {
+            updateHostStatusUi('Could not register code. Tap refresh.', 'ERROR', 'error');
+          }
+        });
+      }
+
+      remoteDom.btnCopyCode.addEventListener('click', () => {
+        if (!remoteLink.hostCode) return;
+        const temp = document.createElement('textarea');
+        temp.value = remoteLink.hostCode;
+        document.body.appendChild(temp);
+        temp.select();
+        try { document.execCommand('copy'); } catch (e) {}
+        document.body.removeChild(temp);
+        showToast(`CODE ${remoteLink.hostCode} COPIED`, 'text-sky-300 border-sky-400/40');
+      });
+
+      remoteDom.btnRegenCode.addEventListener('click', () => {
+        initHostPeer(4);
+      });
+
+      function sendRemoteControlPacket() {
+        if (!remoteLink.isControllerMode || !remoteLink.conn || !remoteLink.conn.open) return;
+        const combinedSteer = remoteLink.gyroEnabled
+          ? Math.max(-1, Math.min(1, remoteLink.gyroSteer + remoteLink.touchSteer))
+          : remoteLink.touchSteer;
+
+        remoteLink.conn.send({
+          type: 'ctrl',
+          steer: Number(combinedSteer.toFixed(3)),
+          gas: remoteLink.gas,
+          brake: remoteLink.brake,
+          horn: remoteLink.horn
+        });
+      }
+
+      function sendRemoteActionPacket(cmd) {
+        if (!remoteLink.isControllerMode || !remoteLink.conn || !remoteLink.conn.open) return;
+        remoteLink.conn.send({ type: 'action', cmd });
+      }
+
+      function enterMobileControllerDeck(code) {
+        remoteLink.isControllerMode = true;
+        closeSettingsModal();
+        ui.overlayStart.classList.add('hidden');
+        ui.portraitBlocker.classList.add('hidden');
+        ui.portraitBlocker.classList.remove('flex');
+        remoteDom.codeDisplay.textContent = `#${code}`;
+        remoteDom.controllerUi.classList.remove('hidden');
+        remoteDom.controllerUi.classList.add('flex');
+        document.documentElement.requestFullscreen?.().catch(() => {});
+        screen.orientation?.lock?.('landscape').catch(() => {});
+      }
+
+      function exitMobileControllerDeck() {
+        remoteLink.isControllerMode = false;
+        remoteLink.gas = false;
+        remoteLink.brake = false;
+        remoteLink.horn = false;
+        remoteLink.touchSteer = 0;
+        remoteLink.gyroSteer = 0;
+        if (remoteLink.conn) {
+          try { remoteLink.conn.close(); } catch (e) {}
+          remoteLink.conn = null;
+        }
+        remoteDom.controllerUi.classList.add('hidden');
+        remoteDom.controllerUi.classList.remove('flex');
+        checkOrientation();
+        if (state.mode === 'START') {
+          ui.overlayStart.classList.remove('hidden');
+        }
+        initHostPeer(4);
+      }
+
+      function connectToHostWithCode(rawCode) {
+        const cleanCode = String(rawCode || '').replace(/\D/g, '').slice(0, 4);
+        if (cleanCode.length !== 4) {
+          remoteDom.joinStatus.textContent = 'Please enter a valid 4-digit code.';
+          remoteDom.joinStatus.className = 'text-[11px] text-rose-400 font-semibold';
+          return;
+        }
+        if (typeof Peer === 'undefined') {
+          remoteDom.joinStatus.textContent = 'PeerJS library not loaded. Check internet.';
+          remoteDom.joinStatus.className = 'text-[11px] text-rose-400 font-semibold';
+          return;
+        }
+
+        remoteDom.joinStatus.textContent = `Connecting to PC #${cleanCode}...`;
+        remoteDom.joinStatus.className = 'text-[11px] text-sky-300 font-semibold';
+        remoteDom.btnConnectCode.disabled = true;
+
+        if (remoteLink.peer) {
+          try { remoteLink.peer.destroy(); } catch (e) {}
+        }
+
+        const clientPeer = new Peer(undefined, { debug: 0 });
+        remoteLink.peer = clientPeer;
+
+        clientPeer.on('open', () => {
+          const conn = clientPeer.connect(`drd-highway-host-${cleanCode}`, { reliable: false });
+          remoteLink.conn = conn;
+
+          const timeout = setTimeout(() => {
+            if (!conn.open) {
+              remoteDom.btnConnectCode.disabled = false;
+              remoteDom.joinStatus.textContent = `Code #${cleanCode} not found or offline.`;
+              remoteDom.joinStatus.className = 'text-[11px] text-rose-400 font-semibold';
+            }
+          }, 6500);
+
+          conn.on('open', () => {
+            clearTimeout(timeout);
+            remoteDom.btnConnectCode.disabled = false;
+            remoteDom.joinStatus.textContent = `Connected to #${cleanCode}!`;
+            remoteDom.joinStatus.className = 'text-[11px] text-emerald-400 font-semibold';
+            enterMobileControllerDeck(cleanCode);
+            sendRemoteControlPacket();
+          });
+
+          conn.on('data', (msg) => {
+            if (!msg || typeof msg !== 'object') return;
+            if (msg.type === 'telemetry') {
+              remoteDom.telSpeed.textContent = String(msg.speed || 0);
+              remoteDom.telGear.textContent = msg.gear || 'P';
+            }
+          });
+
+          conn.on('close', () => {
+            if (remoteLink.isControllerMode) {
+              exitMobileControllerDeck();
+              showToast('PC HOST DISCONNECTED', 'text-rose-300 border-rose-400/50');
+            }
+          });
+
+          conn.on('error', () => {
+            clearTimeout(timeout);
+            remoteDom.btnConnectCode.disabled = false;
+            remoteDom.joinStatus.textContent = 'Connection error. Try again.';
+            remoteDom.joinStatus.className = 'text-[11px] text-rose-400 font-semibold';
+          });
+        });
+
+        clientPeer.on('error', () => {
+          remoteDom.btnConnectCode.disabled = false;
+          remoteDom.joinStatus.textContent = 'Could not reach PC host. Check code.';
+          remoteDom.joinStatus.className = 'text-[11px] text-rose-400 font-semibold';
+        });
+      }
+
+      remoteDom.btnConnectCode.addEventListener('click', () => {
+        connectToHostWithCode(remoteDom.inputJoinCode.value);
+      });
+      remoteDom.inputJoinCode.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') connectToHostWithCode(remoteDom.inputJoinCode.value);
+      });
+
+      // Rotary Touch Steering Wheel Logic on Mobile Controller Deck
+      function updateWheelVisualAndSend(normSteer) {
+        remoteLink.touchSteer = Math.max(-1, Math.min(1, normSteer));
+        const deg = remoteLink.touchSteer * 110;
+        remoteDom.wheelSvg.style.transform = `rotate(${deg}deg)`;
+        sendRemoteControlPacket();
+      }
+
+      function handleWheelPointer(clientX, clientY) {
+        const rect = remoteDom.wheelZone.getBoundingClientRect();
+        const cx = rect.left + rect.width * 0.5;
+        const cy = rect.top + rect.height * 0.5;
+        const angleRad = Math.atan2(clientX - cx, -(clientY - cy));
+        const norm = Math.max(-1, Math.min(1, angleRad / 1.35));
+        updateWheelVisualAndSend(norm);
+      }
+
+      remoteDom.wheelZone.addEventListener('pointerdown', (e) => {
+        e.preventDefault();
+        remoteLink.wheelDragging = true;
+        handleWheelPointer(e.clientX, e.clientY);
+      });
+      window.addEventListener('pointermove', (e) => {
+        if (!remoteLink.wheelDragging) return;
+        handleWheelPointer(e.clientX, e.clientY);
+      });
+      const releaseRemoteWheel = () => {
+        if (!remoteLink.wheelDragging) return;
+        remoteLink.wheelDragging = false;
+        updateWheelVisualAndSend(0);
+      };
+      window.addEventListener('pointerup', releaseRemoteWheel);
+      window.addEventListener('pointercancel', releaseRemoteWheel);
+
+      // Optional Tilt (DeviceOrientation Gyroscope) Steering
+      window.addEventListener('deviceorientation', (e) => {
+        if (!remoteLink.isControllerMode || !remoteLink.gyroEnabled) return;
+        const isLandscape = window.innerWidth >= window.innerHeight;
+        const rawTilt = isLandscape ? (e.beta || 0) : (e.gamma || 0);
+        const norm = Math.max(-1, Math.min(1, rawTilt / 28));
+        remoteLink.gyroSteer = Math.abs(norm) < 0.06 ? 0 : norm;
+        if (!remoteLink.wheelDragging) {
+          remoteDom.wheelSvg.style.transform = `rotate(${remoteLink.gyroSteer * 110}deg)`;
+        }
+        sendRemoteControlPacket();
+      });
+
+      remoteDom.btnGyro.addEventListener('click', async () => {
+        if (!remoteLink.gyroEnabled) {
+          if (typeof DeviceOrientationEvent !== 'undefined' && typeof DeviceOrientationEvent.requestPermission === 'function') {
+            try {
+              const perm = await DeviceOrientationEvent.requestPermission();
+              if (perm !== 'granted') return;
+            } catch (e) {
+              return;
+            }
+          }
+          remoteLink.gyroEnabled = true;
+          remoteDom.btnGyro.textContent = 'TILT: ON';
+          remoteDom.btnGyro.classList.add('bg-sky-500/25', 'border-sky-400/50', 'text-sky-200');
+        } else {
+          remoteLink.gyroEnabled = false;
+          remoteLink.gyroSteer = 0;
+          remoteDom.btnGyro.textContent = 'TILT: OFF';
+          remoteDom.btnGyro.classList.remove('bg-sky-500/25', 'border-sky-400/50', 'text-sky-200');
+          if (!remoteLink.wheelDragging) remoteDom.wheelSvg.style.transform = 'rotate(0deg)';
+          sendRemoteControlPacket();
+        }
+      });
+
+      function bindRemoteHold(id, propName) {
+        const el = document.getElementById(id);
+        if (!el) return;
+        const down = (e) => {
+          e.preventDefault();
+          remoteLink[propName] = true;
+          sendRemoteControlPacket();
+        };
+        const up = (e) => {
+          if (e) e.preventDefault();
+          remoteLink[propName] = false;
+          sendRemoteControlPacket();
+        };
+        el.addEventListener('pointerdown', down);
+        el.addEventListener('pointerup', up);
+        el.addEventListener('pointerleave', up);
+        el.addEventListener('pointercancel', up);
+      }
+
+      bindRemoteHold('remote-btn-gas', 'gas');
+      bindRemoteHold('remote-btn-brake', 'brake');
+      bindRemoteHold('remote-btn-horn', 'horn');
+
+      document.getElementById('remote-btn-lights').addEventListener('click', () => sendRemoteActionPacket('lights'));
+      document.getElementById('remote-btn-wipers').addEventListener('click', () => sendRemoteActionPacket('wipers'));
+      document.getElementById('remote-btn-start-engine').addEventListener('click', () => sendRemoteActionPacket('start'));
+      document.getElementById('remote-btn-disconnect').addEventListener('click', exitMobileControllerDeck);
+
+      // Periodic heartbeat while controller is active so inputs stay rock-solid
+      setInterval(() => {
+        if (remoteLink.isControllerMode && remoteLink.conn && remoteLink.conn.open) {
+          sendRemoteControlPacket();
+        }
+      }, 65);
+
+      // Initialize unique 4-digit host code on every browser load
+      initHostPeer(4);
+
+      // =========================================================================
       // 3. THREE.JS SCENE, RENDERER & EXPONENTIAL MIDNIGHT FOG
       // =========================================================================
       const container = document.getElementById('canvas-container');
@@ -1333,7 +1987,7 @@
         360
       );
       const CABIN_EYE_Y = 1.22;
-      const CABIN_EYE_Z = 0.22;   // eye is ~0.55 m from the wheel hub (was ~0.69 m)
+      const CABIN_EYE_Z = 0.22;
       camera.position.set(state.playerX, CABIN_EYE_Y, CABIN_EYE_Z);
 
       const renderer = new THREE.WebGLRenderer({
@@ -1347,10 +2001,6 @@
       renderer.toneMappingExposure = 1.18;
       container.appendChild(renderer.domElement);
 
-      // =========================================================================
-      // PBR NIGHT ENVIRONMENT MAP (same idea as glTF/.glb viewers: metals, clearcoat and glass
-      // need an environment to reflect, otherwise they render flat black)
-      // =========================================================================
       (function buildNightEnvironment() {
         try {
           if (!THREE.PMREMGenerator) return;
@@ -1382,11 +2032,11 @@
             m.lookAt(0, 0, 0);
             envScene.add(m);
           };
-          panel(26, 6, 0xffa347, 0.35, -42, 5, -30);   // faint horizon warmth
-          panel(10, 3, 0xdfeaff, 0.65, 36, 6, -38);    // distant headlights
-          panel(40, 5, 0xbcd4ff, 0.14, 0, 46, -10);    // dark overcast sky
-          panel(18, 3, 0xff3b30, 0.28, 0, 4, 48);      // faint rear glow
-          panel(60, 60, 0x0a0f18, 0.08, 0, 56, 0);     // pitch-black night zenith
+          panel(26, 6, 0xffa347, 0.35, -42, 5, -30);
+          panel(10, 3, 0xdfeaff, 0.65, 36, 6, -38);
+          panel(40, 5, 0xbcd4ff, 0.14, 0, 46, -10);
+          panel(18, 3, 0xff3b30, 0.28, 0, 4, 48);
+          panel(60, 60, 0x0a0f18, 0.08, 0, 56, 0);
           const pmrem = new THREE.PMREMGenerator(renderer);
           const envRT = pmrem.fromScene(envScene, 0.015);
           scene.environment = envRT.texture;
@@ -1406,8 +2056,6 @@
       const nightSkyHemi = new THREE.HemisphereLight(0x283c63, 0x080c14, 0.24);
       scene.add(nightSkyHemi);
 
-      // Cabin lights: low orange console/footwell glow + weak cool glow from the screen.
-      // They are attached to the cockpit later (section 7) so they follow the car, and nothing glows near the roof.
       const dashBacklight = new THREE.PointLight(0xff8a1a, 0.42, 1.5, 1.8);
       const cabinAmbientGlow = new THREE.PointLight(0x7dc4ff, 0.16, 1.1, 2.0);
 
@@ -1617,7 +2265,7 @@
           `);
       };
 
-      roadMat.envMapIntensity = 0.26; // subtle moonlit sky reflection on wet asphalt so road & lanes stay visible without headlights
+      roadMat.envMapIntensity = 0.26;
       const roadMesh = new THREE.Mesh(roadGeo, roadMat);
       roadMesh.rotation.x = -Math.PI / 2;
       roadMesh.position.set(0, 0, -165);
@@ -1775,8 +2423,7 @@
       scene.add(rightBeamCone);
 
       // =========================================================================
-      // 7. EXACT 3D DRIVER COCKPIT VIEW (FROM Driver Cockpit View 3D.html)
-      //    Extruded Leather Dash, Carbon Trim, N-5 Screen, BMW Wheel, Live Mirrors
+      // 7. EXACT 3D DRIVER COCKPIT VIEW
       // =========================================================================
       const cockpitGroup = new THREE.Group();
       scene.add(cockpitGroup);
@@ -1785,13 +2432,9 @@
       cockpitGroup.add(dashBacklight);
       cockpitGroup.add(cabinAmbientGlow);
 
-      // Orient the exact +X-forward cockpit geometry so its forward axis faces -Z (highway direction)
-      // and the driver's seat aligns at local X = 0 (World X = state.playerX)
       const cabRoot = new THREE.Group();
       cabRoot.rotation.y = Math.PI / 2;
       cabRoot.position.set(0.36, 0, 0);
-      // Left-hand drive: mirror the cabin sideways so the driver seat/wheel/cluster sit on the LEFT,
-      // directly in front of the camera, and the passenger side is on the right.
       cabRoot.scale.z = -1;
       cockpitGroup.add(cabRoot);
 
@@ -1822,7 +2465,6 @@
       const carpetMat = new THREE.MeshStandardMaterial({ color: 0x0d0d0f, roughness: 1.0 });
       const pianoMat = new THREE.MeshPhysicalMaterial({ color: 0x030406, roughness: 0.12, clearcoat: 1, clearcoatRoughness: 0.04 });
       const aluMat = new THREE.MeshStandardMaterial({ color: 0xb3b7bd, metalness: 0.92, roughness: 0.25 });
-      const chromeTrimMat = new THREE.MeshStandardMaterial({ color: 0xdde1e6, metalness: 0.96, roughness: 0.1 });
       const carbonTrimMat = (() => {
         const [c, g] = cvs2d(128, 128);
         for (let y = 0; y < 16; y++) {
@@ -1887,7 +2529,6 @@
         return o;
       };
 
-      // Lofted exterior black hood & front fenders visible over dashboard and in wing mirrors
       (function () {
         const Fk = k => x => {
           if (x <= k[0][0]) return k[0][1];
@@ -1931,7 +2572,6 @@
         cabRoot.add(new THREE.Mesh(g, carShellMat));
       })();
 
-      // Extruded Leather Dashboard & Trim
       (function () {
         const s = new THREE.Shape();
         s.moveTo(1.12, 0.4);
@@ -1964,7 +2604,6 @@
       putCab(rrShape(0.012, 0.03, 0.4, 0.012, pianoMat), 0.508, 0.76, 0);
       putCab(new THREE.Mesh(new THREE.CylinderGeometry(0.022, 0.022, 0.02, 20).rotateZ(Math.PI / 2), new THREE.MeshStandardMaterial({ color: 0xd01020, roughness: 0.3 })), 0.505, 0.88, D_OFF + 0.22);
 
-      // Digital Instrument Cluster & N-5 Highway Infotainment Screen
       const [cc, cg] = cvs2d(1024, 380);
       const clTex = new THREE.CanvasTexture(cc);
       clTex.encoding = THREE.sRGBEncoding;
@@ -2085,7 +2724,6 @@
         clTex.needsUpdate = true;
       }
 
-      // BMW-style Steering Wheel with Red Stitching, Emblem & Paddle Shifters
       const wheelOuter = new THREE.Group();
       wheelOuter.position.set(0.33, 0.8, D_OFF);
       wheelOuter.rotation.set(0, -Math.PI / 2, 0);
@@ -2151,7 +2789,6 @@
       cylCab([0.34, 0.78, D_OFF], [0.52, 0.68, D_OFF], 0.04, pianoMat);
       [-1, 1].forEach(s => putCab(rrShape(0.012, 0.11, 0.01, 0.005, aluMat), 0.4, 0.84, D_OFF + s * 0.15, 0, 0, -0.35));
 
-      // Center console, doors, pillars, roof, dome light & real-time render-target mirrors
       putCab(rrShape(0.95, 0.3, 0.34, 0.05, leatherMat), 0.05, 0.5, 0);
       putCab(rrShape(0.4, 0.04, 0.3, 0.02, pianoMat), 0.22, 0.665, 0);
       putCab(rrShape(0.34, 0.12, 0.3, 0.04, leatherMat), -0.35, 0.7, 0);
@@ -2174,7 +2811,6 @@
         putCab(rrShape(0.1, 0.5, 0.07, 0.02, fabricMat), -0.35, 1.22, s * 0.745);
         cylCab([1.12, 1.0, s * 0.78], [0.2, 1.49, s * 0.76], 0.045, fabricMat);
 
-        // Wing mirror housing + live render-target mirror glass
         putCab(rrShape(0.13, 0.1, 0.2, 0.04, carShellMat), 0.93, 1.04, s * 0.97);
         cockpitMirrors.push({
           pos: new THREE.Vector3(0.858, 1.04, s * 0.97),
@@ -2186,16 +2822,12 @@
         });
       });
 
-      const domeLampMat = new THREE.MeshStandardMaterial({ color: 0x8c9199, roughness: 0.6, emissive: 0x000000, emissiveIntensity: 0 }); // dome lamp OFF at night
+      const domeLampMat = new THREE.MeshStandardMaterial({ color: 0x8c9199, roughness: 0.6, emissive: 0x000000, emissiveIntensity: 0 });
       putCab(rrShape(1.45, 0.03, 1.5, 0.04, headlinerMat), -0.5, 1.49, 0);
       putCab(rrShape(0.08, 0.06, 1.5, 0.02, fabricMat), 0.22, 1.48, 0);
       putCab(rrShape(0.2, 0.012, 0.12, 0.01, domeLampMat), -0.1, 1.472, 0);
       [-1, 1].forEach(s => putCab(rrShape(0.3, 0.012, 0.36, 0.02, headlinerMat), 0.17, 1.455, s * 0.35));
 
-      // ---------------------------------------------------------------------
-      // COMPLETE CABIN (roof skin, rear window, C-pillars, seats, rear doors, side glass, contact AO)
-      // so the car looks finished when the player drags the camera up / behind
-      // ---------------------------------------------------------------------
       const glassMat = new THREE.MeshPhysicalMaterial({
         color: 0x06101a, metalness: 0.0, roughness: 0.04, transparent: true, opacity: 0.2,
         side: THREE.DoubleSide, depthWrite: false, envMapIntensity: 1.4
@@ -2210,24 +2842,20 @@
         return m;
       };
 
-      // Exterior roof skin (painted) over the headliner + front roof cap
       putCab(rrShape(1.5, 0.03, 1.56, 0.05, carShellMat), -0.5, 1.535, 0);
       putCab(rrShape(0.22, 0.03, 1.56, 0.05, carShellMat), 0.25, 1.525, 0);
 
-      // Rear window glass, C-pillars, rear header and lower rail, parcel shelf
       glassQuad([[-1.22, 1.46, -0.74], [-1.22, 1.46, 0.74], [-1.64, 1.02, 0.76], [-1.64, 1.02, -0.76]]);
       [-1, 1].forEach(s => cylCab([-1.22, 1.49, s * 0.77], [-1.64, 1.0, s * 0.79], 0.05, fabricMat));
       cylCab([-1.22, 1.485, -0.77], [-1.22, 1.485, 0.77], 0.03, fabricMat);
       cylCab([-1.64, 1.005, -0.79], [-1.64, 1.005, 0.79], 0.025, pianoMat);
       putCab(rrShape(0.5, 0.02, 1.38, 0.02, fabricMat), -1.4, 1.03, 0);
 
-      // Side glass (front doors + rear quarter), very light tint with environment reflections
       [-1, 1].forEach(s => {
         const z = s * 0.77;
         glassQuad([[-0.30, 1.04, z], [1.06, 1.04, z], [0.27, 1.45, z], [-0.30, 1.45, z]]);
         glassQuad([[-1.55, 1.04, z], [-0.42, 1.04, z], [-0.42, 1.45, z], [-1.25, 1.45, z]]);
 
-        // Rear door card, sill rail, armrest, ambient LED strip, roof rail
         putCab(rrShape(0.8, 0.56, 0.05, 0.05, leatherMat), -0.85, 0.74, s * 0.745);
         putCab(rrShape(0.8, 0.07, 0.07, 0.02, pianoMat), -0.85, 1.0, s * 0.735);
         putCab(rrShape(0.4, 0.07, 0.13, 0.03, leatherMat), -0.85, 0.9, s * 0.7);
@@ -2235,7 +2863,6 @@
         putCab(rrShape(0.8, 0.05, 0.06, 0.02, fabricMat), -0.85, 1.47, s * 0.74);
       });
 
-      // Front seats (driver at +D_OFF, passenger at -D_OFF) with leaned backrest + headrest
       [-1, 1].forEach(s => {
         const zs = s * D_OFF;
         putCab(rrShape(0.34, 0.08, 0.3, 0.02, fabricMat), -0.30, 0.43, zs);
@@ -2245,12 +2872,10 @@
         putCab(rrShape(0.014, 0.5, 0.012, 0.004, stitchMat), -0.455, 0.9, zs, 0, 0, 0.2);
       });
 
-      // Rear bench + two rear headrests
       putCab(rrShape(0.5, 0.14, 1.34, 0.05, leatherMat), -0.98, 0.48, 0);
       putCab(rrShape(0.12, 0.6, 1.34, 0.05, leatherMat), -1.17, 0.86, 0, 0, 0, 0.16);
       [-1, 1].forEach(s => putCab(rrShape(0.09, 0.2, 0.24, 0.04, leatherMat), -1.215, 1.2, s * 0.36, 0, 0, 0.16));
 
-      // Fake contact shadows (baked-AO look) on the carpet under seats and in the footwells
       const aoTex = (() => {
         const [c, g] = cvs2d(128, 128);
         const gr = g.createRadialGradient(64, 64, 4, 64, 64, 62);
@@ -2265,7 +2890,6 @@
       [-1, 1].forEach(s => { aoDecal(-0.3, s * D_OFF, 0.9, 0.8); aoDecal(0.25, s * D_OFF, 0.7, 0.6); });
       aoDecal(-1.0, 0, 0.9, 1.6);
 
-      // Center Rearview Mirror housing + live render-target glass
       cylCab([0.46, 1.42, 0], [0.42, 1.35, 0], 0.008, pianoMat);
       putCab(rrShape(0.03, 0.075, 0.3, 0.03, pianoMat), 0.4, 1.33, 0);
       cockpitMirrors.push({
@@ -2369,13 +2993,11 @@
       const wsCtx = wsCanvas.getContext('2d');
       const wsTex = new THREE.CanvasTexture(wsCanvas);
 
-      // Curved windshield glass geometry fitted strictly inside the A-pillars, roof header, and dash cowl
       const wsGeo = new THREE.PlaneGeometry(1.42, 0.64, 16, 4);
       const wsPos = wsGeo.attributes.position;
       for (let i = 0; i < wsPos.count; i++) {
         const px = wsPos.getX(i);
         const py = wsPos.getY(i);
-        // Subtle aerodynamic wrap-around curve toward the A-pillars & slight top taper
         const normX = px / 0.71;
         const normY = (py + 0.32) / 0.64;
         wsPos.setX(i, px * (1.0 - 0.04 * normY));
@@ -2393,7 +3015,6 @@
           depthTest: true
         })
       );
-      // Positioned cleanly along the slanted windshield opening (from dash cowl x=1.08,y=1.03 to roof x=0.25,y=1.47)
       windshieldMesh.position.set(0.36, 1.255, -0.665);
       windshieldMesh.rotation.x = -1.08;
       cockpitGroup.add(windshieldMesh);
@@ -2452,7 +3073,7 @@
       }
 
       // =========================================================================
-      // 9. HEADLIGHT-ILLUMINATED 3D FALLING RAIN STREAKS (SPARSE & REALISTIC)
+      // 9. HEADLIGHT-ILLUMINATED 3D FALLING RAIN STREAKS
       // =========================================================================
       const RAIN_COUNT = state.isTouchDevice ? 300 : 520;
       const rainPositions = new Float32Array(RAIN_COUNT * 6);
@@ -2548,7 +3169,7 @@
 
       // =========================================================================
       // 10. PROCEDURAL TRAFFIC VEHICLES (BMW M3 G80, YELLOW FERRARI, ROAD KING SEMI,
-      //     12M LUXURY COACH BUS — STRICTLY ONLY THESE 4 CUSTOM VEHICLES)
+      //     12M LUXURY COACH BUS)
       // =========================================================================
       const trafficPool = [];
       const TRAFFIC_COUNT = state.isTouchDevice ? 9 : 12;
@@ -2560,7 +3181,6 @@
       const plateMat = new THREE.MeshBasicMaterial({ color: 0xdbeafe });
       const sprayTex = createRadialGlowTexture('rgba(185, 210, 235, 0.26)', 'rgba(140, 170, 200, 0.06)');
 
-      // Shared materials & banners for custom vehicles
       const busWhiteMat = new THREE.MeshStandardMaterial({ color: 0xf2f2f0, metalness: 0.25, roughness: 0.3 });
       const busBlueMat = new THREE.MeshStandardMaterial({ color: 0x0a2a70, metalness: 0.6, roughness: 0.28 });
       const busGlassMat = new THREE.MeshStandardMaterial({ color: 0x07090c, transparent: true, opacity: 0.58, roughness: 0.06, metalness: 0.9 });
@@ -2685,7 +3305,6 @@
         };
       }
 
-      // 1) Custom 12m Luxury Coach Bus (CITY EXPRESS · LUXURY COACH / LAHORE -> KARACHI)
       function buildLuxuryCoachBusMesh(isOncoming) {
         const group = new THREE.Group();
         const busBody = new THREE.Group();
@@ -2842,12 +3461,10 @@
         return attachHighwayLightsAndSpray(group, width, length, 1.15, 1.5, isOncoming);
       }
 
-      // 2) Custom Black BMW M3 (G80) & Yellow Ferrari Supercar (Lofted Bodies)
       function buildCustomSportsCarMesh(carKind, isOncoming) {
         const group = new THREE.Group();
         const carBody = new THREE.Group();
         const isFerrari = carKind === 'ferrari';
-        // Scale to lane width (~1.92m) and align front to -Z, rear to +Z
         const scale = isFerrari ? 0.84 : 0.85;
         carBody.scale.set(scale, scale, scale);
         carBody.rotation.y = Math.PI / 2;
@@ -2920,7 +3537,6 @@
         hullGeo.computeVertexNormals();
         carBody.add(new THREE.Mesh(hullGeo, paintMat));
 
-        // Lofted Greenhouse Cabin
         const CT = isFerrari
           ? F([[-1.35, 0.85], [-0.95, 1.07], [-0.45, 1.20], [0.05, 1.21], [0.55, 1.06], [1.15, 0.78]])
           : F([[-1.72, 0.99], [-1.32, 1.22], [-0.75, 1.38], [-0.15, 1.40], [0.35, 1.26], [0.95, 0.93]]);
@@ -2954,14 +3570,11 @@
         cabGeo.computeVertexNormals();
         carBody.add(new THREE.Mesh(cabGeo, [windowMat, paintMat]));
 
-        // Carbon splitter, side skirts, rear diffuser & aero wing
         boxC(0.32, 0.03, 1.72, carbonMat, 2.26, 0.14, 0);
         boxC(0.30, 0.14, 1.55, carbonMat, -2.26, 0.22, 0);
         [-1, 1].forEach(s => {
           boxC(2.2, 0.035, 0.10, carbonMat, 0, 0.15, s * 0.98);
-          // Headlight & DRL
           boxC(0.08, 0.05, 0.40, drlMat, 2.26, isFerrari ? 0.54 : 0.64, s * 0.62);
-          // Taillights
           if (isFerrari) {
             for (const dz of [0.56, 0.80]) {
               const tl = new THREE.Mesh(new THREE.TorusGeometry(0.065, 0.015, 8, 18), tailLedMat);
@@ -2973,7 +3586,6 @@
             boxC(0.06, 0.05, 0.52, tailLedMat, -2.33, 0.84, s * 0.62);
             boxC(0.12, 0.06, 0.18, paintMat, 0.55, 0.99, s * 0.90);
           }
-          // Exhaust tips
           for (const dz of [0.46, 0.58]) {
             const ex = new THREE.Mesh(new THREE.CylinderGeometry(0.04, 0.04, 0.14, 10).rotateZ(Math.PI / 2), chromeMat);
             addC(ex, -2.33, 0.25, s * dz);
@@ -2981,11 +3593,9 @@
         });
 
         if (isFerrari) {
-          // Ferrari carbon rear wing & louvred engine cover
           boxC(0.32, 0.025, 1.76, carbonMat, -2.18, 0.99, 0);
           [-0.55, 0.55].forEach(z => boxC(0.16, 0.14, 0.025, carbonMat, -2.14, 0.92, z));
         } else {
-          // BMW M3 G80 vertical kidney grilles & M-lip spoiler
           [-0.20, 0.20].forEach(z => {
             boxC(0.05, 0.34, 0.30, busBlkMat, 2.34, 0.48, z);
             for (let i = 0; i < 6; i++) boxC(0.055, 0.015, 0.26, carbonMat, 2.345, 0.35 + i * 0.05, z);
@@ -2993,7 +3603,6 @@
           boxC(0.08, 0.03, 1.38, carbonMat, -2.28, 1.02, 0);
         }
 
-        // Wheels & Brake Calipers
         const makeSportWheel = (x, z, r, w) => {
           const wg = new THREE.Group();
           wg.add(new THREE.Mesh(new THREE.CylinderGeometry(r, r, w, 20).rotateX(Math.PI / 2), tireMat));
@@ -3012,7 +3621,6 @@
         return attachHighwayLightsAndSpray(group, 1.94, 4.45, 0.56, 0.72, isOncoming);
       }
 
-      // 3) Custom Heavy Semi Truck (18-Wheeler ROAD KING — WITHOUT landing gear leg underneath)
       function buildRoadKingSemiTruckMesh(isOncoming) {
         const group = new THREE.Group();
         const truckBody = new THREE.Group();
@@ -3032,14 +3640,12 @@
         const boxT = (w, h, d, m, x, y, z) => addT(new THREE.Mesh(new THREE.BoxGeometry(w, h, d), m), x, y, z);
         const cylXT = (r, l, m, x, y, z) => addT(new THREE.Mesh(new THREE.CylinderGeometry(r, r, l, 14).rotateZ(Math.PI / 2), m), x, y, z);
 
-        // Long steel chassis rails & white box trailer (landing gear legs intentionally removed)
         boxT(13.2, 0.25, 0.9, frameMat, -1.6, 0.72, 0);
         boxT(9.8, 2.75, 2.55, trailerMat, -3.5, 2.55, 0);
         boxT(9.9, 0.12, 2.60, chromeMat, -3.5, 3.92, 0);
         boxT(9.9, 0.15, 2.60, chromeMat, -3.5, 1.18, 0);
         boxT(0.15, 0.18, 2.4, frameMat, -8.35, 0.55, 0);
 
-        // Lofted Red Tractor Cab + Sleeper + Aerodynamic Roof Fairing
         const F = k => x => {
           if (x <= k[0][0]) return k[0][1];
           for (let i = 0; i < k.length - 1; i++) {
@@ -3092,7 +3698,6 @@
         cabGeo.computeVertexNormals();
         truckBody.add(new THREE.Mesh(cabGeo, [windowMat, cabPaint]));
 
-        // Chrome grille, bumper, ROAD KING header sign, dual exhaust stacks & fuel tanks
         boxT(0.08, 0.85, 1.25, chromeMat, 5.14, 1.32, 0);
         boxT(0.09, 0.78, 1.15, frameMat, 5.15, 1.32, 0);
         for (let i = 0; i < 8; i++) boxT(0.1, 0.025, 1.12, chromeMat, 5.16, 0.98 + i * 0.095, 0);
@@ -3109,338 +3714,185 @@
           const stack = new THREE.Mesh(new THREE.CylinderGeometry(0.075, 0.075, 2.95, 12), chromeMat);
           addT(stack, 1.48, 2.45, s * 1.22);
           cylXT(0.32, 1.45, chromeMat, 2.35, 0.72, s * 0.98);
-          boxT(0.16, 0.45, 0.25, chromeMat, 3.25, 2.45, s * 1.42);
-          boxT(0.1, 0.18, 0.42, headLed, 5.12, 0.92, s * 0.92);
-          boxT(0.06, 0.18, 0.65, redLed, -8.42, 0.95, s * 0.78);
+          boxT(0.16, 0.45, 0.22, chromeMat, 3.25, 2.55, s * 1.44);
+          boxT(0.08, 0.22, 0.34, headLed, 5.12, 1.05, s * 0.85);
+          boxT(0.06, 0.28, 0.55, redLed, -8.41, 0.92, s * 0.88);
+          for (let i = 0; i < 4; i++) {
+            boxT(0.14, 0.08, 0.04, amberLed, -6.8 + i * 2.3, 1.25, s * 1.28);
+          }
         });
 
-        // 18-Wheeler Axles & Dual Tires
-        const makeTruckWheel = (x, z) => {
+        const makeTruckWheel = (x, z, w) => {
           const wg = new THREE.Group();
-          wg.add(new THREE.Mesh(new THREE.CylinderGeometry(0.55, 0.55, 0.30, 18).rotateX(Math.PI / 2), tireMat));
-          wg.add(new THREE.Mesh(new THREE.CylinderGeometry(0.31, 0.31, 0.31, 14).rotateX(Math.PI / 2), chromeMat));
-          wg.position.set(x, 0.55, z);
+          wg.add(new THREE.Mesh(new THREE.CylinderGeometry(0.54, 0.54, w, 18).rotateX(Math.PI / 2), tireMat));
+          wg.add(new THREE.Mesh(new THREE.CylinderGeometry(0.32, 0.32, w + 0.01, 14).rotateX(Math.PI / 2), chromeMat));
+          wg.position.set(x, 0.54, z);
           truckBody.add(wg);
         };
         [-1, 1].forEach(s => {
-          makeTruckWheel(4.3, s * 1.05);
-          for (const x of [0.95, -0.35, -6.5, -7.75]) {
-            makeTruckWheel(x, s * 0.82);
-            makeTruckWheel(x, s * 1.16);
+          makeTruckWheel(4.3, s * 1.02, 0.34);
+          for (const ax of [1.2, -0.1, -5.8, -7.1]) {
+            makeTruckWheel(ax, s * 0.78, 0.27);
+            makeTruckWheel(ax, s * 1.12, 0.27);
           }
         });
 
-        return attachHighwayLightsAndSpray(group, 2.45, 11.4, 0.85, 0.88, isOncoming);
+        return attachHighwayLightsAndSpray(group, 2.25, 11.6, 0.92, 0.82, isOncoming);
       }
 
-      // 4) Traffic Spawner — STRICTLY ONLY THE 4 CUSTOM VEHICLES (NO RANDOM CARS)
-      function createVehicleMesh(type, isOncoming) {
-        if (type === 'bus') return buildLuxuryCoachBusMesh(isOncoming);
-        if (type === 'bmw_m3') return buildCustomSportsCarMesh('bmw_m3', isOncoming);
-        if (type === 'ferrari') return buildCustomSportsCarMesh('ferrari', isOncoming);
-        return buildRoadKingSemiTruckMesh(isOncoming);
+      const VEHICLE_SPECS = [
+        { type: 'bmw_m3', builder: (oncoming) => buildCustomSportsCarMesh('bmw', oncoming) },
+        { type: 'ferrari_yellow', builder: (oncoming) => buildCustomSportsCarMesh('ferrari', oncoming) },
+        { type: 'semi_truck', builder: (oncoming) => buildRoadKingSemiTruckMesh(oncoming) },
+        { type: 'luxury_bus', builder: (oncoming) => buildLuxuryCoachBusMesh(oncoming) }
+      ];
+
+      function buildTrafficVehicle(spec, isOncoming) {
+        return spec.builder(isOncoming);
       }
 
-      // Object Pool / Cache so the 4 complex 3D meshes are built once and reused instantly with zero frame drops
-      const vehicleCache = {};
-      function getOrBuildVehicle(type, isOncoming) {
-        const key = `${type}_${isOncoming ? 'on' : 'same'}`;
-        if (!vehicleCache[key]) vehicleCache[key] = [];
-        const freeItem = vehicleCache[key].find(item => !item.inUse);
-        if (freeItem) {
-          freeItem.inUse = true;
-          return freeItem;
-        }
-        const built = createVehicleMesh(type, isOncoming);
-        built.inUse = true;
-        vehicleCache[key].push(built);
-        return built;
-      }
+      function spawnTrafficEntity(zPos, preferredLane = null) {
+        const laneIdx = preferredLane !== null ? preferredLane : Math.floor(Math.random() * 4);
+        const isOncoming = ONCOMING_LANES.includes(laneIdx);
+        const spec = VEHICLE_SPECS[Math.floor(Math.random() * VEHICLE_SPECS.length)];
+        const vehicle = buildTrafficVehicle(spec, isOncoming);
 
-      function spawnTrafficCar(carObj, initialZ) {
-        if (carObj.builtRef) {
-          carObj.builtRef.inUse = false;
-        }
-        if (carObj.mesh) {
-          scene.remove(carObj.mesh);
-        }
+        const baseSpeed = isOncoming
+          ? (18 + Math.random() * 11)
+          : (15 + Math.random() * 13);
 
-        const isOncoming = Math.random() < 0.42;
-        const lanePool = isOncoming ? ONCOMING_LANES : SAME_DIR_LANES;
-        const laneIdx = lanePool[Math.floor(Math.random() * lanePool.length)];
+        vehicle.mesh.position.set(LANE_CENTERS[laneIdx], 0, zPos);
+        scene.add(vehicle.mesh);
 
-        // Strictly only the 4 requested custom vehicles: Black BMW M3, Yellow Ferrari, Luxury Coach Bus, ROAD KING Truck
-        const types = ['bmw_m3', 'ferrari', 'bus', 'truck'];
-        const type = types[Math.floor(Math.random() * types.length)];
-        const built = getOrBuildVehicle(type, isOncoming);
-
-        let z = initialZ !== undefined ? initialZ : (-145 - Math.random() * 140);
-        for (let i = 0; i < trafficPool.length; i++) {
-          const other = trafficPool[i];
-          if (other !== carObj && other.mesh && other.lane === laneIdx) {
-            if (Math.abs(other.mesh.position.z - z) < 38) {
-              z = other.mesh.position.z - 42 - Math.random() * 24;
-            }
-          }
-        }
-
-        built.mesh.position.set(LANE_CENTERS[laneIdx], 0, z);
-        scene.add(built.mesh);
-
-        carObj.builtRef = built;
-        carObj.mesh = built.mesh;
-        carObj.width = built.width;
-        carObj.length = built.length;
-        carObj.isOncoming = isOncoming;
-        carObj.lane = laneIdx;
-        carObj.leftTailSprite = built.leftTailSprite;
-        carObj.rightTailSprite = built.rightTailSprite;
-        carObj.redStreak = built.redStreak;
-        carObj.leftHeadSprite = built.leftHeadSprite;
-        carObj.rightHeadSprite = built.rightHeadSprite;
-        carObj.headStreak = built.headStreak;
-        carObj.spraySprites = built.spraySprites;
-        carObj.brakeFlashTimer = 0;
-        carObj.headFlashTimer = 0;
-        carObj.speed = isOncoming
-          ? -(18 + Math.random() * 11)
-          : (type === 'ferrari' || type === 'bmw_m3' ? (21 + Math.random() * 10) : (15 + Math.random() * 9));
-        carObj.passed = false;
-        carObj.bumpCd = 0;
+        return {
+          ...vehicle,
+          laneIdx,
+          targetLaneIdx: laneIdx,
+          x: LANE_CENTERS[laneIdx],
+          z: zPos,
+          speed: baseSpeed,
+          nearMissed: false,
+          aiTimer: 1.5 + Math.random() * 3.0
+        };
       }
 
       for (let i = 0; i < TRAFFIC_COUNT; i++) {
-        const carObj = {};
-        trafficPool.push(carObj);
-        spawnTrafficCar(carObj, -44 - i * 34);
+        const lane = i % 4;
+        const z = -42 - i * 24 - Math.random() * 10;
+        trafficPool.push(spawnTrafficEntity(z, lane));
       }
 
-      // =========================================================================
-      // 11. CONTROLS, CABIN FREE-LOOK DRAG, HORN + FLASH, FULLSCREEN & ORIENTATION
-      // =========================================================================
-      // =========================================================================
-      // GRAPHICS QUALITY (LOW / MEDIUM / HIGH + AUTO-DROP WHEN FPS IS LOW)
-      // =========================================================================
-      const QUALITY_PRESETS = {
-        low:    { pixelRatio: 1,    mirrorEvery: 4, mirrorScale: 0.5,  rain: 0.45, clusterEvery: 4 },
-        medium: { pixelRatio: 1.25, mirrorEvery: 3, mirrorScale: 0.75, rain: 0.75, clusterEvery: 2 },
-        high:   { pixelRatio: state.isTouchDevice ? 1.5 : 2, mirrorEvery: 2, mirrorScale: 1, rain: 1, clusterEvery: 2 }
-      };
-      let qualityName = 'high';
-      let qualityCfg = QUALITY_PRESETS.high;
-      let rainActive = RAIN_COUNT;
-      let savedQuality = null;
-      try { savedQuality = localStorage.getItem('mrhs_quality'); } catch (e) {}
-      let autoQuality = !QUALITY_PRESETS[savedQuality];
+      function recycleTrafficVehicle(v, minZ = -265) {
+        scene.remove(v.mesh);
+        let chosenLane = Math.floor(Math.random() * 4);
+        let zSpawn = minZ - Math.random() * 65;
 
-      function refreshQualityUi() {
-        document.querySelectorAll('[data-quality]').forEach((b) => {
-          const on = b.dataset.quality === qualityName;
-          b.classList.toggle('bg-sky-500/25', on);
-          b.classList.toggle('border-sky-400/60', on);
-          b.classList.toggle('text-sky-200', on);
-          b.classList.toggle('bg-white/5', !on);
-          b.classList.toggle('border-white/10', !on);
-          b.classList.toggle('text-slate-300', !on);
-        });
-        const hint = document.getElementById('quality-hint');
-        if (hint) hint.textContent = autoQuality ? 'Auto: lowers itself if laggy' : 'Manual (saved)';
-      }
-
-      function setQuality(name, fromAuto) {
-        if (!QUALITY_PRESETS[name]) name = 'high';
-        qualityName = name;
-        qualityCfg = QUALITY_PRESETS[name];
-        const p = qualityCfg;
-        renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, p.pixelRatio));
-        renderer.setSize(window.innerWidth, window.innerHeight);
-        cockpitMirrors.forEach((m) => {
-          if (m.rtt) m.rtt.setSize(Math.max(64, Math.round(m.rt[0] * p.mirrorScale)), Math.max(32, Math.round(m.rt[1] * p.mirrorScale)));
-        });
-        rainActive = Math.max(60, Math.round(RAIN_COUNT * p.rain));
-        rainGeo.setDrawRange(0, rainActive * 2);
-        if (!fromAuto) {
-          autoQuality = false;
-          try { localStorage.setItem('mrhs_quality', name); } catch (e) {}
-        }
-        refreshQualityUi();
-      }
-
-      document.querySelectorAll('[data-quality]').forEach((b) => {
-        b.addEventListener('click', () => setQuality(b.dataset.quality, false));
-      });
-      setQuality(QUALITY_PRESETS[savedQuality] ? savedQuality : (state.isTouchDevice ? 'medium' : 'high'), true);
-
-      const perfMon = { last: 0, frames: 0, time: 0, low: 0, grace: 4 };
-      function monitorPerformance(now, active) {
-        const delta = perfMon.last ? (now - perfMon.last) / 1000 : 0;
-        perfMon.last = now;
-        if (!active || delta > 0.5) { perfMon.frames = 0; perfMon.time = 0; return; }
-        if (perfMon.grace > 0) { perfMon.grace -= delta; return; }
-        perfMon.frames++;
-        perfMon.time += delta;
-        if (perfMon.time >= 2) {
-          const fps = perfMon.frames / perfMon.time;
-          perfMon.frames = 0;
-          perfMon.time = 0;
-          perfMon.low = (autoQuality && fps < 34) ? perfMon.low + 1 : 0;
-          if (perfMon.low >= 2 && qualityName !== 'low') {
-            perfMon.low = 0;
-            perfMon.grace = 3;
-            const next = qualityName === 'high' ? 'medium' : 'low';
-            setQuality(next, true);
-            showToast('GRAPHICS LOWERED TO ' + next.toUpperCase(), 'text-amber-300 border-amber-400/40');
-          }
-        }
-      }
-
-      let lookYaw = 0;
-      let lookPitch = -0.06;
-      const DEFAULT_LOOK_YAW = 0;
-      const DEFAULT_LOOK_PITCH = -0.06;
-      let isDraggingLook = false;
-      let lastLookX = 0;
-      let lastLookY = 0;
-
-      container.addEventListener('pointerdown', (e) => {
-        isDraggingLook = true;
-        lastLookX = e.clientX;
-        lastLookY = e.clientY;
-      });
-      window.addEventListener('pointermove', (e) => {
-        if (!isDraggingLook) return;
-        const dx = e.clientX - lastLookX;
-        const dy = e.clientY - lastLookY;
-        lastLookX = e.clientX;
-        lastLookY = e.clientY;
-        lookYaw = Math.max(-2.5, Math.min(2.5, lookYaw - dx * 0.0038));
-        lookPitch = Math.max(-0.75, Math.min(0.95, lookPitch - dy * 0.0035));
-      });
-      const releaseDragLook = () => {
-        isDraggingLook = false;
-      };
-      window.addEventListener('pointerup', releaseDragLook);
-      window.addEventListener('pointercancel', releaseDragLook);
-
-      // Multi-Layer Client-Side Source Lock & Anti-Inspect Shield
-      (function initSourceShield() {
-        const _0xMsg = ['PRO', 'TEC', 'TED', ' · ', 'SOU', 'RCE', ' LO', 'CKE', 'D'].join('');
-        let _0xLastWarn = 0;
-        let _0xTamperLocked = false;
-
-        const _0xWarn = () => {
-          const t = performance.now();
-          if (t - _0xLastWarn < 1500) return;
-          _0xLastWarn = t;
-          showToast(_0xMsg, 'text-rose-300 border-rose-400/50');
-        };
-
-        const _0xLockSession = () => {
-          if (_0xTamperLocked) return;
-          _0xTamperLocked = true;
-          state.pausedBySettings = true;
-          audioEngine.setHorn(false);
-          stopCarAudioPlayback(false);
-          document.body.innerHTML =
-            '<div style="position:fixed;inset:0;background:#020306;color:#f43f5e;display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:monospace;text-align:center;padding:24px;z-index:999999">' +
-            '<div style="font-size:20px;font-weight:800;letter-spacing:2px;margin-bottom:8px">ACCESS DENIED · SOURCE PROTECTED</div>' +
-            '<div style="font-size:12px;color:#94a3b8;max-width:360px">Developer tools or source inspection detected. Reload the page to continue playing.</div>' +
-            '</div>';
-        };
-
-        document.addEventListener('contextmenu', (e) => {
-          e.preventDefault();
-          _0xWarn();
-        }, true);
-
-        document.addEventListener('selectstart', (e) => e.preventDefault(), true);
-        document.addEventListener('dragstart', (e) => e.preventDefault(), true);
-
-        document.addEventListener('keydown', (e) => {
-          const k = (e.key || '').toLowerCase();
-          const c = e.ctrlKey || e.metaKey;
-          if (
-            e.keyCode === 123 ||
-            k === 'f12' ||
-            (c && (k === 'u' || k === 's' || k === 'p' || k === 'a')) ||
-            (c && e.shiftKey && (k === 'i' || k === 'j' || k === 'c' || k === 'k'))
-          ) {
-            e.preventDefault();
-            e.stopPropagation();
-            _0xWarn();
-            return false;
-          }
-        }, true);
-
-        // Detect docked DevTools window size anomaly on desktop
-        setInterval(() => {
-          if (state.isTouchDevice || _0xTamperLocked) return;
-          const wDiff = window.outerWidth - window.innerWidth;
-          const hDiff = window.outerHeight - window.innerHeight;
-          if (wDiff > 190 || hDiff > 190) {
-            _0xLockSession();
-          }
-        }, 1200);
-      })();
-
-      function triggerHorn(active) {
-        if (state.hornPressed === active) return;
-        state.hornPressed = active;
-        audioEngine.setHorn(active);
-        if (active) {
-          state.dipperFlashTimer = Math.max(state.dipperFlashTimer, 0.25);
-          for (let i = 0; i < trafficPool.length; i++) {
-            const car = trafficPool[i];
-            if (!car.mesh) continue;
-            const dz = -car.mesh.position.z;
-            const dx = Math.abs(car.mesh.position.x - state.playerX);
-            if (dz > 2 && dz < 75 && dx < 3.4) {
-              if (car.isOncoming) {
-                car.headFlashTimer = 0.65;
-              } else {
-                car.brakeFlashTimer = 0.55;
-              }
+        for (let attempt = 0; attempt < 8; attempt++) {
+          const candLane = Math.floor(Math.random() * 4);
+          let clear = true;
+          for (let j = 0; j < trafficPool.length; j++) {
+            const other = trafficPool[j];
+            if (other !== v && other.laneIdx === candLane && Math.abs(other.z - zSpawn) < 28) {
+              clear = false;
+              break;
             }
           }
+          if (clear) {
+            chosenLane = candLane;
+            break;
+          }
         }
+
+        const fresh = spawnTrafficEntity(zSpawn, chosenLane);
+        Object.assign(v, fresh);
       }
 
-      function cycleHeadlights() {
-        state.lightMode = (state.lightMode + 1) % 3;
-        const labels = ['OFF [F]', 'LOW [F]', 'HIGH [F]'];
-        ui.labelLights.textContent = labels[state.lightMode];
+      // =========================================================================
+      // 11. GRAPHICS QUALITY MANAGER, CONTROLS, ORIENTATION & HUD HANDLERS
+      // =========================================================================
+      let qualityLevel = 'high';
+      let rainActive = RAIN_COUNT;
 
-        ui.labelLights.classList.remove('text-slate-400', 'text-sky-300', 'text-amber-300');
-        ui.iconLights.classList.remove('text-slate-400', 'text-sky-300', 'text-amber-300');
+      function applyGraphicsQuality(level) {
+        qualityLevel = level;
+        const isTouch = state.isTouchDevice;
 
-        if (state.lightMode === 0) {
-          ui.labelLights.classList.add('text-slate-400');
-          ui.iconLights.classList.add('text-slate-400');
-        } else if (state.lightMode === 1) {
-          ui.labelLights.classList.add('text-sky-300');
-          ui.iconLights.classList.add('text-sky-300');
+        if (level === 'low') {
+          renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.0));
+          renderer.toneMappingExposure = 1.05;
+          headlightLeft.distance = 100;
+          headlightRight.distance = 100;
+          headlightRoadFill.visible = false;
+          highBeamFarLight.visible = false;
+          roadMat.normalMap = null;
+          roadMat.needsUpdate = true;
+          rainActive = Math.floor(RAIN_COUNT * 0.35);
+          rainGeo.setDrawRange(0, rainActive * 2);
+        } else if (level === 'medium') {
+          renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, isTouch ? 1.25 : 1.5));
+          renderer.toneMappingExposure = 1.12;
+          headlightLeft.distance = 125;
+          headlightRight.distance = 125;
+          headlightRoadFill.visible = true;
+          highBeamFarLight.visible = false;
+          roadMat.normalMap = roadTextures.normalMap;
+          roadMat.needsUpdate = true;
+          rainActive = Math.floor(RAIN_COUNT * 0.7);
+          rainGeo.setDrawRange(0, rainActive * 2);
         } else {
-          ui.labelLights.classList.add('text-amber-300');
-          ui.iconLights.classList.add('text-amber-300');
+          renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, isTouch ? 1.5 : 2.0));
+          renderer.toneMappingExposure = 1.18;
+          headlightLeft.distance = 145;
+          headlightRight.distance = 145;
+          headlightRoadFill.visible = true;
+          highBeamFarLight.visible = true;
+          roadMat.normalMap = roadTextures.normalMap;
+          roadMat.needsUpdate = true;
+          rainActive = RAIN_COUNT;
+          rainGeo.setDrawRange(0, rainActive * 2);
         }
+
+        document.querySelectorAll('.quality-btn').forEach((btn) => {
+          const active = btn.dataset.quality === level;
+          btn.classList.toggle('bg-sky-500/25', active);
+          btn.classList.toggle('border-sky-400', active);
+          btn.classList.toggle('text-sky-200', active);
+          btn.classList.toggle('bg-white/5', !active);
+          btn.classList.toggle('border-white/10', !active);
+          btn.classList.toggle('text-slate-400', !active);
+        });
+
+        const hintEl = document.getElementById('quality-hint');
+        if (hintEl) {
+          hintEl.textContent = level === 'low'
+            ? 'Max FPS · Battery Saver'
+            : (level === 'medium' ? 'Balanced · Smooth Reflections' : 'Ultra Wet Asphalt · Full Beams');
+        }
+
+        try {
+          localStorage.setItem('mrhs_quality', level);
+        } catch (e) {}
       }
 
-      function cycleWiperMode() {
-        state.wiperMode = (state.wiperMode + 1) % 3;
-        const labels = ['OFF [V]', 'SLOW [V]', 'FAST [V]'];
-        ui.labelWipers.textContent = labels[state.wiperMode];
-        ui.labelWipers.classList.toggle('text-slate-400', state.wiperMode === 0);
-        ui.labelWipers.classList.toggle('text-emerald-400', state.wiperMode > 0);
-        ui.iconWipers.classList.toggle('text-slate-400', state.wiperMode === 0);
-        ui.iconWipers.classList.toggle('text-emerald-400', state.wiperMode > 0);
-      }
+      let savedQuality = null;
+      try { savedQuality = localStorage.getItem('mrhs_quality'); } catch (e) {}
+      applyGraphicsQuality(savedQuality || (state.isTouchDevice ? 'medium' : 'high'));
 
-      function openSettingsModal() {
+      document.querySelectorAll('.quality-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          applyGraphicsQuality(btn.dataset.quality);
+        });
+      });
+
+      function openSettingsModal(defaultTab = 'share') {
         if (state.mode === 'CRASHED') return;
         state.pausedBySettings = true;
+        audioEngine.setHorn(false);
+        state.hornPressed = false;
         mp3State.draftTracks = mp3State.savedTracks.map((t) => ({ ...t }));
         renderDraftPlaylist();
-        refreshQualityUi();
+        applyAudioMixer();
+        switchRemoteTab(defaultTab);
         ui.overlaySettings.classList.remove('hidden');
         ui.overlaySettings.classList.add('flex');
       }
@@ -3451,195 +3903,127 @@
         ui.overlaySettings.classList.remove('flex');
       }
 
-      function startGame() {
-        audioEngine.init();
-        state.mode = 'PLAYING';
-        state.pausedBySettings = false;
-        state.playerX = 1.8;
-        state.playerVx = 0;
-        state.steerAngle = 0;
-        state.speed = 18;
-        state.rpm = 2400;
-        state.gear = 2;
-        state.distance = 0;
-        state.score = 0;
-        state.combo = 1.0;
-        state.comboTimer = 0;
-        state.nearMissCount = 0;
-        state.slowMoTimer = 0;
-        state.crashT = 0;
-        state.crashCar = null;
-        state.crashShown = false;
-        state.shake = 0;
-        lookYaw = DEFAULT_LOOK_YAW;
-        lookPitch = DEFAULT_LOOK_PITCH;
-
-        ui.overlayStart.classList.add('hidden');
-        ui.overlayCrash.classList.add('hidden');
-        ui.overlayCrash.classList.remove('flex');
-        ui.overlaySettings.classList.add('hidden');
-        ui.overlaySettings.classList.remove('flex');
-
-        if (state.isTouchDevice) {
-          ui.mobileControls.classList.remove('hidden');
-        }
-
-        for (let i = 0; i < trafficPool.length; i++) {
-          spawnTrafficCar(trafficPool[i], -48 - i * 34);
+      function toggleSettingsModal() {
+        if (state.pausedBySettings) {
+          closeSettingsModal();
+        } else {
+          openSettingsModal('share');
         }
       }
 
-      function triggerCrash(car) {
-        if (state.mode === 'CRASHED') return;
-        state.mode = 'CRASHED';
-        state.crashCar = car;
-        state.crashT = 0;
-        state.crashShown = false;
-        state.shake = 1.35;
-        triggerHorn(false);
-        audioEngine.playCrash();
-
-        ui.crashFlash.classList.remove('crash-flash-anim');
-        void ui.crashFlash.offsetWidth;
-        ui.crashFlash.classList.add('crash-flash-anim');
-
-        ui.crashScore.textContent = Math.floor(state.score).toLocaleString();
-        ui.crashNearmiss.textContent = String(state.nearMissCount);
-        ui.crashDistance.textContent = `${(state.distance / 1000).toFixed(2)} km`;
-
-        setTimeout(() => {
-          if (state.mode === 'CRASHED') {
-            ui.overlayCrash.classList.remove('hidden');
-            ui.overlayCrash.classList.add('flex');
-          }
-        }, 650);
-      }
-
-      // Keyboard Controls
-      window.addEventListener('keydown', (e) => {
-        const k = (e.key || '').toLowerCase();
-        if (k === 'w' || e.key === 'ArrowUp') state.keys.up = true;
-        if (k === 's' || e.key === 'ArrowDown') state.keys.down = true;
-        if (k === 'a' || e.key === 'ArrowLeft') state.keys.left = true;
-        if (k === 'd' || e.key === 'ArrowRight') state.keys.right = true;
-        if (e.code === 'Space') state.keys.brake = true;
-
-        if (!e.repeat) {
-          if (k === 'f') cycleHeadlights();
-          if (k === 'v') cycleWiperMode();
-          if (k === 'h') triggerHorn(true);
-          if (e.key === 'Escape') {
-            if (state.pausedBySettings) closeSettingsModal();
-            else if (state.mode === 'PLAYING') openSettingsModal();
-          }
-        }
+      document.getElementById('btn-settings').addEventListener('click', () => {
+        toggleSettingsModal();
       });
 
-      window.addEventListener('keyup', (e) => {
-        const k = (e.key || '').toLowerCase();
-        if (k === 'w' || e.key === 'ArrowUp') state.keys.up = false;
-        if (k === 's' || e.key === 'ArrowDown') state.keys.down = false;
-        if (k === 'a' || e.key === 'ArrowLeft') state.keys.left = false;
-        if (k === 'd' || e.key === 'ArrowRight') state.keys.right = false;
-        if (e.code === 'Space') state.keys.brake = false;
-        if (k === 'h') triggerHorn(false);
+      document.getElementById('btn-start-connect-phone').addEventListener('click', () => {
+        const isSmallScreen = window.innerWidth <= 900 || state.isTouchDevice;
+        openSettingsModal(isSmallScreen ? 'add' : 'share');
       });
 
-      // Touch Controls
-      function bindHoldButton(btnId, onDown, onUp) {
-        const el = document.getElementById(btnId);
-        if (!el) return;
-        const down = (e) => {
-          e.preventDefault();
-          e.stopPropagation();
-          el.classList.add('active');
-          onDown();
-        };
-        const up = (e) => {
-          if (e) e.preventDefault();
-          el.classList.remove('active');
-          onUp();
-        };
-        el.addEventListener('pointerdown', down);
-        el.addEventListener('pointerup', up);
-        el.addEventListener('pointerleave', up);
-        el.addEventListener('pointercancel', up);
-      }
+      document.getElementById('btn-portrait-add-code').addEventListener('click', () => {
+        ui.portraitBlocker.classList.add('hidden');
+        ui.portraitBlocker.classList.remove('flex');
+        openSettingsModal('add');
+      });
 
-      bindHoldButton('touch-left', () => { state.keys.left = true; }, () => { state.keys.left = false; });
-      bindHoldButton('touch-right', () => { state.keys.right = true; }, () => { state.keys.right = false; });
-      bindHoldButton('touch-gas', () => { state.keys.up = true; }, () => { state.keys.up = false; });
-      bindHoldButton('touch-brake', () => { state.keys.down = true; }, () => { state.keys.down = false; });
-      bindHoldButton('touch-horn', () => { triggerHorn(true); }, () => { triggerHorn(false); });
+      document.getElementById('btn-settings-close').addEventListener('click', () => {
+        closeSettingsModal();
+      });
 
-      // HUD & Modal Buttons
-      document.getElementById('btn-start').addEventListener('click', startGame);
-      document.getElementById('btn-retry').addEventListener('click', startGame);
-      document.getElementById('btn-lights').addEventListener('click', cycleHeadlights);
-      document.getElementById('btn-wipers').addEventListener('click', cycleWiperMode);
-      document.getElementById('btn-settings').addEventListener('click', openSettingsModal);
-      document.getElementById('btn-settings-close').addEventListener('click', closeSettingsModal);
-      document.getElementById('btn-resume').addEventListener('click', closeSettingsModal);
-      document.getElementById('btn-settings-restart').addEventListener('click', startGame);
+      document.getElementById('btn-resume').addEventListener('click', () => {
+        closeSettingsModal();
+      });
 
-      // Settings Audio Mixer Sliders & Mute Buttons
-      const sliderMusicVol = document.getElementById('slider-music-vol');
-      const btnMuteMusic = document.getElementById('btn-mute-music');
-      const sliderSfxVol = document.getElementById('slider-sfx-vol');
-      const btnMuteSfx = document.getElementById('btn-mute-sfx');
+      document.getElementById('btn-settings-restart').addEventListener('click', () => {
+        closeSettingsModal();
+        startGame();
+      });
 
-      if (sliderMusicVol) {
-        sliderMusicVol.addEventListener('input', (e) => {
+      const sliderMusicEl = document.getElementById('slider-music-vol');
+      const sliderSfxEl = document.getElementById('slider-sfx-vol');
+      const btnMuteMusicEl = document.getElementById('btn-mute-music');
+      const btnMuteSfxEl = document.getElementById('btn-mute-sfx');
+
+      if (sliderMusicEl) {
+        sliderMusicEl.addEventListener('input', (e) => {
           audioMixer.musicVolume = Math.max(0, Math.min(1, Number(e.target.value) / 100));
-          if (audioMixer.musicVolume > 0 && audioMixer.musicMuted) audioMixer.musicMuted = false;
+          if (audioMixer.musicVolume > 0 && audioMixer.musicMuted) {
+            audioMixer.musicMuted = false;
+          }
           applyAudioMixer();
         });
       }
-      if (btnMuteMusic) {
-        btnMuteMusic.addEventListener('click', () => {
+
+      if (btnMuteMusicEl) {
+        btnMuteMusicEl.addEventListener('click', () => {
           audioMixer.musicMuted = !audioMixer.musicMuted;
           applyAudioMixer();
         });
       }
-      if (sliderSfxVol) {
-        sliderSfxVol.addEventListener('input', (e) => {
+
+      if (sliderSfxEl) {
+        sliderSfxEl.addEventListener('input', (e) => {
+          audioEngine.init();
           audioMixer.sfxVolume = Math.max(0, Math.min(1, Number(e.target.value) / 100));
-          if (audioMixer.sfxVolume > 0 && audioMixer.sfxMuted) audioMixer.sfxMuted = false;
+          if (audioMixer.sfxVolume > 0 && audioMixer.sfxMuted) {
+            audioMixer.sfxMuted = false;
+          }
           applyAudioMixer();
         });
       }
-      if (btnMuteSfx) {
-        btnMuteSfx.addEventListener('click', () => {
+
+      if (btnMuteSfxEl) {
+        btnMuteSfxEl.addEventListener('click', () => {
+          audioEngine.init();
           audioMixer.sfxMuted = !audioMixer.sfxMuted;
           applyAudioMixer();
         });
       }
 
-      document.getElementById('btn-fullscreen').addEventListener('click', () => {
-        if (!document.fullscreenElement) {
-          document.documentElement.requestFullscreen?.().catch(() => {});
-        } else {
-          document.exitFullscreen?.().catch(() => {});
-        }
+      ui.mp3Input.addEventListener('change', (e) => {
+        const files = Array.from(e.target.files || []);
+        files.forEach((file) => {
+          mp3State.draftTracks.push({
+            id: `${Date.now()}_${Math.random().toString(36).slice(2, 8)}`,
+            name: file.name,
+            blob: file
+          });
+        });
+        ui.mp3Input.value = '';
+        renderDraftPlaylist();
       });
 
-      // Car Audio Strip & MP3 Playlist Controls
-      ui.btnAudioToggle.addEventListener('click', () => {
-        if (mp3State.audioOn) {
+      document.getElementById('btn-settings-save').addEventListener('click', async () => {
+        const prevTrackId = mp3State.savedTracks[mp3State.currentIndex]?.id || null;
+        mp3State.savedTracks = mp3State.draftTracks.map((t) => ({ ...t }));
+        await Mp3Store.saveAll(mp3State.savedTracks);
+
+        if (!mp3State.savedTracks.length) {
           stopCarAudioPlayback(false);
-        } else {
-          playTrackAtIndex(mp3State.currentIndex);
+        } else if (mp3State.audioOn) {
+          const keptIdx = mp3State.savedTracks.findIndex((t) => t.id === prevTrackId);
+          if (keptIdx >= 0) {
+            mp3State.currentIndex = keptIdx;
+            updateAudioHudIcons();
+          } else {
+            playTrackAtIndex(0);
+          }
         }
+
+        closeSettingsModal();
+        showToast('PLAYLIST SAVED', 'text-emerald-300 border-emerald-400/40');
       });
 
-      ui.btnAudioPrev.addEventListener('click', () => {
-        if (!mp3State.savedTracks.length) return;
-        playTrackAtIndex(mp3State.currentIndex - 1);
-      });
-
-      ui.btnAudioNext.addEventListener('click', () => {
-        if (!mp3State.savedTracks.length) return;
-        playTrackAtIndex(mp3State.currentIndex + 1);
+      ui.btnAudioToggle.addEventListener('click', () => {
+        if (!mp3State.audioOn) {
+          if (!mp3State.savedTracks.length) {
+            showToast('ADD MP3 IN SETTINGS FIRST', 'text-amber-300 border-amber-400/40');
+            return;
+          }
+          playTrackAtIndex(0);
+        } else {
+          stopCarAudioPlayback(false);
+        }
       });
 
       ui.btnAudioPlayPause.addEventListener('click', () => {
@@ -3654,45 +4038,195 @@
         updateAudioHudIcons();
       });
 
-      ui.mp3Input.addEventListener('change', (e) => {
-        const files = Array.from(e.target.files || []);
-        files.forEach((file) => {
-          mp3State.draftTracks.push({
-            id: `${Date.now()}_${Math.random().toString(36).slice(2, 8)}`,
-            name: file.name.replace(/\.[^/.]+$/, ''),
-            blob: file
-          });
-        });
-        renderDraftPlaylist();
-        ui.mp3Input.value = '';
+      ui.btnAudioNext.addEventListener('click', () => {
+        if (!mp3State.audioOn || !mp3State.savedTracks.length) return;
+        playTrackAtIndex(mp3State.currentIndex + 1);
       });
 
-      document.getElementById('btn-settings-save').addEventListener('click', async () => {
-        mp3State.savedTracks = mp3State.draftTracks.map((t) => ({ ...t }));
-        await Mp3Store.saveAll(mp3State.savedTracks);
-        if (mp3State.audioOn) {
-          if (mp3State.savedTracks.length === 0) {
-            stopCarAudioPlayback(false);
-          } else {
-            playTrackAtIndex(Math.min(mp3State.currentIndex, mp3State.savedTracks.length - 1));
+      ui.btnAudioPrev.addEventListener('click', () => {
+        if (!mp3State.audioOn || !mp3State.savedTracks.length) return;
+        if (mp3State.player.currentTime > 3) {
+          mp3State.player.currentTime = 0;
+          if (mp3State.trackPaused) {
+            mp3State.trackPaused = false;
+            mp3State.player.play().catch(() => {});
+            updateAudioHudIcons();
+          }
+        } else {
+          playTrackAtIndex(mp3State.currentIndex - 1);
+        }
+      });
+
+      function updateLightVisuals() {
+        const activeMode = (state.hornPressed || state.dipperFlashTimer > 0) ? 2 : state.lightMode;
+
+        if (activeMode === 0) {
+          headlightLeft.intensity = 0.0;
+          headlightRight.intensity = 0.0;
+          headlightRoadFill.intensity = 0.0;
+          highBeamFarLight.intensity = 0.0;
+          beamConeMat.opacity = 0.0;
+          roadShaderUniforms.uBeamPower.value = 0.0;
+        } else if (activeMode === 1) {
+          headlightLeft.intensity = 6.8;
+          headlightRight.intensity = 6.8;
+          headlightLeft.angle = Math.PI * 0.25;
+          headlightRight.angle = Math.PI * 0.25;
+          headlightLeft.distance = qualityLevel === 'low' ? 100 : (qualityLevel === 'medium' ? 125 : 145);
+          headlightRight.distance = headlightLeft.distance;
+          targetLeft.position.z = -38;
+          targetRight.position.z = -38;
+          headlightRoadFill.intensity = 3.0;
+          highBeamFarLight.intensity = 0.0;
+          beamConeMat.opacity = 0.22;
+          roadShaderUniforms.uBeamPower.value = 1.0;
+        } else {
+          headlightLeft.intensity = 10.6;
+          headlightRight.intensity = 10.6;
+          headlightLeft.angle = Math.PI * 0.31;
+          headlightRight.angle = Math.PI * 0.31;
+          headlightLeft.distance = 220;
+          headlightRight.distance = 220;
+          targetLeft.position.z = -75;
+          targetRight.position.z = -75;
+          headlightRoadFill.intensity = 4.6;
+          highBeamFarLight.intensity = 4.2;
+          beamConeMat.opacity = 0.36;
+          roadShaderUniforms.uBeamPower.value = 2.0;
+        }
+
+        if (state.lightMode === 0) {
+          ui.labelLights.textContent = 'OFF [F]';
+          ui.labelLights.className = 'hidden md:inline font-mono-num text-xs font-bold text-slate-400';
+          ui.iconLights.className = 'w-4 h-4 text-slate-400';
+          ui.btnLights.classList.remove('border-amber-400/50', 'bg-amber-500/15', 'border-sky-400/40', 'bg-sky-500/10');
+        } else if (state.lightMode === 1) {
+          ui.labelLights.textContent = 'LOW [F]';
+          ui.labelLights.className = 'hidden md:inline font-mono-num text-xs font-bold text-sky-300';
+          ui.iconLights.className = 'w-4 h-4 text-sky-300';
+          ui.btnLights.classList.remove('border-amber-400/50', 'bg-amber-500/15');
+          ui.btnLights.classList.add('border-sky-400/40', 'bg-sky-500/10');
+        } else {
+          ui.labelLights.textContent = 'HIGH [F]';
+          ui.labelLights.className = 'hidden md:inline font-mono-num text-xs font-bold text-amber-300';
+          ui.iconLights.className = 'w-4 h-4 text-amber-300';
+          ui.btnLights.classList.remove('border-sky-400/40', 'bg-sky-500/10');
+          ui.btnLights.classList.add('border-amber-400/50', 'bg-amber-500/15');
+        }
+      }
+
+      function cycleHeadlights() {
+        audioEngine.init();
+        state.lightMode = (state.lightMode + 1) % 3;
+        updateLightVisuals();
+        const names = ['HEADLIGHTS: OFF', 'HEADLIGHTS: LOW BEAM', 'HEADLIGHTS: HIGH BEAM'];
+        const colors = [
+          'text-slate-300 border-white/20',
+          'text-sky-300 border-sky-400/40',
+          'text-amber-300 border-amber-400/40'
+        ];
+        showToast(names[state.lightMode], colors[state.lightMode]);
+      }
+
+      function triggerHorn(active) {
+        if (active) audioEngine.init();
+        state.hornPressed = active;
+        audioEngine.setHorn(active);
+        const touchHornBtn = document.getElementById('touch-horn');
+        const desktopHornBtn = document.getElementById('btn-horn');
+        if (touchHornBtn) touchHornBtn.classList.toggle('active', active);
+        if (desktopHornBtn) {
+          desktopHornBtn.classList.toggle('bg-amber-500/40', active);
+          desktopHornBtn.classList.toggle('border-amber-300', active);
+        }
+
+        if (active) {
+          state.dipperFlashTimer = 0.28;
+          for (let i = 0; i < trafficPool.length; i++) {
+            const v = trafficPool[i];
+            const distAhead = -v.z;
+            if (distAhead > 4 && distAhead < 85 && Math.abs(v.x - state.playerX) < 3.6) {
+              if (v.isOncoming) {
+                v.headFlashTimer = 0.55;
+              } else {
+                v.brakeFlashTimer = 0.35;
+                const candLanes = SAME_DIR_LANES.filter((l) => l !== v.laneIdx);
+                if (candLanes.length > 0 && Math.random() < 0.65) {
+                  v.targetLaneIdx = candLanes[0];
+                }
+              }
+            }
           }
         }
-        closeSettingsModal();
-        showToast('SETTINGS SAVED', 'text-emerald-300 border-emerald-400/40');
-      });
-
-      // Orientation & Resize Handling
-      function checkOrientation() {
-        const isPortrait = state.isTouchDevice && window.innerHeight > window.innerWidth;
-        state.isPortraitBlocked = isPortrait;
-        ui.portraitBlocker.classList.toggle('hidden', !isPortrait);
-        ui.portraitBlocker.classList.toggle('flex', isPortrait);
+        updateLightVisuals();
       }
+
+      function cycleWiperMode() {
+        audioEngine.init();
+        state.wiperMode = (state.wiperMode + 1) % 3;
+        const labels = ['OFF [V]', 'SLOW [V]', 'FAST [V]'];
+        const labelColors = [
+          'hidden md:inline font-mono-num text-xs font-bold text-slate-400',
+          'hidden md:inline font-mono-num text-xs font-bold text-emerald-400',
+          'hidden md:inline font-mono-num text-xs font-bold text-sky-400'
+        ];
+        const iconColors = [
+          'w-4 h-4 text-slate-400',
+          'w-4 h-4 text-emerald-400',
+          'w-4 h-4 text-sky-400'
+        ];
+        ui.labelWipers.textContent = labels[state.wiperMode];
+        ui.labelWipers.className = labelColors[state.wiperMode];
+        ui.iconWipers.className = iconColors[state.wiperMode];
+      }
+
+      document.getElementById('btn-lights').addEventListener('click', cycleHeadlights);
+      document.getElementById('btn-wipers').addEventListener('click', cycleWiperMode);
+
+      const desktopHornEl = document.getElementById('btn-horn');
+      desktopHornEl.addEventListener('mousedown', (e) => { e.preventDefault(); triggerHorn(true); });
+      desktopHornEl.addEventListener('mouseup', () => triggerHorn(false));
+      desktopHornEl.addEventListener('mouseleave', () => triggerHorn(false));
+
+      document.getElementById('btn-fullscreen').addEventListener('click', () => {
+        if (!document.fullscreenElement) {
+          document.documentElement.requestFullscreen?.().catch(() => {});
+        } else {
+          document.exitFullscreen?.().catch(() => {});
+        }
+      });
 
       document.getElementById('btn-force-landscape').addEventListener('click', () => {
         document.documentElement.requestFullscreen?.().catch(() => {});
         screen.orientation?.lock?.('landscape').catch(() => {});
       });
+
+      function checkOrientation() {
+        if (remoteLink.isControllerMode) {
+          state.isPortraitBlocked = false;
+          ui.portraitBlocker.classList.add('hidden');
+          ui.portraitBlocker.classList.remove('flex');
+          return;
+        }
+        const isSmallScreen = window.innerWidth <= 900 || state.isTouchDevice;
+        const isPortrait = window.innerHeight > window.innerWidth;
+
+        if (isSmallScreen && isPortrait && !state.pausedBySettings) {
+          state.isPortraitBlocked = true;
+          ui.portraitBlocker.classList.remove('hidden');
+          ui.portraitBlocker.classList.add('flex');
+        } else {
+          state.isPortraitBlocked = false;
+          ui.portraitBlocker.classList.add('hidden');
+          ui.portraitBlocker.classList.remove('flex');
+        }
+
+        if (state.isTouchDevice && !isPortrait) {
+          ui.mobileControls.classList.remove('hidden');
+        } else {
+          ui.mobileControls.classList.add('hidden');
+        }
+      }
 
       window.addEventListener('resize', () => {
         camera.aspect = window.innerWidth / window.innerHeight;
@@ -3700,376 +4234,545 @@
         renderer.setSize(window.innerWidth, window.innerHeight);
         checkOrientation();
       });
+      window.addEventListener('orientationchange', checkOrientation);
       checkOrientation();
 
+      // Keyboard Controls
+      window.addEventListener('keydown', (e) => {
+        if (document.activeElement && document.activeElement.tagName === 'INPUT') return;
+        const code = e.code;
+        if (code === 'Escape') {
+          e.preventDefault();
+          toggleSettingsModal();
+          return;
+        }
+        if (state.pausedBySettings) return;
+
+        if (code === 'KeyW' || code === 'ArrowUp') state.keys.up = true;
+        if (code === 'KeyS' || code === 'ArrowDown') state.keys.down = true;
+        if (code === 'KeyA' || code === 'ArrowLeft') state.keys.left = true;
+        if (code === 'KeyD' || code === 'ArrowRight') state.keys.right = true;
+        if (code === 'Space') {
+          e.preventDefault();
+          state.keys.brake = true;
+        }
+        if (code === 'KeyH') {
+          e.preventDefault();
+          triggerHorn(true);
+        }
+        if (code === 'KeyF' && !e.repeat) cycleHeadlights();
+        if (code === 'KeyV' && !e.repeat) cycleWiperMode();
+        if ((code === 'Enter' || code === 'Space') && state.mode === 'START') {
+          startGame();
+        }
+        if (code === 'KeyR' && state.mode === 'CRASHED') {
+          startGame();
+        }
+      });
+
+      window.addEventListener('keyup', (e) => {
+        const code = e.code;
+        if (code === 'KeyW' || code === 'ArrowUp') state.keys.up = false;
+        if (code === 'KeyS' || code === 'ArrowDown') state.keys.down = false;
+        if (code === 'KeyA' || code === 'ArrowLeft') state.keys.left = false;
+        if (code === 'KeyD' || code === 'ArrowRight') state.keys.right = false;
+        if (code === 'Space') state.keys.brake = false;
+        if (code === 'KeyH') triggerHorn(false);
+      });
+
+      // Touch Controls
+      function bindTouchButton(id, onDown, onUp) {
+        const el = document.getElementById(id);
+        if (!el) return;
+        const start = (e) => {
+          e.preventDefault();
+          audioEngine.init();
+          el.classList.add('active');
+          onDown();
+        };
+        const end = (e) => {
+          if (e) e.preventDefault();
+          el.classList.remove('active');
+          onUp();
+        };
+        el.addEventListener('touchstart', start, { passive: false });
+        el.addEventListener('touchend', end, { passive: false });
+        el.addEventListener('touchcancel', end, { passive: false });
+        el.addEventListener('mousedown', start);
+        el.addEventListener('mouseup', end);
+        el.addEventListener('mouseleave', end);
+      }
+
+      bindTouchButton('touch-left', () => { state.keys.left = true; }, () => { state.keys.left = false; });
+      bindTouchButton('touch-right', () => { state.keys.right = true; }, () => { state.keys.right = false; });
+      bindTouchButton('touch-gas', () => { state.keys.up = true; }, () => { state.keys.up = false; });
+      bindTouchButton('touch-brake', () => { state.keys.down = true; }, () => { state.keys.down = false; });
+      bindTouchButton('touch-horn', () => { triggerHorn(true); }, () => { triggerHorn(false); });
+
+      // Free Cockpit Look via Mouse Drag / Swipe
+      let lookYaw = 0;
+      let lookPitch = -0.025;
+      let isDraggingLook = false;
+      let lastPointerX = 0;
+      let lastPointerY = 0;
+
+      container.addEventListener('mousedown', (e) => {
+        isDraggingLook = true;
+        lastPointerX = e.clientX;
+        lastPointerY = e.clientY;
+      });
+      window.addEventListener('mousemove', (e) => {
+        if (!isDraggingLook) return;
+        const dx = e.clientX - lastPointerX;
+        const dy = e.clientY - lastPointerY;
+        lastPointerX = e.clientX;
+        lastPointerY = e.clientY;
+        lookYaw = Math.max(-0.62, Math.min(0.62, lookYaw - dx * 0.0024));
+        lookPitch = Math.max(-0.24, Math.min(0.24, lookPitch - dy * 0.0018));
+      });
+      window.addEventListener('mouseup', () => {
+        isDraggingLook = false;
+      });
+
+      container.addEventListener('touchstart', (e) => {
+        if (e.touches.length === 1) {
+          isDraggingLook = true;
+          lastPointerX = e.touches[0].clientX;
+          lastPointerY = e.touches[0].clientY;
+        }
+      }, { passive: true });
+      container.addEventListener('touchmove', (e) => {
+        if (!isDraggingLook || e.touches.length !== 1) return;
+        const dx = e.touches[0].clientX - lastPointerX;
+        const dy = e.touches[0].clientY - lastPointerY;
+        lastPointerX = e.touches[0].clientX;
+        lastPointerY = e.touches[0].clientY;
+        lookYaw = Math.max(-0.55, Math.min(0.55, lookYaw - dx * 0.0028));
+        lookPitch = Math.max(-0.2, Math.min(0.2, lookPitch - dy * 0.0022));
+      }, { passive: true });
+      container.addEventListener('touchend', () => {
+        isDraggingLook = false;
+      });
+
       // =========================================================================
-      // 12. MAIN SIMULATION & RENDER LOOP
+      // 12. GAME START, RESET & CRASH TRIGGERS
       // =========================================================================
-      let lastFrameTime = performance.now();
-      let frameCounter = 0;
-      let lastWiperHalfCycle = -1;
+      function startGame() {
+        audioEngine.init();
+        if (state.isTouchDevice) {
+          document.documentElement.requestFullscreen?.().catch(() => {});
+          screen.orientation?.lock?.('landscape').catch(() => {});
+        }
 
-      function animate(now) {
-        requestAnimationFrame(animate);
-        try {
-          frameCounter++;
-          const rawDt = Math.min(0.05, Math.max(0.001, (now - lastFrameTime) / 1000));
-          lastFrameTime = now;
+        state.mode = 'PLAYING';
+        state.pausedBySettings = false;
+        state.playerX = 1.8;
+        state.playerVx = 0;
+        state.steerAngle = 0;
+        state.speed = 16.0;
+        state.rpm = 2400;
+        state.gear = 2;
+        state.distance = 0;
+        state.score = 0;
+        state.combo = 1.0;
+        state.comboTimer = 0;
+        state.nearMissCount = 0;
+        state.slowMoTimer = 0;
+        state.crashT = 0;
+        state.crashCar = null;
+        state.crashShown = false;
+        state.shake = 0;
+        lookYaw = 0;
+        lookPitch = -0.025;
 
-          const isPaused = state.pausedBySettings || state.isPortraitBlocked;
-          monitorPerformance(now, state.mode === 'PLAYING' && !isPaused);
+        ui.overlayStart.classList.add('hidden');
+        ui.overlayCrash.classList.add('hidden');
+        ui.overlayCrash.classList.remove('flex');
+        ui.overlaySettings.classList.add('hidden');
+        ui.overlaySettings.classList.remove('flex');
+        updateLightVisuals();
 
-          if (state.slowMoTimer > 0) {
-            state.slowMoTimer = Math.max(0, state.slowMoTimer - rawDt);
-          }
-          const timeScale = isPaused ? 0 : (state.slowMoTimer > 0 ? 0.58 : 1.0);
-          const dt = rawDt * timeScale;
-
-          // 1. Vehicle Longitudinal & Lateral Physics
-          let throttle = 0;
-          if (state.mode === 'PLAYING' && !isPaused) {
-            throttle = state.keys.up ? 1 : 0;
-            const brakeInput = (state.keys.down || state.keys.brake) ? 1 : 0;
-            const maxSpeed = 68.0; // ~245 km/h
-
-            if (throttle > 0) {
-              const accel = 18.5 * (1 - (state.speed / maxSpeed) * 0.52);
-              state.speed = Math.min(maxSpeed, state.speed + accel * dt);
-            } else {
-              state.speed = Math.max(0, state.speed - (3.4 + state.speed * 0.045) * dt);
-            }
-
-            if (brakeInput > 0) {
-              state.speed = Math.max(0, state.speed - 36.0 * dt);
-            }
-
-            const steerInput = (state.keys.right ? 1 : 0) - (state.keys.left ? 1 : 0);
-            state.steerAngle = THREE.MathUtils.lerp(state.steerAngle, steerInput, Math.min(1, dt * 11));
-
-            const speedFactor = Math.min(1, state.speed / 11);
-            const targetVx = state.steerAngle * 9.6 * speedFactor;
-            state.playerVx = THREE.MathUtils.lerp(state.playerVx, targetVx, Math.min(1, dt * 8.5));
-            state.playerX += state.playerVx * dt;
-
-            const maxBound = ROAD_WIDTH * 0.5 - 1.05;
-            if (Math.abs(state.playerX) > maxBound) {
-              state.playerX = Math.sign(state.playerX) * maxBound;
-              state.playerVx *= -0.35;
-              state.speed *= 0.96;
-              state.shake = Math.max(state.shake, 0.25);
-            }
-
-            // Automatic 6-speed gearbox & RPM curve
-            const gearThresholds = [0, 13, 24, 35, 47, 58, 999];
-            let newGear = 1;
-            for (let g = 1; g <= 6; g++) {
-              if (state.speed >= gearThresholds[g - 1]) newGear = g;
-            }
-            if (newGear !== state.gear) {
-              state.gear = newGear;
-              audioEngine.playShiftClunk();
-            }
-            const gMin = gearThresholds[state.gear - 1];
-            const gMax = Math.min(68, gearThresholds[state.gear]);
-            const gearRatio = Math.min(1, Math.max(0, (state.speed - gMin) / Math.max(1, gMax - gMin)));
-            const targetRpm = state.speed < 0.5 ? 900 : (2100 + gearRatio * 4900 + throttle * 450);
-            state.rpm = THREE.MathUtils.lerp(state.rpm, targetRpm, Math.min(1, dt * 10));
-
-            // Distance & Score
-            state.distance += state.speed * dt;
-            if (state.comboTimer > 0) {
-              state.comboTimer -= dt;
-              if (state.comboTimer <= 0) state.combo = 1.0;
-            }
-            const oncomingBonus = state.playerX < -0.2 ? 1.5 : 1.0;
-            state.score += state.speed * dt * 1.4 * state.combo * oncomingBonus;
-          } else if (state.mode === 'START') {
-            state.speed = 16;
-            state.rpm = 2200;
-            state.gear = 2;
-            state.playerX = 1.8 + Math.sin(now * 0.0008) * 0.22;
-            state.steerAngle = Math.cos(now * 0.0008) * 0.06;
-          } else if (state.mode === 'CRASHED') {
-            state.speed = Math.max(0, state.speed - 28 * dt);
-            state.rpm = 0;
-          }
-
-          audioEngine.update(state.speed, state.rpm, throttle, isPaused || state.mode !== 'PLAYING');
-
-          // 2. Scroll Wet Asphalt, Puddles & Highway Reflectors
-          const scrollDelta = state.speed * dt;
-          state.roadScroll += scrollDelta;
-          roadTextures.map.offset.y -= scrollDelta * 0.04736;
-          roadTextures.roughnessMap.offset.y -= scrollDelta * 0.04736;
-          roadTextures.normalMap.offset.y -= scrollDelta * 0.1894;
-
-          if (state.dipperFlashTimer > 0) {
-            state.dipperFlashTimer = Math.max(0, state.dipperFlashTimer - rawDt);
-          }
-          const effectiveLightMode = (state.hornPressed || state.dipperFlashTimer > 0) ? 2 : state.lightMode;
-          const beamPower = effectiveLightMode === 2 ? 2.0 : (effectiveLightMode === 1 ? 1.0 : 0.0);
-
-          roadShaderUniforms.uTime.value = now * 0.001;
-          roadShaderUniforms.uScroll.value = state.roadScroll;
-          roadShaderUniforms.uPlayerX.value = state.playerX;
-          roadShaderUniforms.uBeamPower.value = beamPower;
-
-          const totalPropSpan = PROP_COUNT * PROP_SPACING;
-          const studBeamDist = effectiveLightMode === 2 ? 115 : (effectiveLightMode === 1 ? 58 : 0);
-          for (let i = 0; i < PROP_COUNT; i++) {
-            const p = highwayProps[i];
-            p.z += scrollDelta;
-            if (p.z > 14) p.z -= totalPropSpan;
-
-            p.lPost.position.z = p.z;
-            p.rPost.position.z = p.z;
-            p.lRef.position.z = p.z;
-            p.rRef.position.z = p.z;
-            p.centerStud.position.z = p.z;
-            p.laneStud.position.z = p.z;
-
-            const distAhead = Math.max(0, -p.z);
-            const litAlpha = (studBeamDist > 0 && distAhead < studBeamDist)
-              ? Math.pow(1 - distAhead / studBeamDist, 1.35) * 0.90
-              : Math.max(0.07, 0.22 * (1 - Math.min(1, distAhead / 95)));
-            p.lRefMat.opacity = litAlpha;
-            p.rRefMat.opacity = litAlpha;
-            p.centerStudMat.opacity = litAlpha;
-            p.laneStudMat.opacity = litAlpha;
-          }
-
-          // 3. Player Headlights, Cockpit Transform, Smooth View Recenter & Camera
-          headlightLeft.position.x = state.playerX - 0.68;
-          headlightRight.position.x = state.playerX + 0.68;
-          targetLeft.position.x = state.playerX - 1.3 + state.steerAngle * 2.4;
-          targetRight.position.x = state.playerX + 1.3 + state.steerAngle * 2.4;
-          headlightRoadFill.position.x = state.playerX;
-          highBeamFarLight.position.x = state.playerX;
-          leftBeamCone.position.x = state.playerX - 0.72 + state.steerAngle * 0.7;
-          rightBeamCone.position.x = state.playerX + 0.72 + state.steerAngle * 0.7;
-
-          if (effectiveLightMode === 0) {
-            headlightLeft.intensity = 0.0;
-            headlightRight.intensity = 0.0;
-            headlightRoadFill.intensity = 0.0;
-            highBeamFarLight.intensity = 0.0;
-            beamConeMat.opacity = 0.0;
-            leftBeamCone.visible = false;
-            rightBeamCone.visible = false;
-          } else if (effectiveLightMode === 1) {
-            headlightLeft.intensity = 6.5;
-            headlightRight.intensity = 6.5;
-            headlightLeft.distance = 140;
-            headlightRight.distance = 140;
-            headlightRoadFill.intensity = 2.6;
-            highBeamFarLight.intensity = 0.0;
-            beamConeMat.opacity = 0.18;
-            leftBeamCone.visible = true;
-            rightBeamCone.visible = true;
-          } else {
-            headlightLeft.intensity = 11.5;
-            headlightRight.intensity = 11.5;
-            headlightLeft.distance = 210;
-            headlightRight.distance = 210;
-            headlightRoadFill.intensity = 3.2;
-            highBeamFarLight.intensity = 4.4;
-            beamConeMat.opacity = 0.30;
-            leftBeamCone.visible = true;
-            rightBeamCone.visible = true;
-          }
-
-          if (state.shake > 0) {
-            state.shake = Math.max(0, state.shake - rawDt * 2.6);
-          }
-          const shX = (Math.random() - 0.5) * 0.06 * state.shake;
-          const shY = (Math.random() - 0.5) * 0.05 * state.shake;
-          const shR = (Math.random() - 0.5) * 0.04 * state.shake;
-
-          cockpitGroup.position.x = state.playerX + shX;
-          cockpitGroup.position.y = shY;
-          cockpitGroup.rotation.z = -state.playerVx * 0.0038;
-          steeringGroup.rotation.z = state.steerAngle * 0.55;
-          hornBtnMesh.material.color.setHex(state.hornPressed ? 0xfbbf24 : 0x38bdf8);
-
-          // Smoothly recenter forward view as soon as drag ends or player accelerates
-          const isAccelerating = state.keys.up && state.mode === 'PLAYING' && !isPaused;
-          if (!isDraggingLook || isAccelerating) {
-            const snapSpeed = isAccelerating ? 11.5 : 7.5;
-            const blend = 1 - Math.exp(-snapSpeed * rawDt);
-            lookYaw += (DEFAULT_LOOK_YAW - lookYaw) * blend;
-            lookPitch += (DEFAULT_LOOK_PITCH - lookPitch) * blend;
-            if (Math.abs(lookYaw - DEFAULT_LOOK_YAW) < 0.0005) lookYaw = DEFAULT_LOOK_YAW;
-            if (Math.abs(lookPitch - DEFAULT_LOOK_PITCH) < 0.0005) lookPitch = DEFAULT_LOOK_PITCH;
-          }
-
-          camera.position.set(
-            state.playerX + state.playerVx * 0.004 + shX,
-            CABIN_EYE_Y + shY + Math.sin(now * 0.05) * 0.002 * Math.min(1, state.speed / 30),
-            CABIN_EYE_Z
-          );
-          camera.rotation.order = 'YXZ';
-          camera.rotation.y = lookYaw - state.playerVx * 0.005 + shR * 0.05;
-          camera.rotation.x = lookPitch + shR * 0.04;
-          camera.rotation.z = -state.playerVx * 0.0032 + shR * 0.08;
-
-          // 4. Update Windshield Wipers & Rain Streaks
-          let wiperAngle = 0;
-          if (state.wiperMode > 0) {
-            const wiperSpeed = state.wiperMode === 2 ? 7.2 : 4.2;
-            state.wiperPhase += wiperSpeed * dt;
-            const halfCycle = Math.floor(state.wiperPhase / Math.PI);
-            if (halfCycle !== lastWiperHalfCycle && !isPaused && state.mode === 'PLAYING') {
-              lastWiperHalfCycle = halfCycle;
-              audioEngine.playWiperSweep(state.wiperMode === 2);
-            }
-            wiperAngle = (Math.sin(state.wiperPhase) * 0.5 + 0.5) * 1.15 - 0.25;
-          }
-          leftWiper.rotation.z = -wiperAngle;
-          rightWiper.rotation.z = -wiperAngle;
-
-          updateWindshieldCanvas(dt, wiperAngle);
-          updateRain(dt);
-
-          // 5. Update Traffic Vehicles, Near Misses & Collisions
-          for (let i = 0; i < trafficPool.length; i++) {
-            const car = trafficPool[i];
-            if (!car.mesh) continue;
-
-            const relZSpeed = state.speed - car.speed;
-            car.mesh.position.z += relZSpeed * dt;
-
-            if (car.brakeFlashTimer > 0) {
-              car.brakeFlashTimer = Math.max(0, car.brakeFlashTimer - rawDt);
-            }
-            if (car.headFlashTimer > 0) {
-              car.headFlashTimer = Math.max(0, car.headFlashTimer - rawDt);
-            }
-            if (car.bumpCd > 0) car.bumpCd -= rawDt;
-
-            // Distance-attenuated realistic automotive light bloom & wet road reflections
-            const distToPlayer = Math.max(1.0, Math.abs(car.mesh.position.z));
-            const distAtten = THREE.MathUtils.clamp(1.15 - distToPlayer / 210, 0.22, 1.0);
-
-            const tailScale = (car.brakeFlashTimer > 0 ? 2.25 : 1.35) * (0.65 + 0.35 * distAtten);
-            car.leftTailSprite.scale.set(tailScale, tailScale * 0.64, 1);
-            car.rightTailSprite.scale.set(tailScale, tailScale * 0.64, 1);
-            car.leftTailSprite.material.opacity = (car.brakeFlashTimer > 0 ? 0.95 : 0.72) * distAtten;
-            car.rightTailSprite.material.opacity = (car.brakeFlashTimer > 0 ? 0.95 : 0.72) * distAtten;
-            if (car.redStreak) {
-              car.redStreak.material.opacity = (car.brakeFlashTimer > 0 ? 0.38 : 0.22) * distAtten;
-            }
-
-            const baseHeadScale = car.isOncoming ? 2.15 : 1.35;
-            const headScale = (car.headFlashTimer > 0 ? 3.4 : baseHeadScale) * (0.65 + 0.35 * distAtten);
-            car.leftHeadSprite.scale.set(headScale, headScale * 0.64, 1);
-            car.rightHeadSprite.scale.set(headScale, headScale * 0.64, 1);
-            const headBaseOp = car.headFlashTimer > 0 ? 0.96 : (car.isOncoming ? 0.78 : 0.44);
-            car.leftHeadSprite.material.opacity = headBaseOp * distAtten;
-            car.rightHeadSprite.material.opacity = headBaseOp * distAtten;
-            if (car.headStreak) {
-              const streakBaseOp = car.headFlashTimer > 0 ? 0.56 : (car.isOncoming ? 0.36 : 0.16);
-              car.headStreak.material.opacity = streakBaseOp * distAtten;
-            }
-
-            if (car.spraySprites) {
-              const sprayLitBoost = effectiveLightMode === 0 ? 0.18 : 1.0;
-              const sprayOp = Math.min(0.42, Math.abs(car.speed) * 0.014) * sprayLitBoost * distAtten;
-              for (let s = 0; s < car.spraySprites.length; s++) {
-                car.spraySprites[s].material.opacity = sprayOp;
-              }
-            }
-
-            if (state.mode === 'PLAYING' && !isPaused) {
-              const dx = Math.abs(car.mesh.position.x - state.playerX);
-              const dz = Math.abs(car.mesh.position.z - 0);
-              const hitHalfW = car.width * 0.45 + 0.78;
-              const hitHalfL = car.length * 0.47 + 1.85;
-
-              // Near-Miss Detection
-              if (!car.passed && car.mesh.position.z > hitHalfL + 1.2) {
-                car.passed = true;
-                if (dx < hitHalfW + 1.55 && state.speed > 24) {
-                  state.nearMissCount += 1;
-                  state.combo = Math.min(5.0, +(state.combo + 0.25).toFixed(2));
-                  state.comboTimer = 4.5;
-                  const bonus = Math.round((car.isOncoming ? 350 : 200) * state.combo);
-                  state.score += bonus;
-                  state.slowMoTimer = 0.22;
-                  audioEngine.playDopplerWhoosh(Math.abs(relZSpeed), car.isOncoming);
-                  showToast(
-                    `${car.isOncoming ? 'ONCOMING ' : ''}NEAR MISS +${bonus}`,
-                    car.isOncoming ? 'text-amber-300 border-amber-400/50' : 'text-sky-300 border-sky-400/40'
-                  );
-                }
-              }
-
-              // Collision Detection
-              if (dz < hitHalfL && dx < hitHalfW) {
-                const hitFromBehind = !car.isOncoming && car.mesh.position.z > 0.4;
-                if (hitFromBehind) {
-                  if (!(car.bumpCd > 0)) {
-                    const closing = Math.max(0, car.speed - state.speed);
-                    state.speed = Math.min(68, state.speed + closing * 0.55 + 1.5);
-                    car.speed = Math.max(6, state.speed * 0.85);
-                    car.bumpCd = 0.8;
-                    state.shake = Math.max(state.shake, 0.5);
-                    audioEngine.playShiftClunk();
-                    showToast('REAR-ENDED!', 'text-amber-300 border-amber-400/40');
-                  }
-                } else {
-                  triggerCrash(car);
-                }
-              }
-            }
-
-            if (car.mesh.position.z > 24 || car.mesh.position.z < -320) {
-              spawnTrafficCar(car, -165 - Math.random() * 110);
-            }
-          }
-
-          // 6. Update Digital Dashboard Cluster & HUD Elements
-          const kmhDisplay = Math.round(state.speed * 3.6);
-          if (frameCounter % qualityCfg.clusterEvery === 0) {
-            drawInstrumentCluster(
-              kmhDisplay,
-              state.rpm,
-              state.gear,
-              effectiveLightMode === 2,
-              state.hornPressed
-            );
-          }
-
-          ui.hudScore.textContent = Math.floor(state.score).toLocaleString();
-          ui.hudCombo.textContent = `${state.combo.toFixed(1)}x`;
-          ui.hudDistance.innerHTML = `${(state.distance / 1000).toFixed(2)} <span class="text-[10px] md:text-xs font-normal text-slate-400">km</span>`;
-          ui.hudGear.textContent = kmhDisplay < 2 ? 'P' : `D${state.gear}`;
-          ui.hudSpeed.textContent = String(kmhDisplay);
-
-          const isOncomingLane = state.playerX < -0.2 && state.mode === 'PLAYING';
-          if (ui.hudOncomingWarn) {
-            ui.hudOncomingWarn.classList.toggle('hidden', !isOncomingLane);
-          }
-          if (ui.mobileOncomingPill) {
-            ui.mobileOncomingPill.classList.toggle('hidden', !isOncomingLane);
-          }
-
-          // 7. Render Live Cockpit Mirrors & Main Viewport
-          if (frameCounter % qualityCfg.mirrorEvery === 0) {
-            updateCockpitMirrors();
-          }
-          renderer.render(scene, camera);
-        } catch (err) {
-          console.error(err);
+        for (let i = 0; i < trafficPool.length; i++) {
+          const lane = i % 4;
+          const z = -65 - i * 26 - Math.random() * 12;
+          recycleTrafficVehicle(trafficPool[i], z);
+          trafficPool[i].laneIdx = lane;
+          trafficPool[i].targetLaneIdx = lane;
+          trafficPool[i].x = LANE_CENTERS[lane];
+          trafficPool[i].z = z;
+          trafficPool[i].mesh.position.set(LANE_CENTERS[lane], 0, z);
+          trafficPool[i].mesh.rotation.y = ONCOMING_LANES.includes(lane) ? Math.PI : 0;
+          trafficPool[i].mesh.rotation.z = 0;
         }
       }
 
-      window.addEventListener('load', () => {
-        requestAnimationFrame(animate);
-      });
-    } catch (err) {
-      console.error('Initialization error:', err);
-    }
-  })();
-  </script>
-</body>
-</html>
+      document.getElementById('btn-start').addEventListener('click', startGame);
+      document.getElementById('btn-retry').addEventListener('click', startGame);
+
+      function triggerCrash(hitVehicle = null) {
+        if (state.mode === 'CRASHED') return;
+        state.mode = 'CRASHED';
+        state.slowMoTimer = 0.72;
+        state.crashT = 0;
+        state.crashCar = hitVehicle;
+        state.crashShown = false;
+        state.shake = 1.25;
+        audioEngine.playCrash();
+
+        if (ui.crashFlash) {
+          ui.crashFlash.classList.remove('crash-flash-anim');
+          void ui.crashFlash.offsetWidth;
+          ui.crashFlash.classList.add('crash-flash-anim');
+        }
+      }
+
+      function revealCrashCard() {
+        if (state.crashShown) return;
+        state.crashShown = true;
+        ui.crashScore.textContent = Math.floor(state.score).toLocaleString();
+        ui.crashNearmiss.textContent = state.nearMissCount.toString();
+        ui.crashDistance.textContent = `${(state.distance / 1000).toFixed(2)} km`;
+        ui.overlayCrash.classList.remove('hidden');
+        ui.overlayCrash.classList.add('flex');
+      }
+
+      // =========================================================================
+      // 13. MAIN SIMULATION & RENDER LOOP
+      // =========================================================================
+      // WIRELESS MOBILE CONTROLLER (PEERJS WEBRTC + BROADCASTCHANNEL FALLBACK)
+      // =========================================================================
+      const remoteLink = {
+        peer: null,
+        conn: null,
+        localBus: null,
+        hostCode: '',
+        isControllerMode: false,
+        transportMode: 'webrtc',
+        wheelAngle: 0,
+        wheelDragging: false,
+        gyroEnabled: false,
+        touchSteer: 0,
+        gyroSteer: 0,
+        gas: false,
+        brake: false,
+        horn: false,
+        lastTelemetryTime: 0
+      };
+// ... existing code ... -->
+      function handleIncomingRemoteMessage(msg) {
+        if (!msg || typeof msg !== 'object') return;
+        if (msg.type === 'ctrl') {
+          state.remoteInput.active = true;
+          state.remoteInput.steer = Math.max(-1, Math.min(1, Number(msg.steer) || 0));
+          state.remoteInput.gas = Boolean(msg.gas);
+          state.remoteInput.brake = Boolean(msg.brake);
+          triggerHorn(Boolean(msg.horn));
+        } else if (msg.type === 'action') {
+          if (msg.cmd === 'lights') cycleHeadlights();
+          else if (msg.cmd === 'wipers') cycleWiperMode();
+          else if (msg.cmd === 'start' && (state.mode === 'START' || state.mode === 'CRASHED')) {
+            startGame();
+          }
+        }
+      }
+
+      function onRemoteControllerPaired(statusLabel = 'Mobile controller paired & active!') {
+        state.remoteInput.active = true;
+        ui.hudRemoteBadge.classList.remove('hidden');
+        ui.hudRemoteBadge.classList.add('flex');
+        updateHostStatusUi(statusLabel, 'LINKED', 'connected');
+        showToast('PHONE CONTROLLER CONNECTED!', 'text-emerald-300 border-emerald-400/50');
+        if (state.pausedBySettings) {
+          closeSettingsModal();
+        }
+        if (state.mode === 'START') {
+          startGame();
+        }
+      }
+
+      function onRemoteControllerUnpaired() {
+        state.remoteInput.active = false;
+        state.remoteInput.steer = 0;
+        state.remoteInput.gas = false;
+        state.remoteInput.brake = false;
+        triggerHorn(false);
+        ui.hudRemoteBadge.classList.add('hidden');
+        ui.hudRemoteBadge.classList.remove('flex');
+        updateHostStatusUi('Controller disconnected. Waiting for code...', 'READY', 'ready');
+        showToast('PHONE CONTROLLER DISCONNECTED', 'text-amber-300 border-amber-400/40');
+      }
+
+      function enableLocalChannelFallback(code, reasonNote) {
+        remoteLink.transportMode = 'local';
+        if (remoteLink.localBus) {
+          try { remoteLink.localBus.close(); } catch (e) {}
+        }
+        if (typeof BroadcastChannel !== 'undefined') {
+          const ch = new BroadcastChannel(`drd-highway-local-${code}`);
+          remoteLink.localBus = ch;
+          ch.onmessage = (ev) => {
+            const msg = ev.data;
+            if (!msg || typeof msg !== 'object') return;
+            if (msg.type === 'hello') {
+              ch.postMessage({ type: 'welcome', code });
+              onRemoteControllerPaired('Local tab/window controller paired!');
+            } else if (msg.type === 'bye') {
+              onRemoteControllerUnpaired();
+            } else {
+              handleIncomingRemoteMessage(msg);
+            }
+          };
+        }
+        updateHostStatusUi(
+          reasonNote || 'Ready! Open this URL in another tab/window or deploy externally for phone Wi-Fi.',
+          'READY (LOCAL)',
+          'ready'
+        );
+      }
+
+      function initHostPeer(retriesLeft = 4) {
+        if (remoteLink.peer) {
+          try { remoteLink.peer.destroy(); } catch (e) {}
+          remoteLink.peer = null;
+        }
+        if (remoteLink.localBus) {
+          try { remoteLink.localBus.close(); } catch (e) {}
+          remoteLink.localBus = null;
+        }
+
+        const code = generateUniqueFourDigitCode();
+        remoteLink.hostCode = code;
+        remoteDom.hostCodeText.textContent = code;
+        updateHostStatusUi('Generating unique room code...', 'CONNECTING', 'wait');
+
+        if (typeof Peer === 'undefined') {
+          enableLocalChannelFallback(code, 'Ready (local mode — open a 2nd tab with this code to test).');
+          return;
+        }
+
+        try {
+          const peerId = `drd-highway-host-${code}`;
+          const peer = new Peer(peerId, { debug: 0 });
+          remoteLink.peer = peer;
+          remoteLink.transportMode = 'webrtc';
+
+          peer.on('open', () => {
+            updateHostStatusUi('Waiting for mobile controller to connect...', 'READY', 'ready');
+          });
+
+          peer.on('connection', (conn) => {
+            if (remoteLink.conn && remoteLink.conn.open) {
+              try { remoteLink.conn.close(); } catch (e) {}
+            }
+            remoteLink.conn = conn;
+
+            conn.on('open', () => {
+              onRemoteControllerPaired('Mobile controller paired & active!');
+            });
+
+            conn.on('data', handleIncomingRemoteMessage);
+            conn.on('close', onRemoteControllerUnpaired);
+            conn.on('error', onRemoteControllerUnpaired);
+          });
+
+          peer.on('error', (err) => {
+            if (err && err.type === 'unavailable-id' && retriesLeft > 0) {
+              initHostPeer(retriesLeft - 1);
+            } else {
+              enableLocalChannelFallback(code, 'Canvas sandbox blocks external WebSocket — local tab pairing active!');
+            }
+          });
+        } catch (wsErr) {
+          enableLocalChannelFallback(code, 'Sandbox mode: open this page in a 2nd tab & enter code to test!');
+        }
+      }
+// ... existing code ... -->
+      function sendRemoteControlPacket() {
+        if (!remoteLink.isControllerMode) return;
+        const combinedSteer = remoteLink.gyroEnabled
+          ? Math.max(-1, Math.min(1, remoteLink.gyroSteer + remoteLink.touchSteer))
+          : remoteLink.touchSteer;
+
+        const payload = {
+          type: 'ctrl',
+          steer: Number(combinedSteer.toFixed(3)),
+          gas: remoteLink.gas,
+          brake: remoteLink.brake,
+          horn: remoteLink.horn
+        };
+
+        if (remoteLink.conn && remoteLink.conn.open) {
+          try { remoteLink.conn.send(payload); } catch (e) {}
+        } else if (remoteLink.localBus) {
+          try { remoteLink.localBus.postMessage(payload); } catch (e) {}
+        }
+      }
+
+      function sendRemoteActionPacket(cmd) {
+        if (!remoteLink.isControllerMode) return;
+        const payload = { type: 'action', cmd };
+        if (remoteLink.conn && remoteLink.conn.open) {
+          try { remoteLink.conn.send(payload); } catch (e) {}
+        } else if (remoteLink.localBus) {
+          try { remoteLink.localBus.postMessage(payload); } catch (e) {}
+        }
+      }
+// ... existing code ... -->
+      function exitMobileControllerDeck() {
+        remoteLink.isControllerMode = false;
+        remoteLink.gas = false;
+        remoteLink.brake = false;
+        remoteLink.horn = false;
+        remoteLink.touchSteer = 0;
+        remoteLink.gyroSteer = 0;
+        if (remoteLink.conn) {
+          try { remoteLink.conn.close(); } catch (e) {}
+          remoteLink.conn = null;
+        }
+        if (remoteLink.localBus) {
+          try {
+            remoteLink.localBus.postMessage({ type: 'bye' });
+            remoteLink.localBus.close();
+          } catch (e) {}
+          remoteLink.localBus = null;
+        }
+        remoteDom.controllerUi.classList.add('hidden');
+        remoteDom.controllerUi.classList.remove('flex');
+        checkOrientation();
+        if (state.mode === 'START') {
+          ui.overlayStart.classList.remove('hidden');
+        }
+        initHostPeer(4);
+      }
+
+      function connectViaLocalBroadcastFallback(cleanCode) {
+        if (typeof BroadcastChannel === 'undefined') {
+          remoteDom.btnConnectCode.disabled = false;
+          remoteDom.joinStatus.textContent = 'WebSocket blocked in Canvas preview. Export HTML to connect phone.';
+          remoteDom.joinStatus.className = 'text-[11px] text-amber-300 font-semibold';
+          return;
+        }
+        const ch = new BroadcastChannel(`drd-highway-local-${cleanCode}`);
+        remoteLink.localBus = ch;
+        let answered = false;
+
+        ch.onmessage = (ev) => {
+          const msg = ev.data;
+          if (!msg || typeof msg !== 'object') return;
+          if (msg.type === 'welcome' && !answered) {
+            answered = true;
+            remoteDom.btnConnectCode.disabled = false;
+            remoteDom.joinStatus.textContent = `Connected to #${cleanCode} (Local Tab)!`;
+            remoteDom.joinStatus.className = 'text-[11px] text-emerald-400 font-semibold';
+            enterMobileControllerDeck(cleanCode);
+            sendRemoteControlPacket();
+          } else if (msg.type === 'telemetry') {
+            remoteDom.telSpeed.textContent = String(msg.speed || 0);
+            remoteDom.telGear.textContent = msg.gear || 'P';
+          }
+        };
+
+        ch.postMessage({ type: 'hello', code: cleanCode });
+        setTimeout(() => {
+          if (!answered) {
+            remoteDom.btnConnectCode.disabled = false;
+            remoteDom.joinStatus.textContent = `Code #${cleanCode} not found. Open host in another tab or deploy HTML for phone.`;
+            remoteDom.joinStatus.className = 'text-[11px] text-rose-400 font-semibold';
+          }
+        }, 1800);
+      }
+
+      function connectToHostWithCode(rawCode) {
+        const cleanCode = String(rawCode || '').replace(/\D/g, '').slice(0, 4);
+        if (cleanCode.length !== 4) {
+          remoteDom.joinStatus.textContent = 'Please enter a valid 4-digit code.';
+          remoteDom.joinStatus.className = 'text-[11px] text-rose-400 font-semibold';
+          return;
+        }
+        if (typeof Peer === 'undefined') {
+          connectViaLocalBroadcastFallback(cleanCode);
+          return;
+        }
+
+        remoteDom.joinStatus.textContent = `Connecting to PC #${cleanCode}...`;
+        remoteDom.joinStatus.className = 'text-[11px] text-sky-300 font-semibold';
+        remoteDom.btnConnectCode.disabled = true;
+
+        if (remoteLink.peer) {
+          try { remoteLink.peer.destroy(); } catch (e) {}
+        }
+
+        try {
+          const clientPeer = new Peer(undefined, { debug: 0 });
+          remoteLink.peer = clientPeer;
+
+          clientPeer.on('open', () => {
+            const conn = clientPeer.connect(`drd-highway-host-${cleanCode}`, { reliable: false });
+            remoteLink.conn = conn;
+
+            const timeout = setTimeout(() => {
+              if (!conn.open) {
+                connectViaLocalBroadcastFallback(cleanCode);
+              }
+            }, 4500);
+
+            conn.on('open', () => {
+              clearTimeout(timeout);
+              remoteDom.btnConnectCode.disabled = false;
+              remoteDom.joinStatus.textContent = `Connected to #${cleanCode}!`;
+              remoteDom.joinStatus.className = 'text-[11px] text-emerald-400 font-semibold';
+              enterMobileControllerDeck(cleanCode);
+              sendRemoteControlPacket();
+            });
+
+            conn.on('data', (msg) => {
+              if (!msg || typeof msg !== 'object') return;
+              if (msg.type === 'telemetry') {
+                remoteDom.telSpeed.textContent = String(msg.speed || 0);
+                remoteDom.telGear.textContent = msg.gear || 'P';
+              }
+            });
+
+            conn.on('close', () => {
+              if (remoteLink.isControllerMode) {
+                exitMobileControllerDeck();
+                showToast('PC HOST DISCONNECTED', 'text-rose-300 border-rose-400/50');
+              }
+            });
+
+            conn.on('error', () => {
+              clearTimeout(timeout);
+              connectViaLocalBroadcastFallback(cleanCode);
+            });
+          });
+
+          clientPeer.on('error', () => {
+            connectViaLocalBroadcastFallback(cleanCode);
+          });
+        } catch (wsErr) {
+          connectViaLocalBroadcastFallback(cleanCode);
+        }
+      }
+// ... existing code ... -->
+      // Periodic heartbeat while controller is active so inputs stay rock-solid
+      setInterval(() => {
+        if (remoteLink.isControllerMode && ((remoteLink.conn && remoteLink.conn.open) || remoteLink.localBus)) {
+          sendRemoteControlPacket();
+        }
+      }, 65);
+// ... existing code ... -->
+        // Send live speed & gear telemetry back to paired mobile controller
+        if (state.remoteInput.active && (now - remoteLink.lastTelemetryTime > 120)) {
+          remoteLink.lastTelemetryTime = now;
+          const telPayload = {
+            type: 'telemetry',
+            speed: kmhDisplay,
+            gear: gearDisplay
+          };
+          if (remoteLink.conn && remoteLink.conn.open) {
+            try { remoteLink.conn.send(telPayload); } catch (e) {}
+          } else if (remoteLink.localBus) {
+            try { remoteLink.localBus.postMessage(telPayload); } catch (e) {}
+          }
+        }
+// ... existing code ... -->
