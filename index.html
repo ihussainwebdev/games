@@ -1532,13 +1532,15 @@
       }
 
       // =========================================================================
-      // WIRELESS MOBILE CONTROLLER (PEERJS WEBRTC — UNIQUE CODE PER BROWSER)
+      // WIRELESS MOBILE CONTROLLER (PEERJS WEBRTC + BROADCASTCHANNEL FALLBACK)
       // =========================================================================
       const remoteLink = {
         peer: null,
         conn: null,
+        localBus: null,
         hostCode: '',
         isControllerMode: false,
+        transportMode: 'webrtc',
         wheelAngle: 0,
         wheelDragging: false,
         gyroEnabled: false,
@@ -1629,14 +1631,85 @@
         }
       }
 
-      function initHostPeer(retriesLeft = 4) {
-        if (typeof Peer === 'undefined') {
-          updateHostStatusUi('PeerJS CDN unavailable (check internet)', 'OFFLINE', 'error');
-          return;
+      function handleIncomingRemoteMessage(msg) {
+        if (!msg || typeof msg !== 'object') return;
+        if (msg.type === 'ctrl') {
+          state.remoteInput.active = true;
+          state.remoteInput.steer = Math.max(-1, Math.min(1, Number(msg.steer) || 0));
+          state.remoteInput.gas = Boolean(msg.gas);
+          state.remoteInput.brake = Boolean(msg.brake);
+          triggerHorn(Boolean(msg.horn));
+        } else if (msg.type === 'action') {
+          if (msg.cmd === 'lights') cycleHeadlights();
+          else if (msg.cmd === 'wipers') cycleWiperMode();
+          else if (msg.cmd === 'start' && (state.mode === 'START' || state.mode === 'CRASHED')) {
+            startGame();
+          }
         }
+      }
+
+      function onRemoteControllerPaired(statusLabel = 'Mobile controller paired & active!') {
+        state.remoteInput.active = true;
+        ui.hudRemoteBadge.classList.remove('hidden');
+        ui.hudRemoteBadge.classList.add('flex');
+        updateHostStatusUi(statusLabel, 'LINKED', 'connected');
+        showToast('PHONE CONTROLLER CONNECTED!', 'text-emerald-300 border-emerald-400/50');
+        if (state.pausedBySettings) {
+          closeSettingsModal();
+        }
+        if (state.mode === 'START') {
+          startGame();
+        }
+      }
+
+      function onRemoteControllerUnpaired() {
+        state.remoteInput.active = false;
+        state.remoteInput.steer = 0;
+        state.remoteInput.gas = false;
+        state.remoteInput.brake = false;
+        triggerHorn(false);
+        ui.hudRemoteBadge.classList.add('hidden');
+        ui.hudRemoteBadge.classList.remove('flex');
+        updateHostStatusUi('Controller disconnected. Waiting for code...', 'READY', 'ready');
+        showToast('PHONE CONTROLLER DISCONNECTED', 'text-amber-300 border-amber-400/40');
+      }
+
+      function enableLocalChannelFallback(code, reasonNote) {
+        remoteLink.transportMode = 'local';
+        if (remoteLink.localBus) {
+          try { remoteLink.localBus.close(); } catch (e) {}
+        }
+        if (typeof BroadcastChannel !== 'undefined') {
+          const ch = new BroadcastChannel(`drd-highway-local-${code}`);
+          remoteLink.localBus = ch;
+          ch.onmessage = (ev) => {
+            const msg = ev.data;
+            if (!msg || typeof msg !== 'object') return;
+            if (msg.type === 'hello') {
+              ch.postMessage({ type: 'welcome', code });
+              onRemoteControllerPaired('Local tab/window controller paired!');
+            } else if (msg.type === 'bye') {
+              onRemoteControllerUnpaired();
+            } else {
+              handleIncomingRemoteMessage(msg);
+            }
+          };
+        }
+        updateHostStatusUi(
+          reasonNote || 'Ready! Open this URL in another tab/window or deploy externally for phone Wi-Fi.',
+          'READY (LOCAL)',
+          'ready'
+        );
+      }
+
+      function initHostPeer(retriesLeft = 4) {
         if (remoteLink.peer) {
           try { remoteLink.peer.destroy(); } catch (e) {}
           remoteLink.peer = null;
+        }
+        if (remoteLink.localBus) {
+          try { remoteLink.localBus.close(); } catch (e) {}
+          remoteLink.localBus = null;
         }
 
         const code = generateUniqueFourDigitCode();
@@ -1644,74 +1717,46 @@
         remoteDom.hostCodeText.textContent = code;
         updateHostStatusUi('Generating unique room code...', 'CONNECTING', 'wait');
 
-        const peerId = `drd-highway-host-${code}`;
-        const peer = new Peer(peerId, { debug: 0 });
-        remoteLink.peer = peer;
+        if (typeof Peer === 'undefined') {
+          enableLocalChannelFallback(code, 'Ready (local mode — open a 2nd tab with this code to test).');
+          return;
+        }
 
-        peer.on('open', () => {
-          updateHostStatusUi('Waiting for mobile controller to connect...', 'READY', 'ready');
-        });
+        try {
+          const peerId = `drd-highway-host-${code}`;
+          const peer = new Peer(peerId, { debug: 0 });
+          remoteLink.peer = peer;
+          remoteLink.transportMode = 'webrtc';
 
-        peer.on('connection', (conn) => {
-          if (remoteLink.conn && remoteLink.conn.open) {
-            try { remoteLink.conn.close(); } catch (e) {}
-          }
-          remoteLink.conn = conn;
-
-          conn.on('open', () => {
-            state.remoteInput.active = true;
-            ui.hudRemoteBadge.classList.remove('hidden');
-            ui.hudRemoteBadge.classList.add('flex');
-            updateHostStatusUi('Mobile controller paired & active!', 'LINKED', 'connected');
-            showToast('PHONE CONTROLLER CONNECTED!', 'text-emerald-300 border-emerald-400/50');
-            if (state.pausedBySettings) {
-              closeSettingsModal();
-            }
-            if (state.mode === 'START') {
-              startGame();
-            }
+          peer.on('open', () => {
+            updateHostStatusUi('Waiting for mobile controller to connect...', 'READY', 'ready');
           });
 
-          conn.on('data', (msg) => {
-            if (!msg || typeof msg !== 'object') return;
-            if (msg.type === 'ctrl') {
-              state.remoteInput.active = true;
-              state.remoteInput.steer = Math.max(-1, Math.min(1, Number(msg.steer) || 0));
-              state.remoteInput.gas = Boolean(msg.gas);
-              state.remoteInput.brake = Boolean(msg.brake);
-              triggerHorn(Boolean(msg.horn));
-            } else if (msg.type === 'action') {
-              if (msg.cmd === 'lights') cycleHeadlights();
-              else if (msg.cmd === 'wipers') cycleWiperMode();
-              else if (msg.cmd === 'start' && (state.mode === 'START' || state.mode === 'CRASHED')) {
-                startGame();
-              }
+          peer.on('connection', (conn) => {
+            if (remoteLink.conn && remoteLink.conn.open) {
+              try { remoteLink.conn.close(); } catch (e) {}
             }
+            remoteLink.conn = conn;
+
+            conn.on('open', () => {
+              onRemoteControllerPaired('Mobile controller paired & active!');
+            });
+
+            conn.on('data', handleIncomingRemoteMessage);
+            conn.on('close', onRemoteControllerUnpaired);
+            conn.on('error', onRemoteControllerUnpaired);
           });
 
-          const onDisconnect = () => {
-            state.remoteInput.active = false;
-            state.remoteInput.steer = 0;
-            state.remoteInput.gas = false;
-            state.remoteInput.brake = false;
-            triggerHorn(false);
-            ui.hudRemoteBadge.classList.add('hidden');
-            ui.hudRemoteBadge.classList.remove('flex');
-            updateHostStatusUi('Phone disconnected. Waiting for code...', 'READY', 'ready');
-            showToast('PHONE CONTROLLER DISCONNECTED', 'text-amber-300 border-amber-400/40');
-          };
-
-          conn.on('close', onDisconnect);
-          conn.on('error', onDisconnect);
-        });
-
-        peer.on('error', (err) => {
-          if (err && err.type === 'unavailable-id' && retriesLeft > 0) {
-            initHostPeer(retriesLeft - 1);
-          } else {
-            updateHostStatusUi('Could not register code. Tap refresh.', 'ERROR', 'error');
-          }
-        });
+          peer.on('error', (err) => {
+            if (err && err.type === 'unavailable-id' && retriesLeft > 0) {
+              initHostPeer(retriesLeft - 1);
+            } else {
+              enableLocalChannelFallback(code, 'Canvas sandbox blocks external WebSocket — local tab pairing active!');
+            }
+          });
+        } catch (wsErr) {
+          enableLocalChannelFallback(code, 'Sandbox mode: open this page in a 2nd tab & enter code to test!');
+        }
       }
 
       remoteDom.btnCopyCode.addEventListener('click', () => {
@@ -1730,23 +1775,34 @@
       });
 
       function sendRemoteControlPacket() {
-        if (!remoteLink.isControllerMode || !remoteLink.conn || !remoteLink.conn.open) return;
+        if (!remoteLink.isControllerMode) return;
         const combinedSteer = remoteLink.gyroEnabled
           ? Math.max(-1, Math.min(1, remoteLink.gyroSteer + remoteLink.touchSteer))
           : remoteLink.touchSteer;
 
-        remoteLink.conn.send({
+        const payload = {
           type: 'ctrl',
           steer: Number(combinedSteer.toFixed(3)),
           gas: remoteLink.gas,
           brake: remoteLink.brake,
           horn: remoteLink.horn
-        });
+        };
+
+        if (remoteLink.conn && remoteLink.conn.open) {
+          try { remoteLink.conn.send(payload); } catch (e) {}
+        } else if (remoteLink.localBus) {
+          try { remoteLink.localBus.postMessage(payload); } catch (e) {}
+        }
       }
 
       function sendRemoteActionPacket(cmd) {
-        if (!remoteLink.isControllerMode || !remoteLink.conn || !remoteLink.conn.open) return;
-        remoteLink.conn.send({ type: 'action', cmd });
+        if (!remoteLink.isControllerMode) return;
+        const payload = { type: 'action', cmd };
+        if (remoteLink.conn && remoteLink.conn.open) {
+          try { remoteLink.conn.send(payload); } catch (e) {}
+        } else if (remoteLink.localBus) {
+          try { remoteLink.localBus.postMessage(payload); } catch (e) {}
+        }
       }
 
       function enterMobileControllerDeck(code) {
@@ -1773,6 +1829,13 @@
           try { remoteLink.conn.close(); } catch (e) {}
           remoteLink.conn = null;
         }
+        if (remoteLink.localBus) {
+          try {
+            remoteLink.localBus.postMessage({ type: 'bye' });
+            remoteLink.localBus.close();
+          } catch (e) {}
+          remoteLink.localBus = null;
+        }
         remoteDom.controllerUi.classList.add('hidden');
         remoteDom.controllerUi.classList.remove('flex');
         checkOrientation();
@@ -1780,6 +1843,43 @@
           ui.overlayStart.classList.remove('hidden');
         }
         initHostPeer(4);
+      }
+
+      function connectViaLocalBroadcastFallback(cleanCode) {
+        if (typeof BroadcastChannel === 'undefined') {
+          remoteDom.btnConnectCode.disabled = false;
+          remoteDom.joinStatus.textContent = 'WebSocket blocked in Canvas preview. Export HTML to connect phone.';
+          remoteDom.joinStatus.className = 'text-[11px] text-amber-300 font-semibold';
+          return;
+        }
+        const ch = new BroadcastChannel(`drd-highway-local-${cleanCode}`);
+        remoteLink.localBus = ch;
+        let answered = false;
+
+        ch.onmessage = (ev) => {
+          const msg = ev.data;
+          if (!msg || typeof msg !== 'object') return;
+          if (msg.type === 'welcome' && !answered) {
+            answered = true;
+            remoteDom.btnConnectCode.disabled = false;
+            remoteDom.joinStatus.textContent = `Connected to #${cleanCode} (Local Tab)!`;
+            remoteDom.joinStatus.className = 'text-[11px] text-emerald-400 font-semibold';
+            enterMobileControllerDeck(cleanCode);
+            sendRemoteControlPacket();
+          } else if (msg.type === 'telemetry') {
+            remoteDom.telSpeed.textContent = String(msg.speed || 0);
+            remoteDom.telGear.textContent = msg.gear || 'P';
+          }
+        };
+
+        ch.postMessage({ type: 'hello', code: cleanCode });
+        setTimeout(() => {
+          if (!answered) {
+            remoteDom.btnConnectCode.disabled = false;
+            remoteDom.joinStatus.textContent = `Code #${cleanCode} not found. Open host in another tab or deploy HTML for phone.`;
+            remoteDom.joinStatus.className = 'text-[11px] text-rose-400 font-semibold';
+          }
+        }, 1800);
       }
 
       function connectToHostWithCode(rawCode) {
@@ -1790,8 +1890,7 @@
           return;
         }
         if (typeof Peer === 'undefined') {
-          remoteDom.joinStatus.textContent = 'PeerJS library not loaded. Check internet.';
-          remoteDom.joinStatus.className = 'text-[11px] text-rose-400 font-semibold';
+          connectViaLocalBroadcastFallback(cleanCode);
           return;
         }
 
@@ -1803,58 +1902,56 @@
           try { remoteLink.peer.destroy(); } catch (e) {}
         }
 
-        const clientPeer = new Peer(undefined, { debug: 0 });
-        remoteLink.peer = clientPeer;
+        try {
+          const clientPeer = new Peer(undefined, { debug: 0 });
+          remoteLink.peer = clientPeer;
 
-        clientPeer.on('open', () => {
-          const conn = clientPeer.connect(`drd-highway-host-${cleanCode}`, { reliable: false });
-          remoteLink.conn = conn;
+          clientPeer.on('open', () => {
+            const conn = clientPeer.connect(`drd-highway-host-${cleanCode}`, { reliable: false });
+            remoteLink.conn = conn;
 
-          const timeout = setTimeout(() => {
-            if (!conn.open) {
+            const timeout = setTimeout(() => {
+              if (!conn.open) {
+                connectViaLocalBroadcastFallback(cleanCode);
+              }
+            }, 4500);
+
+            conn.on('open', () => {
+              clearTimeout(timeout);
               remoteDom.btnConnectCode.disabled = false;
-              remoteDom.joinStatus.textContent = `Code #${cleanCode} not found or offline.`;
-              remoteDom.joinStatus.className = 'text-[11px] text-rose-400 font-semibold';
-            }
-          }, 6500);
+              remoteDom.joinStatus.textContent = `Connected to #${cleanCode}!`;
+              remoteDom.joinStatus.className = 'text-[11px] text-emerald-400 font-semibold';
+              enterMobileControllerDeck(cleanCode);
+              sendRemoteControlPacket();
+            });
 
-          conn.on('open', () => {
-            clearTimeout(timeout);
-            remoteDom.btnConnectCode.disabled = false;
-            remoteDom.joinStatus.textContent = `Connected to #${cleanCode}!`;
-            remoteDom.joinStatus.className = 'text-[11px] text-emerald-400 font-semibold';
-            enterMobileControllerDeck(cleanCode);
-            sendRemoteControlPacket();
+            conn.on('data', (msg) => {
+              if (!msg || typeof msg !== 'object') return;
+              if (msg.type === 'telemetry') {
+                remoteDom.telSpeed.textContent = String(msg.speed || 0);
+                remoteDom.telGear.textContent = msg.gear || 'P';
+              }
+            });
+
+            conn.on('close', () => {
+              if (remoteLink.isControllerMode) {
+                exitMobileControllerDeck();
+                showToast('PC HOST DISCONNECTED', 'text-rose-300 border-rose-400/50');
+              }
+            });
+
+            conn.on('error', () => {
+              clearTimeout(timeout);
+              connectViaLocalBroadcastFallback(cleanCode);
+            });
           });
 
-          conn.on('data', (msg) => {
-            if (!msg || typeof msg !== 'object') return;
-            if (msg.type === 'telemetry') {
-              remoteDom.telSpeed.textContent = String(msg.speed || 0);
-              remoteDom.telGear.textContent = msg.gear || 'P';
-            }
+          clientPeer.on('error', () => {
+            connectViaLocalBroadcastFallback(cleanCode);
           });
-
-          conn.on('close', () => {
-            if (remoteLink.isControllerMode) {
-              exitMobileControllerDeck();
-              showToast('PC HOST DISCONNECTED', 'text-rose-300 border-rose-400/50');
-            }
-          });
-
-          conn.on('error', () => {
-            clearTimeout(timeout);
-            remoteDom.btnConnectCode.disabled = false;
-            remoteDom.joinStatus.textContent = 'Connection error. Try again.';
-            remoteDom.joinStatus.className = 'text-[11px] text-rose-400 font-semibold';
-          });
-        });
-
-        clientPeer.on('error', () => {
-          remoteDom.btnConnectCode.disabled = false;
-          remoteDom.joinStatus.textContent = 'Could not reach PC host. Check code.';
-          remoteDom.joinStatus.className = 'text-[11px] text-rose-400 font-semibold';
-        });
+        } catch (wsErr) {
+          connectViaLocalBroadcastFallback(cleanCode);
+        }
       }
 
       remoteDom.btnConnectCode.addEventListener('click', () => {
@@ -1964,7 +2061,7 @@
 
       // Periodic heartbeat while controller is active so inputs stay rock-solid
       setInterval(() => {
-        if (remoteLink.isControllerMode && remoteLink.conn && remoteLink.conn.open) {
+        if (remoteLink.isControllerMode && ((remoteLink.conn && remoteLink.conn.open) || remoteLink.localBus)) {
           sendRemoteControlPacket();
         }
       }, 65);
@@ -4098,18 +4195,18 @@
         if (state.lightMode === 0) {
           ui.labelLights.textContent = 'OFF [F]';
           ui.labelLights.className = 'hidden md:inline font-mono-num text-xs font-bold text-slate-400';
-          ui.iconLights.className = 'w-4 h-4 text-slate-400';
+          ui.iconLights.setAttribute('class', 'w-4 h-4 text-slate-400');
           ui.btnLights.classList.remove('border-amber-400/50', 'bg-amber-500/15', 'border-sky-400/40', 'bg-sky-500/10');
         } else if (state.lightMode === 1) {
           ui.labelLights.textContent = 'LOW [F]';
           ui.labelLights.className = 'hidden md:inline font-mono-num text-xs font-bold text-sky-300';
-          ui.iconLights.className = 'w-4 h-4 text-sky-300';
+          ui.iconLights.setAttribute('class', 'w-4 h-4 text-sky-300');
           ui.btnLights.classList.remove('border-amber-400/50', 'bg-amber-500/15');
           ui.btnLights.classList.add('border-sky-400/40', 'bg-sky-500/10');
         } else {
           ui.labelLights.textContent = 'HIGH [F]';
           ui.labelLights.className = 'hidden md:inline font-mono-num text-xs font-bold text-amber-300';
-          ui.iconLights.className = 'w-4 h-4 text-amber-300';
+          ui.iconLights.setAttribute('class', 'w-4 h-4 text-amber-300');
           ui.btnLights.classList.remove('border-sky-400/40', 'bg-sky-500/10');
           ui.btnLights.classList.add('border-amber-400/50', 'bg-amber-500/15');
         }
@@ -4177,7 +4274,7 @@
         ];
         ui.labelWipers.textContent = labels[state.wiperMode];
         ui.labelWipers.className = labelColors[state.wiperMode];
-        ui.iconWipers.className = iconColors[state.wiperMode];
+        ui.iconWipers.setAttribute('class', iconColors[state.wiperMode]);
       }
 
       document.getElementById('btn-lights').addEventListener('click', cycleHeadlights);
@@ -4439,340 +4536,348 @@
       // =========================================================================
       // 13. MAIN SIMULATION & RENDER LOOP
       // =========================================================================
-      // WIRELESS MOBILE CONTROLLER (PEERJS WEBRTC + BROADCASTCHANNEL FALLBACK)
-      // =========================================================================
-      const remoteLink = {
-        peer: null,
-        conn: null,
-        localBus: null,
-        hostCode: '',
-        isControllerMode: false,
-        transportMode: 'webrtc',
-        wheelAngle: 0,
-        wheelDragging: false,
-        gyroEnabled: false,
-        touchSteer: 0,
-        gyroSteer: 0,
-        gas: false,
-        brake: false,
-        horn: false,
-        lastTelemetryTime: 0
-      };
-// ... existing code ... -->
-      function handleIncomingRemoteMessage(msg) {
-        if (!msg || typeof msg !== 'object') return;
-        if (msg.type === 'ctrl') {
-          state.remoteInput.active = true;
-          state.remoteInput.steer = Math.max(-1, Math.min(1, Number(msg.steer) || 0));
-          state.remoteInput.gas = Boolean(msg.gas);
-          state.remoteInput.brake = Boolean(msg.brake);
-          triggerHorn(Boolean(msg.horn));
-        } else if (msg.type === 'action') {
-          if (msg.cmd === 'lights') cycleHeadlights();
-          else if (msg.cmd === 'wipers') cycleWiperMode();
-          else if (msg.cmd === 'start' && (state.mode === 'START' || state.mode === 'CRASHED')) {
-            startGame();
+      let lastTime = performance.now();
+      let hudUpdateAccum = 0;
+
+      function animate(now) {
+        requestAnimationFrame(animate);
+        const rawDt = (now - lastTime) * 0.001;
+        lastTime = now;
+        const clampedDt = Math.min(rawDt, 0.05);
+
+        if (state.slowMoTimer > 0) {
+          state.slowMoTimer = Math.max(0, state.slowMoTimer - clampedDt);
+        }
+        const timeScale = state.mode === 'CRASHED'
+          ? (state.slowMoTimer > 0 ? 0.28 : 0.0)
+          : ((state.pausedBySettings || state.isPortraitBlocked) ? 0.0 : 1.0);
+        const dt = clampedDt * timeScale;
+
+        if (state.dipperFlashTimer > 0) {
+          state.dipperFlashTimer = Math.max(0, state.dipperFlashTimer - clampedDt);
+          if (state.dipperFlashTimer === 0 && !state.hornPressed) {
+            updateLightVisuals();
           }
         }
-      }
 
-      function onRemoteControllerPaired(statusLabel = 'Mobile controller paired & active!') {
-        state.remoteInput.active = true;
-        ui.hudRemoteBadge.classList.remove('hidden');
-        ui.hudRemoteBadge.classList.add('flex');
-        updateHostStatusUi(statusLabel, 'LINKED', 'connected');
-        showToast('PHONE CONTROLLER CONNECTED!', 'text-emerald-300 border-emerald-400/50');
-        if (state.pausedBySettings) {
-          closeSettingsModal();
+        const gasInput = (state.keys.up || state.remoteInput.gas) ? 1 : 0;
+        const brakeInput = (state.keys.down || state.keys.brake || state.remoteInput.brake) ? 1 : 0;
+        let steerInput = (state.keys.right ? 1 : 0) - (state.keys.left ? 1 : 0);
+        if (state.remoteInput.active && Math.abs(state.remoteInput.steer) > 0.01) {
+          steerInput = Math.max(-1, Math.min(1, steerInput + state.remoteInput.steer));
         }
-        if (state.mode === 'START') {
-          startGame();
-        }
-      }
 
-      function onRemoteControllerUnpaired() {
-        state.remoteInput.active = false;
-        state.remoteInput.steer = 0;
-        state.remoteInput.gas = false;
-        state.remoteInput.brake = false;
-        triggerHorn(false);
-        ui.hudRemoteBadge.classList.add('hidden');
-        ui.hudRemoteBadge.classList.remove('flex');
-        updateHostStatusUi('Controller disconnected. Waiting for code...', 'READY', 'ready');
-        showToast('PHONE CONTROLLER DISCONNECTED', 'text-amber-300 border-amber-400/40');
-      }
+        if (state.mode === 'PLAYING' && dt > 0) {
+          if (gasInput > 0) {
+            const accel = state.speed < 25 ? 21.0 : (state.speed < 48 ? 15.0 : 9.5);
+            state.speed += accel * dt;
+          } else if (brakeInput > 0) {
+            state.speed -= 34.0 * dt;
+          } else {
+            state.speed -= (4.2 + state.speed * 0.055) * dt;
+          }
+          state.speed = Math.max(0, Math.min(68.0, state.speed));
 
-      function enableLocalChannelFallback(code, reasonNote) {
-        remoteLink.transportMode = 'local';
-        if (remoteLink.localBus) {
-          try { remoteLink.localBus.close(); } catch (e) {}
-        }
-        if (typeof BroadcastChannel !== 'undefined') {
-          const ch = new BroadcastChannel(`drd-highway-local-${code}`);
-          remoteLink.localBus = ch;
-          ch.onmessage = (ev) => {
-            const msg = ev.data;
-            if (!msg || typeof msg !== 'object') return;
-            if (msg.type === 'hello') {
-              ch.postMessage({ type: 'welcome', code });
-              onRemoteControllerPaired('Local tab/window controller paired!');
-            } else if (msg.type === 'bye') {
-              onRemoteControllerUnpaired();
-            } else {
-              handleIncomingRemoteMessage(msg);
+          const maxLatSpeed = 8.4 + Math.min(3.2, state.speed * 0.06);
+          const targetVx = steerInput * maxLatSpeed * Math.min(1.0, 0.35 + state.speed / 16.0);
+          state.playerVx += (targetVx - state.playerVx) * Math.min(1.0, dt * 11.5);
+          state.playerX += state.playerVx * dt;
+
+          const railLimit = ROAD_WIDTH * 0.5 - 1.08;
+          if (state.playerX < -railLimit) {
+            state.playerX = -railLimit;
+            state.playerVx = Math.max(0, state.playerVx);
+            if (state.speed > 12) {
+              state.speed *= (1 - 0.35 * dt);
+              state.shake = Math.max(state.shake, 0.14);
             }
-          };
+          } else if (state.playerX > railLimit) {
+            state.playerX = railLimit;
+            state.playerVx = Math.min(0, state.playerVx);
+            if (state.speed > 12) {
+              state.speed *= (1 - 0.35 * dt);
+              state.shake = Math.max(state.shake, 0.14);
+            }
+          }
+
+          state.distance += state.speed * dt;
+          const oncomingBonus = state.playerX < -0.2 ? 1.65 : 1.0;
+          state.score += state.speed * dt * 2.4 * state.combo * oncomingBonus;
+
+          if (state.comboTimer > 0) {
+            state.comboTimer -= dt;
+            if (state.comboTimer <= 0) {
+              state.combo = 1.0;
+            }
+          }
+        } else if (state.mode === 'START') {
+          state.speed = 14.0;
+          state.playerX = 1.8 + Math.sin(now * 0.0006) * 0.25;
+          state.playerVx = 0;
+        } else if (state.mode === 'CRASHED') {
+          state.crashT += clampedDt;
+          state.speed *= Math.max(0, 1 - 2.4 * clampedDt);
+          state.playerVx *= Math.max(0, 1 - 4.0 * clampedDt);
+          if (state.crashT > 0.85 && !state.crashShown) {
+            revealCrashCard();
+          }
         }
-        updateHostStatusUi(
-          reasonNote || 'Ready! Open this URL in another tab/window or deploy externally for phone Wi-Fi.',
-          'READY (LOCAL)',
-          'ready'
+
+        const kmh = state.speed * 3.6;
+        const gearThresholds = [0, 44, 86, 132, 178, 222, 300];
+        let nextGear = 1;
+        for (let g = 1; g <= 6; g++) {
+          if (kmh >= gearThresholds[g - 1]) nextGear = g;
+        }
+        if (nextGear !== state.gear && state.mode === 'PLAYING') {
+          audioEngine.playShiftClunk();
+        }
+        state.gear = nextGear;
+
+        const gMin = gearThresholds[state.gear - 1];
+        const gMax = gearThresholds[state.gear];
+        const gearRatio = Math.min(1, Math.max(0, (kmh - gMin) / Math.max(1, gMax - gMin)));
+        const targetRpm = state.speed < 0.5
+          ? 900 + gasInput * 1800
+          : 1950 + gearRatio * 4850 + gasInput * 450;
+        state.rpm += (targetRpm - state.rpm) * Math.min(1, clampedDt * 12);
+
+        audioEngine.update(state.speed, state.rpm, gasInput, state.pausedBySettings || state.isPortraitBlocked);
+
+        state.roadScroll += state.speed * dt;
+        roadTextures.map.offset.y = -state.roadScroll * (18 / 380);
+        roadTextures.roughnessMap.offset.y = -state.roadScroll * (18 / 380);
+        roadTextures.normalMap.offset.y = -state.roadScroll * (72 / 380);
+
+        roadShaderUniforms.uTime.value = now * 0.001;
+        roadShaderUniforms.uScroll.value = state.roadScroll;
+        roadShaderUniforms.uPlayerX.value = state.playerX;
+
+        const activeLightMode = (state.hornPressed || state.dipperFlashTimer > 0) ? 2 : state.lightMode;
+        const beamReach = activeLightMode === 2 ? 128 : (activeLightMode === 1 ? 68 : 10);
+        for (let i = 0; i < highwayProps.length; i++) {
+          const p = highwayProps[i];
+          p.z += state.speed * dt;
+          if (p.z > 14) {
+            p.z -= PROP_COUNT * PROP_SPACING;
+          }
+          p.lPost.position.z = p.z;
+          p.rPost.position.z = p.z;
+          p.lRef.position.z = p.z;
+          p.rRef.position.z = p.z;
+          p.centerStud.position.z = p.z;
+          p.laneStud.position.z = p.z;
+
+          const distAhead = Math.max(0, -p.z);
+          const litFactor = activeLightMode === 0
+            ? 0.03
+            : Math.max(0.05, Math.min(1.0, (1.0 - distAhead / beamReach) * (activeLightMode === 2 ? 1.35 : 1.0)));
+
+          p.lRefMat.opacity = litFactor * 0.92;
+          p.rRefMat.opacity = litFactor * 0.92;
+          p.centerStudMat.opacity = litFactor * 0.95;
+          p.laneStudMat.opacity = litFactor * 0.90;
+        }
+
+        if (dt > 0) {
+          for (let i = 0; i < trafficPool.length; i++) {
+            const v = trafficPool[i];
+            if (v === state.crashCar) continue;
+
+            if (v.isOncoming) {
+              v.z += (state.speed + v.speed) * dt;
+            } else {
+              v.z += (state.speed - v.speed) * dt;
+
+              v.aiTimer -= dt;
+              if (v.aiTimer <= 0) {
+                v.aiTimer = 2.4 + Math.random() * 3.5;
+                if (Math.random() < 0.35 && v.z < -32 && v.z > -180) {
+                  const cand = SAME_DIR_LANES.filter((l) => l !== v.laneIdx);
+                  if (cand.length > 0) v.targetLaneIdx = cand[0];
+                }
+              }
+
+              const targetX = LANE_CENTERS[v.targetLaneIdx];
+              const dxLane = targetX - v.x;
+              if (Math.abs(dxLane) > 0.02) {
+                v.x += Math.sign(dxLane) * Math.min(Math.abs(dxLane), 2.8 * dt);
+                v.mesh.rotation.y = -Math.sign(dxLane) * 0.06;
+              } else {
+                v.x = targetX;
+                v.laneIdx = v.targetLaneIdx;
+                v.mesh.rotation.y = 0;
+              }
+            }
+
+            if (v.brakeFlashTimer > 0) v.brakeFlashTimer = Math.max(0, v.brakeFlashTimer - dt);
+            if (v.headFlashTimer > 0) v.headFlashTimer = Math.max(0, v.headFlashTimer - dt);
+
+            const tailScale = v.brakeFlashTimer > 0 ? 1.95 : 1.35;
+            v.leftTailSprite.scale.set(tailScale, tailScale * 0.65, 1);
+            v.rightTailSprite.scale.set(tailScale, tailScale * 0.65, 1);
+
+            const headScale = v.isOncoming
+              ? (v.headFlashTimer > 0 ? 3.2 : 2.15)
+              : 1.35;
+            v.leftHeadSprite.scale.set(headScale, headScale * 0.65, 1);
+            v.rightHeadSprite.scale.set(headScale, headScale * 0.65, 1);
+
+            const sprayFactor = Math.min(1.0, Math.max(0.15, (state.speed + v.speed) / 55));
+            for (let s = 0; s < v.spraySprites.length; s++) {
+              v.spraySprites[s].material.opacity = 0.25 + sprayFactor * 0.25;
+              v.spraySprites[s].scale.set(1.4 + sprayFactor * 0.5, 0.95 + sprayFactor * 0.35, 1);
+            }
+
+            v.mesh.position.set(v.x, 0, v.z);
+
+            if (state.mode === 'PLAYING') {
+              const halfSumW = (v.width * 0.5 + 0.84);
+              const halfSumL = (v.length * 0.5 + 2.05);
+              const dx = Math.abs(v.x - state.playerX);
+              const dz = Math.abs(v.z - (-0.2));
+
+              if (dx < halfSumW * 0.86 && dz < halfSumL * 0.88) {
+                triggerCrash(v);
+              } else if (!v.nearMissed && v.z > 1.4 && v.z < 9.0 && dx < halfSumW + 1.35 && state.speed > 18) {
+                v.nearMissed = true;
+                state.nearMissCount += 1;
+                state.combo = Math.min(5.0, Number((state.combo + 0.25).toFixed(2)));
+                state.comboTimer = 4.5;
+                const bonus = Math.round(150 * state.combo * (v.isOncoming ? 1.5 : 1.0));
+                state.score += bonus;
+
+                const relSpeed = v.isOncoming ? (state.speed + v.speed) : Math.abs(state.speed - v.speed);
+                audioEngine.playDopplerWhoosh(relSpeed, v.isOncoming);
+                showToast(
+                  v.isOncoming ? `ONCOMING NEAR MISS +${bonus}` : `CLOSE PASS +${bonus}`,
+                  v.isOncoming ? 'text-amber-300 border-amber-400/50' : 'text-sky-300 border-sky-400/45'
+                );
+              }
+            }
+
+            if (v.z > 24 || v.z < -310) {
+              recycleTrafficVehicle(v, -265);
+            }
+          }
+        } else if (state.mode === 'CRASHED' && state.crashCar) {
+          const cv = state.crashCar;
+          cv.z -= Math.max(4, state.speed * 0.65) * clampedDt;
+          cv.x += (cv.x >= state.playerX ? 1 : -1) * 3.8 * clampedDt;
+          cv.mesh.position.set(cv.x, 0, cv.z);
+          cv.mesh.rotation.y += (cv.x >= state.playerX ? -1 : 1) * 2.6 * clampedDt;
+          cv.mesh.rotation.z = Math.sin(state.crashT * 10) * 0.12;
+        }
+
+        const targetSteer = Math.max(-0.55, Math.min(0.55, state.playerVx * 0.062));
+        state.steerAngle += (targetSteer - state.steerAngle) * Math.min(1, clampedDt * 14);
+        steeringGroup.rotation.z = -state.steerAngle * 2.1;
+
+        const targetPitch = (brakeInput - gasInput * 0.55) * 0.012;
+        const targetRoll = -state.playerVx * 0.0045;
+
+        if (state.shake > 0) {
+          state.shake = Math.max(0, state.shake - clampedDt * 2.4);
+        }
+        const shakeX = (Math.random() - 0.5) * state.shake * 0.18;
+        const shakeY = (Math.random() - 0.5) * state.shake * 0.14;
+        const roadVibration = Math.sin(now * 0.065) * Math.min(0.004, state.speed * 0.00006);
+
+        cockpitGroup.position.set(state.playerX, roadVibration, 0);
+        cockpitGroup.rotation.set(targetPitch, 0, targetRoll);
+
+        const crashPitch = state.mode === 'CRASHED' ? Math.sin(Math.min(1, state.crashT * 4) * Math.PI) * -0.14 : 0;
+        const crashRoll = state.mode === 'CRASHED' ? Math.sin(state.crashT * 16) * 0.16 * Math.exp(-state.crashT * 2.2) : 0;
+        const crashBackZ = state.mode === 'CRASHED' ? Math.min(0.16, state.crashT * 0.25) : 0;
+
+        camera.position.set(
+          state.playerX + shakeX,
+          CABIN_EYE_Y + roadVibration * 1.4 + shakeY,
+          CABIN_EYE_Z + crashBackZ
         );
-      }
+        camera.rotation.order = 'YXZ';
+        camera.rotation.y = lookYaw + shakeX * 0.2;
+        camera.rotation.x = lookPitch + targetPitch * 0.75 + crashPitch;
+        camera.rotation.z = targetRoll * 0.65 + crashRoll;
 
-      function initHostPeer(retriesLeft = 4) {
-        if (remoteLink.peer) {
-          try { remoteLink.peer.destroy(); } catch (e) {}
-          remoteLink.peer = null;
+        headlightLeft.position.x = state.playerX - 0.68;
+        headlightRight.position.x = state.playerX + 0.68;
+        targetLeft.position.x = state.playerX - 1.3 + state.steerAngle * 9.0;
+        targetRight.position.x = state.playerX + 1.3 + state.steerAngle * 9.0;
+        headlightRoadFill.position.x = state.playerX;
+        highBeamFarLight.position.x = state.playerX;
+        leftBeamCone.position.x = state.playerX - 0.72 + state.steerAngle * 1.6;
+        rightBeamCone.position.x = state.playerX + 0.72 + state.steerAngle * 1.6;
+        leftBeamCone.rotation.z = -state.steerAngle * 0.18;
+        rightBeamCone.rotation.z = -state.steerAngle * 0.18;
+
+        let wiperAngle = 0;
+        if (state.wiperMode > 0 && dt > 0) {
+          const prevSin = Math.sin(state.wiperPhase);
+          const wiperFreq = state.wiperMode === 2 ? 7.6 : 4.2;
+          state.wiperPhase += dt * wiperFreq;
+          const curSin = Math.sin(state.wiperPhase);
+          if ((prevSin < 0 && curSin >= 0) || (prevSin > 0 && curSin <= 0)) {
+            audioEngine.playWiperSweep(state.wiperMode === 2);
+          }
+          wiperAngle = (curSin * 0.5 + 0.5) * 1.25 - 0.18;
+        } else if (state.wiperMode === 0) {
+          wiperAngle = -0.18;
         }
-        if (remoteLink.localBus) {
-          try { remoteLink.localBus.close(); } catch (e) {}
-          remoteLink.localBus = null;
-        }
+        leftWiper.rotation.z = wiperAngle;
+        rightWiper.rotation.z = wiperAngle;
 
-        const code = generateUniqueFourDigitCode();
-        remoteLink.hostCode = code;
-        remoteDom.hostCodeText.textContent = code;
-        updateHostStatusUi('Generating unique room code...', 'CONNECTING', 'wait');
+        updateWindshieldCanvas(dt, wiperAngle);
+        updateRain(dt);
 
-        if (typeof Peer === 'undefined') {
-          enableLocalChannelFallback(code, 'Ready (local mode — open a 2nd tab with this code to test).');
-          return;
-        }
+        hudUpdateAccum += clampedDt;
+        if (hudUpdateAccum >= 0.05) {
+          hudUpdateAccum = 0;
+          const kmhDisplay = Math.round(state.speed * 3.6);
+          const gearDisplay = kmhDisplay < 1 ? 'P' : `D${state.gear}`;
+          const highBeamOn = ((state.hornPressed || state.dipperFlashTimer > 0) ? 2 : state.lightMode) === 2;
+          drawInstrumentCluster(kmhDisplay, state.rpm, state.gear, highBeamOn, state.hornPressed);
+          ui.hudSpeed.textContent = kmhDisplay.toString();
+          ui.hudGear.textContent = gearDisplay;
+          ui.hudScore.textContent = Math.floor(state.score).toLocaleString();
+          ui.hudCombo.textContent = `${state.combo.toFixed(1)}x`;
+          ui.hudDistance.innerHTML = `${(state.distance / 1000).toFixed(2)} <span class="text-[10px] md:text-xs font-normal text-slate-400">km</span>`;
 
-        try {
-          const peerId = `drd-highway-host-${code}`;
-          const peer = new Peer(peerId, { debug: 0 });
-          remoteLink.peer = peer;
-          remoteLink.transportMode = 'webrtc';
-
-          peer.on('open', () => {
-            updateHostStatusUi('Waiting for mobile controller to connect...', 'READY', 'ready');
-          });
-
-          peer.on('connection', (conn) => {
+          // Send live speed & gear telemetry back to paired mobile controller
+          if (state.remoteInput.active && (now - remoteLink.lastTelemetryTime > 120)) {
+            remoteLink.lastTelemetryTime = now;
+            const telPayload = {
+              type: 'telemetry',
+              speed: kmhDisplay,
+              gear: gearDisplay
+            };
             if (remoteLink.conn && remoteLink.conn.open) {
-              try { remoteLink.conn.close(); } catch (e) {}
+              try { remoteLink.conn.send(telPayload); } catch (e) {}
+            } else if (remoteLink.localBus) {
+              try { remoteLink.localBus.postMessage(telPayload); } catch (e) {}
             }
-            remoteLink.conn = conn;
-
-            conn.on('open', () => {
-              onRemoteControllerPaired('Mobile controller paired & active!');
-            });
-
-            conn.on('data', handleIncomingRemoteMessage);
-            conn.on('close', onRemoteControllerUnpaired);
-            conn.on('error', onRemoteControllerUnpaired);
-          });
-
-          peer.on('error', (err) => {
-            if (err && err.type === 'unavailable-id' && retriesLeft > 0) {
-              initHostPeer(retriesLeft - 1);
-            } else {
-              enableLocalChannelFallback(code, 'Canvas sandbox blocks external WebSocket — local tab pairing active!');
-            }
-          });
-        } catch (wsErr) {
-          enableLocalChannelFallback(code, 'Sandbox mode: open this page in a 2nd tab & enter code to test!');
-        }
-      }
-// ... existing code ... -->
-      function sendRemoteControlPacket() {
-        if (!remoteLink.isControllerMode) return;
-        const combinedSteer = remoteLink.gyroEnabled
-          ? Math.max(-1, Math.min(1, remoteLink.gyroSteer + remoteLink.touchSteer))
-          : remoteLink.touchSteer;
-
-        const payload = {
-          type: 'ctrl',
-          steer: Number(combinedSteer.toFixed(3)),
-          gas: remoteLink.gas,
-          brake: remoteLink.brake,
-          horn: remoteLink.horn
-        };
-
-        if (remoteLink.conn && remoteLink.conn.open) {
-          try { remoteLink.conn.send(payload); } catch (e) {}
-        } else if (remoteLink.localBus) {
-          try { remoteLink.localBus.postMessage(payload); } catch (e) {}
-        }
-      }
-
-      function sendRemoteActionPacket(cmd) {
-        if (!remoteLink.isControllerMode) return;
-        const payload = { type: 'action', cmd };
-        if (remoteLink.conn && remoteLink.conn.open) {
-          try { remoteLink.conn.send(payload); } catch (e) {}
-        } else if (remoteLink.localBus) {
-          try { remoteLink.localBus.postMessage(payload); } catch (e) {}
-        }
-      }
-// ... existing code ... -->
-      function exitMobileControllerDeck() {
-        remoteLink.isControllerMode = false;
-        remoteLink.gas = false;
-        remoteLink.brake = false;
-        remoteLink.horn = false;
-        remoteLink.touchSteer = 0;
-        remoteLink.gyroSteer = 0;
-        if (remoteLink.conn) {
-          try { remoteLink.conn.close(); } catch (e) {}
-          remoteLink.conn = null;
-        }
-        if (remoteLink.localBus) {
-          try {
-            remoteLink.localBus.postMessage({ type: 'bye' });
-            remoteLink.localBus.close();
-          } catch (e) {}
-          remoteLink.localBus = null;
-        }
-        remoteDom.controllerUi.classList.add('hidden');
-        remoteDom.controllerUi.classList.remove('flex');
-        checkOrientation();
-        if (state.mode === 'START') {
-          ui.overlayStart.classList.remove('hidden');
-        }
-        initHostPeer(4);
-      }
-
-      function connectViaLocalBroadcastFallback(cleanCode) {
-        if (typeof BroadcastChannel === 'undefined') {
-          remoteDom.btnConnectCode.disabled = false;
-          remoteDom.joinStatus.textContent = 'WebSocket blocked in Canvas preview. Export HTML to connect phone.';
-          remoteDom.joinStatus.className = 'text-[11px] text-amber-300 font-semibold';
-          return;
-        }
-        const ch = new BroadcastChannel(`drd-highway-local-${cleanCode}`);
-        remoteLink.localBus = ch;
-        let answered = false;
-
-        ch.onmessage = (ev) => {
-          const msg = ev.data;
-          if (!msg || typeof msg !== 'object') return;
-          if (msg.type === 'welcome' && !answered) {
-            answered = true;
-            remoteDom.btnConnectCode.disabled = false;
-            remoteDom.joinStatus.textContent = `Connected to #${cleanCode} (Local Tab)!`;
-            remoteDom.joinStatus.className = 'text-[11px] text-emerald-400 font-semibold';
-            enterMobileControllerDeck(cleanCode);
-            sendRemoteControlPacket();
-          } else if (msg.type === 'telemetry') {
-            remoteDom.telSpeed.textContent = String(msg.speed || 0);
-            remoteDom.telGear.textContent = msg.gear || 'P';
           }
-        };
 
-        ch.postMessage({ type: 'hello', code: cleanCode });
-        setTimeout(() => {
-          if (!answered) {
-            remoteDom.btnConnectCode.disabled = false;
-            remoteDom.joinStatus.textContent = `Code #${cleanCode} not found. Open host in another tab or deploy HTML for phone.`;
-            remoteDom.joinStatus.className = 'text-[11px] text-rose-400 font-semibold';
-          }
-        }, 1800);
+          const inOncoming = state.playerX < -0.2 && state.mode === 'PLAYING';
+          ui.hudOncomingWarn.classList.toggle('hidden', !inOncoming);
+          ui.mobileOncomingPill.classList.toggle('hidden', !inOncoming);
+        }
+
+        updateCockpitMirrors();
+        renderer.render(scene, camera);
       }
 
-      function connectToHostWithCode(rawCode) {
-        const cleanCode = String(rawCode || '').replace(/\D/g, '').slice(0, 4);
-        if (cleanCode.length !== 4) {
-          remoteDom.joinStatus.textContent = 'Please enter a valid 4-digit code.';
-          remoteDom.joinStatus.className = 'text-[11px] text-rose-400 font-semibold';
-          return;
-        }
-        if (typeof Peer === 'undefined') {
-          connectViaLocalBroadcastFallback(cleanCode);
-          return;
-        }
-
-        remoteDom.joinStatus.textContent = `Connecting to PC #${cleanCode}...`;
-        remoteDom.joinStatus.className = 'text-[11px] text-sky-300 font-semibold';
-        remoteDom.btnConnectCode.disabled = true;
-
-        if (remoteLink.peer) {
-          try { remoteLink.peer.destroy(); } catch (e) {}
-        }
-
-        try {
-          const clientPeer = new Peer(undefined, { debug: 0 });
-          remoteLink.peer = clientPeer;
-
-          clientPeer.on('open', () => {
-            const conn = clientPeer.connect(`drd-highway-host-${cleanCode}`, { reliable: false });
-            remoteLink.conn = conn;
-
-            const timeout = setTimeout(() => {
-              if (!conn.open) {
-                connectViaLocalBroadcastFallback(cleanCode);
-              }
-            }, 4500);
-
-            conn.on('open', () => {
-              clearTimeout(timeout);
-              remoteDom.btnConnectCode.disabled = false;
-              remoteDom.joinStatus.textContent = `Connected to #${cleanCode}!`;
-              remoteDom.joinStatus.className = 'text-[11px] text-emerald-400 font-semibold';
-              enterMobileControllerDeck(cleanCode);
-              sendRemoteControlPacket();
-            });
-
-            conn.on('data', (msg) => {
-              if (!msg || typeof msg !== 'object') return;
-              if (msg.type === 'telemetry') {
-                remoteDom.telSpeed.textContent = String(msg.speed || 0);
-                remoteDom.telGear.textContent = msg.gear || 'P';
-              }
-            });
-
-            conn.on('close', () => {
-              if (remoteLink.isControllerMode) {
-                exitMobileControllerDeck();
-                showToast('PC HOST DISCONNECTED', 'text-rose-300 border-rose-400/50');
-              }
-            });
-
-            conn.on('error', () => {
-              clearTimeout(timeout);
-              connectViaLocalBroadcastFallback(cleanCode);
-            });
-          });
-
-          clientPeer.on('error', () => {
-            connectViaLocalBroadcastFallback(cleanCode);
-          });
-        } catch (wsErr) {
-          connectViaLocalBroadcastFallback(cleanCode);
-        }
+      updateLightVisuals();
+      window.onload = function () {
+        requestAnimationFrame(animate);
+      };
+      if (document.readyState === 'complete') {
+        requestAnimationFrame(animate);
       }
-// ... existing code ... -->
-      // Periodic heartbeat while controller is active so inputs stay rock-solid
-      setInterval(() => {
-        if (remoteLink.isControllerMode && ((remoteLink.conn && remoteLink.conn.open) || remoteLink.localBus)) {
-          sendRemoteControlPacket();
-        }
-      }, 65);
-// ... existing code ... -->
-        // Send live speed & gear telemetry back to paired mobile controller
-        if (state.remoteInput.active && (now - remoteLink.lastTelemetryTime > 120)) {
-          remoteLink.lastTelemetryTime = now;
-          const telPayload = {
-            type: 'telemetry',
-            speed: kmhDisplay,
-            gear: gearDisplay
-          };
-          if (remoteLink.conn && remoteLink.conn.open) {
-            try { remoteLink.conn.send(telPayload); } catch (e) {}
-          } else if (remoteLink.localBus) {
-            try { remoteLink.localBus.postMessage(telPayload); } catch (e) {}
-          }
-        }
-// ... existing code ... -->
+      } catch (err) {
+        console.error('Initialization error:', err);
+      }
+    })();
+  </script>
+</body>
+</html>
