@@ -627,9 +627,13 @@
           class="px-2.5 py-1.5 rounded-xl bg-emerald-500/15 active:bg-emerald-500/35 border border-emerald-400/35 text-emerald-200 text-xs font-bold cursor-pointer">
           WIPER
         </button>
-        <button id="remote-btn-gyro" type="button" title="Toggle Phone Tilt Steering"
-          class="px-2.5 py-1.5 rounded-xl bg-white/10 active:bg-white/20 border border-white/15 text-slate-200 text-xs font-bold cursor-pointer">
-          TILT: OFF
+        <!-- Borderless, No-Fill, No-Background Settings Gear Icon on Phone Controller -->
+        <button id="remote-btn-settings" type="button" title="Controller Settings"
+          class="p-1.5 text-slate-200 hover:text-sky-300 active:scale-90 transition cursor-pointer bg-transparent border-0 shadow-none outline-none">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="3"/>
+            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+          </svg>
         </button>
         <button id="remote-btn-disconnect" type="button"
           class="px-2.5 py-1.5 rounded-xl bg-rose-500/20 active:bg-rose-500/40 border border-rose-400/40 text-rose-200 text-xs font-bold cursor-pointer">
@@ -638,28 +642,111 @@
       </div>
     </div>
 
-    <!-- Main Cockpit Controller Deck: Left Steering Wheel + Center Horn + Right Brake & Gas -->
-    <div class="flex-1 flex items-center justify-between gap-4 py-2 px-1 sm:px-4">
-      <!-- Left Side: Interactive Rotary Steering Wheel -->
-      <div class="flex flex-col items-center justify-center">
-        <div id="remote-wheel-zone" class="relative w-44 h-44 sm:w-56 sm:h-56 rounded-full flex items-center justify-center touch-none cursor-grab active:cursor-grabbing">
-          <svg id="remote-wheel-svg" class="w-full h-full drop-shadow-[0_10px_28px_rgba(0,0,0,0.85)] transition-transform duration-75" viewBox="0 0 220 220">
-            <!-- Outer Leather Rim -->
-            <circle cx="110" cy="110" r="94" fill="none" stroke="#181b22" stroke-width="22"/>
-            <circle cx="110" cy="110" r="94" fill="none" stroke="#334155" stroke-width="2"/>
-            <!-- Red 12-o'clock Racing Center Stripe -->
-            <rect x="105" y="6" width="10" height="20" rx="3" fill="#ef4444"/>
-            <!-- Spokes -->
-            <path d="M24 110 H82 M138 110 H196 M110 138 V196" stroke="#1e222b" stroke-width="18" stroke-linecap="round"/>
-            <path d="M32 110 H78 M142 110 H188" stroke="#94a3b8" stroke-width="3" stroke-linecap="round"/>
-            <!-- Center Airbag Hub -->
-            <circle cx="110" cy="110" r="34" fill="#0f172a" stroke="#38bdf8" stroke-width="2.5"/>
-            <circle cx="110" cy="110" r="14" fill="#1d4ed8"/>
-            <path d="M110 96 V124 M96 110 H124" stroke="#ffffff" stroke-width="2"/>
-          </svg>
+    <!-- Mobile Controller Settings Popup (Steering Mode & Auto-Race) -->
+    <div id="remote-settings-modal" class="fixed inset-0 z-[60] hidden items-center justify-center bg-slate-950/80 backdrop-blur-md p-4">
+      <div class="glass-hud max-w-sm w-full rounded-3xl p-5 border border-white/15 flex flex-col gap-4">
+        <div class="flex items-center justify-between">
+          <div>
+            <div class="text-[10px] font-bold uppercase tracking-widest text-sky-400">Phone Controller</div>
+            <h3 class="text-lg font-extrabold text-white">Drive &amp; Steering Setup</h3>
+          </div>
+          <button id="remote-settings-close" type="button"
+            class="p-1.5 text-slate-300 hover:text-white bg-transparent border-0 cursor-pointer">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+              <line x1="18" y1="6" x2="6" y2="18"/>
+              <line x1="6" y1="6" x2="18" y2="18"/>
+            </svg>
+          </button>
         </div>
-        <div class="font-mono-num text-[10px] text-slate-400 mt-1 tracking-wider uppercase">
-          Drag Wheel or Enable Tilt
+
+        <!-- Option 1: Steering Control Mode -->
+        <div class="flex flex-col gap-2">
+          <div class="text-xs font-bold text-slate-200">Steering Control Mode</div>
+          <div class="grid grid-cols-3 gap-2">
+            <button type="button" data-steer-mode="wheel"
+              class="remote-steer-mode-btn py-2.5 px-2 rounded-xl border text-[11px] font-bold tracking-wide transition cursor-pointer">
+              WHEEL
+            </button>
+            <button type="button" data-steer-mode="buttons"
+              class="remote-steer-mode-btn py-2.5 px-2 rounded-xl border text-[11px] font-bold tracking-wide transition cursor-pointer">
+              BUTTONS
+            </button>
+            <button type="button" data-steer-mode="tilt"
+              class="remote-steer-mode-btn py-2.5 px-2 rounded-xl border text-[11px] font-bold tracking-wide transition cursor-pointer">
+              PHONE TILT
+            </button>
+          </div>
+          <div id="remote-steer-mode-hint" class="text-[11px] text-slate-400">
+            Rotate the on-screen steering wheel with your thumb.
+          </div>
+        </div>
+
+        <!-- Option 2: Acceleration Mode (Manual Pedal vs Automatic Cruise) -->
+        <div class="border-t border-white/10 pt-3.5 flex flex-col gap-2">
+          <div class="text-xs font-bold text-slate-200">Race / Acceleration</div>
+          <div class="grid grid-cols-2 gap-2">
+            <button type="button" data-accel-mode="manual"
+              class="remote-accel-mode-btn py-2.5 px-3 rounded-xl border text-[11px] font-bold tracking-wide transition cursor-pointer">
+              MANUAL PEDAL
+            </button>
+            <button type="button" data-accel-mode="auto"
+              class="remote-accel-mode-btn py-2.5 px-3 rounded-xl border text-[11px] font-bold tracking-wide transition cursor-pointer">
+              AUTO RACE
+            </button>
+          </div>
+          <div id="remote-accel-mode-hint" class="text-[11px] text-slate-400">
+            Hold RACE pedal to accelerate manually.
+          </div>
+        </div>
+
+        <button id="remote-settings-done" type="button"
+          class="w-full py-2.5 px-4 rounded-2xl bg-gradient-to-r from-sky-500 to-blue-600 text-white font-bold text-xs tracking-wider uppercase cursor-pointer">
+          DONE
+        </button>
+      </div>
+    </div>
+
+    <!-- Main Cockpit Controller Deck: Left Steering (Wheel / Buttons / Tilt) + Center Horn + Right Brake & Gas -->
+    <div class="flex-1 flex items-center justify-between gap-4 py-2 px-1 sm:px-4">
+      <!-- Left Side: Dynamic Steering Container -->
+      <div class="flex flex-col items-center justify-center min-w-[176px] sm:min-w-[224px]">
+        <!-- Mode A: Interactive Rotary Steering Wheel (also mirrors tilt visually in Phone Tilt mode) -->
+        <div id="remote-wheel-container" class="flex flex-col items-center justify-center">
+          <div id="remote-wheel-zone" class="relative w-44 h-44 sm:w-56 sm:h-56 rounded-full flex items-center justify-center touch-none cursor-grab active:cursor-grabbing">
+            <svg id="remote-wheel-svg" class="w-full h-full drop-shadow-[0_10px_28px_rgba(0,0,0,0.85)] transition-transform duration-75" viewBox="0 0 220 220">
+              <!-- Outer Leather Rim -->
+              <circle cx="110" cy="110" r="94" fill="none" stroke="#181b22" stroke-width="22"/>
+              <circle cx="110" cy="110" r="94" fill="none" stroke="#334155" stroke-width="2"/>
+              <!-- Red 12-o'clock Racing Center Stripe -->
+              <rect x="105" y="6" width="10" height="20" rx="3" fill="#ef4444"/>
+              <!-- Spokes -->
+              <path d="M24 110 H82 M138 110 H196 M110 138 V196" stroke="#1e222b" stroke-width="18" stroke-linecap="round"/>
+              <path d="M32 110 H78 M142 110 H188" stroke="#94a3b8" stroke-width="3" stroke-linecap="round"/>
+              <!-- Center Airbag Hub -->
+              <circle cx="110" cy="110" r="34" fill="#0f172a" stroke="#38bdf8" stroke-width="2.5"/>
+              <circle cx="110" cy="110" r="14" fill="#1d4ed8"/>
+              <path d="M110 96 V124 M96 110 H124" stroke="#ffffff" stroke-width="2"/>
+            </svg>
+          </div>
+          <div id="remote-wheel-caption" class="font-mono-num text-[10px] text-slate-400 mt-1 tracking-wider uppercase">
+            Drag Wheel to Steer
+          </div>
+        </div>
+
+        <!-- Mode B: Left / Right Steering Arrow Buttons -->
+        <div id="remote-buttons-container" class="hidden items-center gap-3.5">
+          <button id="remote-btn-steer-left" type="button" aria-label="Steer Left"
+            class="w-20 h-24 sm:w-24 sm:h-28 rounded-2xl bg-sky-500/20 active:bg-sky-500/45 border-2 border-sky-400/55 flex items-center justify-center text-sky-200 shadow-lg shadow-sky-500/15 transition transform active:scale-95 cursor-pointer">
+            <svg class="w-10 h-10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M15 18l-6-6 6-6"/>
+            </svg>
+          </button>
+          <button id="remote-btn-steer-right" type="button" aria-label="Steer Right"
+            class="w-20 h-24 sm:w-24 sm:h-28 rounded-2xl bg-sky-500/20 active:bg-sky-500/45 border-2 border-sky-400/55 flex items-center justify-center text-sky-200 shadow-lg shadow-sky-500/15 transition transform active:scale-95 cursor-pointer">
+            <svg class="w-10 h-10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M9 18l6-6-6-6"/>
+            </svg>
+          </button>
         </div>
       </div>
 
@@ -679,6 +766,10 @@
           class="px-3.5 py-2 rounded-xl bg-sky-500/20 active:bg-sky-500/40 border border-sky-400/45 text-sky-200 font-mono-num text-[10px] font-bold tracking-wider uppercase cursor-pointer">
           START / RETRY
         </button>
+
+        <div id="remote-auto-race-badge" class="hidden font-mono-num text-[10px] font-extrabold px-2.5 py-1 rounded-full bg-emerald-500/20 border border-emerald-400/40 text-emerald-300 tracking-wider uppercase">
+          AUTO RACE ON
+        </div>
       </div>
 
       <!-- Right Side: Ergonomic Brake & Accelerator Pedals -->
@@ -1541,10 +1632,14 @@
         hostCode: '',
         isControllerMode: false,
         transportMode: 'webrtc',
+        steerMode: 'wheel',   // 'wheel' | 'buttons' | 'tilt'
+        autoRace: false,      // true = automatic acceleration, only brake pedal shown
         wheelAngle: 0,
         wheelDragging: false,
         gyroEnabled: false,
         touchSteer: 0,
+        btnLeft: false,
+        btnRight: false,
         gyroSteer: 0,
         gas: false,
         brake: false,
@@ -1569,35 +1664,35 @@
         codeDisplay: document.getElementById('remote-code-display'),
         telSpeed: document.getElementById('remote-telemetry-speed'),
         telGear: document.getElementById('remote-telemetry-gear'),
+        wheelContainer: document.getElementById('remote-wheel-container'),
         wheelZone: document.getElementById('remote-wheel-zone'),
         wheelSvg: document.getElementById('remote-wheel-svg'),
-        btnGyro: document.getElementById('remote-btn-gyro')
+        wheelCaption: document.getElementById('remote-wheel-caption'),
+        buttonsContainer: document.getElementById('remote-buttons-container'),
+        btnGas: document.getElementById('remote-btn-gas'),
+        autoRaceBadge: document.getElementById('remote-auto-race-badge'),
+        settingsModal: document.getElementById('remote-settings-modal'),
+        steerModeHint: document.getElementById('remote-steer-mode-hint'),
+        accelModeHint: document.getElementById('remote-accel-mode-hint')
       };
 
       function generateUniqueFourDigitCode() {
-        const array = new Uint32Array(1);
         if (window.crypto && window.crypto.getRandomValues) {
-          window.crypto.getRandomValues(array);
-          return String(1000 + (array[0] % 9000));
+          const arr = new Uint32Array(1);
+          window.crypto.getRandomValues(arr);
+          return String(1000 + (arr[0] % 9000));
         }
         return String(Math.floor(1000 + Math.random() * 9000));
       }
 
-      function switchRemoteTab(tabName) {
-        const isShare = tabName === 'share';
-        remoteDom.tabShare.classList.toggle('bg-sky-500/25', isShare);
-        remoteDom.tabShare.classList.toggle('border-sky-400/50', isShare);
-        remoteDom.tabShare.classList.toggle('text-sky-200', isShare);
-        remoteDom.tabShare.classList.toggle('bg-transparent', !isShare);
-        remoteDom.tabShare.classList.toggle('border-transparent', !isShare);
-        remoteDom.tabShare.classList.toggle('text-slate-400', !isShare);
-
-        remoteDom.tabAdd.classList.toggle('bg-emerald-500/25', !isShare);
-        remoteDom.tabAdd.classList.toggle('border-emerald-400/50', !isShare);
-        remoteDom.tabAdd.classList.toggle('text-emerald-200', !isShare);
-        remoteDom.tabAdd.classList.toggle('bg-transparent', isShare);
-        remoteDom.tabAdd.classList.toggle('border-transparent', isShare);
-        remoteDom.tabAdd.classList.toggle('text-slate-400', isShare);
+      function switchRemoteTab(tab) {
+        const isShare = tab === 'share';
+        remoteDom.tabShare.className = isShare
+          ? 'py-1.5 px-2.5 rounded-lg bg-sky-500/25 border border-sky-400/50 text-sky-200 font-bold text-xs tracking-wide transition cursor-pointer'
+          : 'py-1.5 px-2.5 rounded-lg bg-transparent border border-transparent text-slate-400 hover:text-slate-200 font-bold text-xs tracking-wide transition cursor-pointer';
+        remoteDom.tabAdd.className = !isShare
+          ? 'py-1.5 px-2.5 rounded-lg bg-emerald-500/25 border border-emerald-400/50 text-emerald-200 font-bold text-xs tracking-wide transition cursor-pointer'
+          : 'py-1.5 px-2.5 rounded-lg bg-transparent border border-transparent text-slate-400 hover:text-slate-200 font-bold text-xs tracking-wide transition cursor-pointer';
 
         remoteDom.panelShare.classList.toggle('hidden', !isShare);
         remoteDom.panelShare.classList.toggle('flex', isShare);
@@ -1608,98 +1703,64 @@
       remoteDom.tabShare.addEventListener('click', () => switchRemoteTab('share'));
       remoteDom.tabAdd.addEventListener('click', () => switchRemoteTab('add'));
 
-      function updateHostStatusUi(statusText, badgeText, badgeType) {
-        remoteDom.peerStatusBadge.textContent = badgeText;
-        remoteDom.peerStatusBadge.classList.remove(
-          'bg-amber-500/15', 'text-amber-300', 'border-amber-400/30',
-          'bg-sky-500/15', 'text-sky-300', 'border-sky-400/30',
-          'bg-emerald-500/15', 'text-emerald-300', 'border-emerald-400/30',
-          'bg-rose-500/15', 'text-rose-300', 'border-rose-400/30'
-        );
-        if (badgeType === 'connected') {
-          remoteDom.peerStatusBadge.classList.add('bg-emerald-500/15', 'text-emerald-300', 'border-emerald-400/30');
-          remoteDom.hostConnInfo.innerHTML = `<span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span><span class="text-emerald-300 font-semibold">${statusText}</span>`;
-        } else if (badgeType === 'ready') {
-          remoteDom.peerStatusBadge.classList.add('bg-sky-500/15', 'text-sky-300', 'border-sky-400/30');
-          remoteDom.hostConnInfo.innerHTML = `<span class="w-2 h-2 rounded-full bg-sky-400 animate-pulse"></span><span>${statusText}</span>`;
-        } else if (badgeType === 'error') {
-          remoteDom.peerStatusBadge.classList.add('bg-rose-500/15', 'text-rose-300', 'border-rose-400/30');
-          remoteDom.hostConnInfo.innerHTML = `<span class="w-2 h-2 rounded-full bg-rose-400"></span><span class="text-rose-300">${statusText}</span>`;
-        } else {
-          remoteDom.peerStatusBadge.classList.add('bg-amber-500/15', 'text-amber-300', 'border-amber-400/30');
-          remoteDom.hostConnInfo.innerHTML = `<span class="w-2 h-2 rounded-full bg-amber-400 animate-pulse"></span><span>${statusText}</span>`;
-        }
-      }
-
-      function handleIncomingRemoteMessage(msg) {
-        if (!msg || typeof msg !== 'object') return;
-        if (msg.type === 'ctrl') {
+      function handleRemotePacket(data) {
+        if (!data || typeof data !== 'object') return;
+        if (data.type === 'control') {
           state.remoteInput.active = true;
-          state.remoteInput.steer = Math.max(-1, Math.min(1, Number(msg.steer) || 0));
-          state.remoteInput.gas = Boolean(msg.gas);
-          state.remoteInput.brake = Boolean(msg.brake);
-          triggerHorn(Boolean(msg.horn));
-        } else if (msg.type === 'action') {
-          if (msg.cmd === 'lights') cycleHeadlights();
-          else if (msg.cmd === 'wipers') cycleWiperMode();
-          else if (msg.cmd === 'start' && (state.mode === 'START' || state.mode === 'CRASHED')) {
-            startGame();
+          state.remoteInput.steer = Math.max(-1, Math.min(1, Number(data.steer) || 0));
+          state.remoteInput.gas = Boolean(data.gas);
+          state.remoteInput.brake = Boolean(data.brake);
+          if (Boolean(data.horn) !== state.hornPressed) {
+            triggerHorn(Boolean(data.horn));
           }
+        } else if (data.type === 'action') {
+          if (data.action === 'lights') cycleHeadlights();
+          else if (data.action === 'wipers') cycleWiperMode();
+          else if (data.action === 'start') {
+            if (state.mode === 'START' || state.mode === 'CRASHED') {
+              startGame();
+            } else if (state.pausedBySettings) {
+              closeSettingsModal();
+            }
+          }
+        } else if (data.type === 'telemetry' && remoteLink.isControllerMode) {
+          remoteDom.telSpeed.textContent = String(data.speed ?? 0);
+          remoteDom.telGear.textContent = String(data.gear ?? 'P');
         }
       }
 
-      function onRemoteControllerPaired(statusLabel = 'Mobile controller paired & active!') {
-        state.remoteInput.active = true;
-        ui.hudRemoteBadge.classList.remove('hidden');
-        ui.hudRemoteBadge.classList.add('flex');
-        updateHostStatusUi(statusLabel, 'LINKED', 'connected');
-        showToast('PHONE CONTROLLER CONNECTED!', 'text-emerald-300 border-emerald-400/50');
-        if (state.pausedBySettings) {
-          closeSettingsModal();
-        }
-        if (state.mode === 'START') {
-          startGame();
-        }
-      }
-
-      function onRemoteControllerUnpaired() {
-        state.remoteInput.active = false;
-        state.remoteInput.steer = 0;
-        state.remoteInput.gas = false;
-        state.remoteInput.brake = false;
-        triggerHorn(false);
-        ui.hudRemoteBadge.classList.add('hidden');
-        ui.hudRemoteBadge.classList.remove('flex');
-        updateHostStatusUi('Controller disconnected. Waiting for code...', 'READY', 'ready');
-        showToast('PHONE CONTROLLER DISCONNECTED', 'text-amber-300 border-amber-400/40');
-      }
-
-      function enableLocalChannelFallback(code, reasonNote) {
-        remoteLink.transportMode = 'local';
+      function setupLocalBroadcastChannel(code, isHost) {
         if (remoteLink.localBus) {
           try { remoteLink.localBus.close(); } catch (e) {}
+          remoteLink.localBus = null;
         }
-        if (typeof BroadcastChannel !== 'undefined') {
-          const ch = new BroadcastChannel(`drd-highway-local-${code}`);
-          remoteLink.localBus = ch;
-          ch.onmessage = (ev) => {
-            const msg = ev.data;
-            if (!msg || typeof msg !== 'object') return;
-            if (msg.type === 'hello') {
-              ch.postMessage({ type: 'welcome', code });
-              onRemoteControllerPaired('Local tab/window controller paired!');
-            } else if (msg.type === 'bye') {
-              onRemoteControllerUnpaired();
-            } else {
-              handleIncomingRemoteMessage(msg);
-            }
-          };
-        }
-        updateHostStatusUi(
-          reasonNote || 'Ready! Open this URL in another tab/window or deploy externally for phone Wi-Fi.',
-          'READY (LOCAL)',
-          'ready'
-        );
+        if (typeof BroadcastChannel === 'undefined') return;
+        const bus = new BroadcastChannel(`mrhs_local_${code}`);
+        remoteLink.localBus = bus;
+        bus.onmessage = (ev) => {
+          const msg = ev.data;
+          if (!msg) return;
+          if (isHost && msg.type === 'hello') {
+            state.remoteInput.active = true;
+            ui.hudRemoteBadge.classList.remove('hidden');
+            ui.hudRemoteBadge.classList.add('flex');
+            remoteDom.hostConnInfo.innerHTML = '<span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span><span class="text-emerald-300 font-semibold">Mobile controller linked!</span>';
+            bus.postMessage({ type: 'welcome' });
+            showToast('PHONE CONTROLLER LINKED!', 'text-emerald-300 border-emerald-400/50');
+          } else if (!isHost && msg.type === 'welcome') {
+            enterMobileControllerDeck(code);
+          } else {
+            handleRemotePacket(msg);
+          }
+        };
+      }
+
+      function activateLocalFallbackHost(code) {
+        remoteLink.transportMode = 'local';
+        remoteDom.peerStatusBadge.textContent = 'LOCAL READY';
+        remoteDom.peerStatusBadge.className = 'font-mono-num text-[10px] font-bold px-2 py-0.5 rounded-full bg-sky-500/15 text-sky-300 border border-sky-400/30';
+        remoteDom.hostConnInfo.innerHTML = '<span class="w-2 h-2 rounded-full bg-sky-400"></span><span>Code ready (Open on web/HTTPS for cross-phone link).</span>';
+        setupLocalBroadcastChannel(code, true);
       }
 
       function initHostPeer(retriesLeft = 4) {
@@ -1707,113 +1768,120 @@
           try { remoteLink.peer.destroy(); } catch (e) {}
           remoteLink.peer = null;
         }
-        if (remoteLink.localBus) {
-          try { remoteLink.localBus.close(); } catch (e) {}
-          remoteLink.localBus = null;
-        }
-
         const code = generateUniqueFourDigitCode();
         remoteLink.hostCode = code;
         remoteDom.hostCodeText.textContent = code;
-        updateHostStatusUi('Generating unique room code...', 'CONNECTING', 'wait');
+        remoteDom.peerStatusBadge.textContent = 'CONNECTING...';
+        remoteDom.peerStatusBadge.className = 'font-mono-num text-[10px] font-bold px-2 py-0.5 rounded-full bg-amber-500/15 text-amber-300 border border-amber-400/30';
+        remoteDom.hostConnInfo.innerHTML = '<span class="w-2 h-2 rounded-full bg-slate-500"></span><span>Waiting for mobile controller to connect...</span>';
+
+        setupLocalBroadcastChannel(code, true);
 
         if (typeof Peer === 'undefined') {
-          enableLocalChannelFallback(code, 'Ready (local mode — open a 2nd tab with this code to test).');
+          activateLocalFallbackHost(code);
           return;
         }
 
         try {
-          const peerId = `drd-highway-host-${code}`;
-          const peer = new Peer(peerId, { debug: 0 });
+          const peer = new Peer(`mrhs-host-${code}`, { debug: 0 });
           remoteLink.peer = peer;
-          remoteLink.transportMode = 'webrtc';
 
           peer.on('open', () => {
-            updateHostStatusUi('Waiting for mobile controller to connect...', 'READY', 'ready');
+            remoteLink.transportMode = 'webrtc';
+            remoteDom.peerStatusBadge.textContent = 'ONLINE';
+            remoteDom.peerStatusBadge.className = 'font-mono-num text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-400/30';
           });
 
           peer.on('connection', (conn) => {
-            if (remoteLink.conn && remoteLink.conn.open) {
-              try { remoteLink.conn.close(); } catch (e) {}
-            }
             remoteLink.conn = conn;
-
             conn.on('open', () => {
-              onRemoteControllerPaired('Mobile controller paired & active!');
+              state.remoteInput.active = true;
+              ui.hudRemoteBadge.classList.remove('hidden');
+              ui.hudRemoteBadge.classList.add('flex');
+              remoteDom.hostConnInfo.innerHTML = '<span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span><span class="text-emerald-300 font-semibold">Phone controller connected!</span>';
+              showToast('PHONE CONTROLLER LINKED!', 'text-emerald-300 border-emerald-400/50');
             });
-
-            conn.on('data', handleIncomingRemoteMessage);
-            conn.on('close', onRemoteControllerUnpaired);
-            conn.on('error', onRemoteControllerUnpaired);
+            conn.on('data', handleRemotePacket);
+            conn.on('close', () => {
+              state.remoteInput.active = false;
+              state.remoteInput.steer = 0;
+              state.remoteInput.gas = false;
+              state.remoteInput.brake = false;
+              ui.hudRemoteBadge.classList.add('hidden');
+              ui.hudRemoteBadge.classList.remove('flex');
+              remoteDom.hostConnInfo.innerHTML = '<span class="w-2 h-2 rounded-full bg-rose-400"></span><span class="text-rose-300">Phone disconnected. Waiting...</span>';
+            });
           });
 
           peer.on('error', (err) => {
             if (err && err.type === 'unavailable-id' && retriesLeft > 0) {
               initHostPeer(retriesLeft - 1);
             } else {
-              enableLocalChannelFallback(code, 'Canvas sandbox blocks external WebSocket — local tab pairing active!');
+              activateLocalFallbackHost(code);
             }
           });
-        } catch (wsErr) {
-          enableLocalChannelFallback(code, 'Sandbox mode: open this page in a 2nd tab & enter code to test!');
+        } catch (err) {
+          activateLocalFallbackHost(code);
         }
       }
 
+      remoteDom.btnRegenCode.addEventListener('click', () => {
+        initHostPeer(4);
+        showToast('NEW CODE GENERATED', 'text-sky-300 border-sky-400/40');
+      });
+
       remoteDom.btnCopyCode.addEventListener('click', () => {
-        if (!remoteLink.hostCode) return;
+        const code = remoteLink.hostCode;
+        if (!code) return;
         const temp = document.createElement('textarea');
-        temp.value = remoteLink.hostCode;
+        temp.value = code;
         document.body.appendChild(temp);
         temp.select();
         try { document.execCommand('copy'); } catch (e) {}
         document.body.removeChild(temp);
-        showToast(`CODE ${remoteLink.hostCode} COPIED`, 'text-sky-300 border-sky-400/40');
-      });
-
-      remoteDom.btnRegenCode.addEventListener('click', () => {
-        initHostPeer(4);
+        showToast(`CODE ${code} COPIED`, 'text-sky-300 border-sky-400/40');
       });
 
       function sendRemoteControlPacket() {
         if (!remoteLink.isControllerMode) return;
-        const combinedSteer = remoteLink.gyroEnabled
-          ? Math.max(-1, Math.min(1, remoteLink.gyroSteer + remoteLink.touchSteer))
-          : remoteLink.touchSteer;
-
-        const payload = {
-          type: 'ctrl',
-          steer: Number(combinedSteer.toFixed(3)),
-          gas: remoteLink.gas,
+        const steerVal = remoteLink.steerMode === 'buttons'
+          ? ((remoteLink.btnRight ? 1 : 0) - (remoteLink.btnLeft ? 1 : 0))
+          : (remoteLink.steerMode === 'tilt' ? remoteLink.gyroSteer : remoteLink.touchSteer);
+        const gasVal = remoteLink.autoRace ? !remoteLink.brake : remoteLink.gas;
+        const packet = {
+          type: 'control',
+          steer: Number(steerVal.toFixed(3)),
+          gas: gasVal,
           brake: remoteLink.brake,
           horn: remoteLink.horn
         };
-
         if (remoteLink.conn && remoteLink.conn.open) {
-          try { remoteLink.conn.send(payload); } catch (e) {}
+          try { remoteLink.conn.send(packet); } catch (e) {}
         } else if (remoteLink.localBus) {
-          try { remoteLink.localBus.postMessage(payload); } catch (e) {}
+          try { remoteLink.localBus.postMessage(packet); } catch (e) {}
         }
       }
 
-      function sendRemoteActionPacket(cmd) {
+      function sendRemoteActionPacket(action) {
         if (!remoteLink.isControllerMode) return;
-        const payload = { type: 'action', cmd };
+        const packet = { type: 'action', action };
         if (remoteLink.conn && remoteLink.conn.open) {
-          try { remoteLink.conn.send(payload); } catch (e) {}
+          try { remoteLink.conn.send(packet); } catch (e) {}
         } else if (remoteLink.localBus) {
-          try { remoteLink.localBus.postMessage(payload); } catch (e) {}
+          try { remoteLink.localBus.postMessage(packet); } catch (e) {}
         }
       }
 
       function enterMobileControllerDeck(code) {
         remoteLink.isControllerMode = true;
-        closeSettingsModal();
-        ui.overlayStart.classList.add('hidden');
-        ui.portraitBlocker.classList.add('hidden');
-        ui.portraitBlocker.classList.remove('flex');
         remoteDom.codeDisplay.textContent = `#${code}`;
         remoteDom.controllerUi.classList.remove('hidden');
         remoteDom.controllerUi.classList.add('flex');
+        ui.overlaySettings.classList.add('hidden');
+        ui.overlaySettings.classList.remove('flex');
+        ui.overlayStart.classList.add('hidden');
+        ui.portraitBlocker.classList.add('hidden');
+        ui.portraitBlocker.classList.remove('flex');
         document.documentElement.requestFullscreen?.().catch(() => {});
         screen.orientation?.lock?.('landscape').catch(() => {});
       }
@@ -1824,312 +1892,294 @@
         remoteLink.brake = false;
         remoteLink.horn = false;
         remoteLink.touchSteer = 0;
+        remoteLink.btnLeft = false;
+        remoteLink.btnRight = false;
         remoteLink.gyroSteer = 0;
+        sendRemoteControlPacket();
         if (remoteLink.conn) {
           try { remoteLink.conn.close(); } catch (e) {}
           remoteLink.conn = null;
         }
         if (remoteLink.localBus) {
-          try {
-            remoteLink.localBus.postMessage({ type: 'bye' });
-            remoteLink.localBus.close();
-          } catch (e) {}
+          try { remoteLink.localBus.close(); } catch (e) {}
           remoteLink.localBus = null;
         }
         remoteDom.controllerUi.classList.add('hidden');
         remoteDom.controllerUi.classList.remove('flex');
+        remoteDom.settingsModal.classList.add('hidden');
+        remoteDom.settingsModal.classList.remove('flex');
         checkOrientation();
-        if (state.mode === 'START') {
-          ui.overlayStart.classList.remove('hidden');
-        }
-        initHostPeer(4);
       }
 
-      function connectViaLocalBroadcastFallback(cleanCode) {
-        if (typeof BroadcastChannel === 'undefined') {
-          remoteDom.btnConnectCode.disabled = false;
-          remoteDom.joinStatus.textContent = 'WebSocket blocked in Canvas preview. Export HTML to connect phone.';
-          remoteDom.joinStatus.className = 'text-[11px] text-amber-300 font-semibold';
-          return;
-        }
-        const ch = new BroadcastChannel(`drd-highway-local-${cleanCode}`);
-        remoteLink.localBus = ch;
-        let answered = false;
-
-        ch.onmessage = (ev) => {
-          const msg = ev.data;
-          if (!msg || typeof msg !== 'object') return;
-          if (msg.type === 'welcome' && !answered) {
-            answered = true;
-            remoteDom.btnConnectCode.disabled = false;
-            remoteDom.joinStatus.textContent = `Connected to #${cleanCode} (Local Tab)!`;
-            remoteDom.joinStatus.className = 'text-[11px] text-emerald-400 font-semibold';
-            enterMobileControllerDeck(cleanCode);
-            sendRemoteControlPacket();
-          } else if (msg.type === 'telemetry') {
-            remoteDom.telSpeed.textContent = String(msg.speed || 0);
-            remoteDom.telGear.textContent = msg.gear || 'P';
-          }
-        };
-
-        ch.postMessage({ type: 'hello', code: cleanCode });
-        setTimeout(() => {
-          if (!answered) {
-            remoteDom.btnConnectCode.disabled = false;
-            remoteDom.joinStatus.textContent = `Code #${cleanCode} not found. Open host in another tab or deploy HTML for phone.`;
-            remoteDom.joinStatus.className = 'text-[11px] text-rose-400 font-semibold';
-          }
-        }, 1800);
-      }
-
-      function connectToHostWithCode(rawCode) {
-        const cleanCode = String(rawCode || '').replace(/\D/g, '').slice(0, 4);
-        if (cleanCode.length !== 4) {
+      function connectToHostCode() {
+        const rawCode = (remoteDom.inputJoinCode.value || '').replace(/\D/g, '').slice(0, 4);
+        if (rawCode.length !== 4) {
           remoteDom.joinStatus.textContent = 'Please enter a valid 4-digit code.';
-          remoteDom.joinStatus.className = 'text-[11px] text-rose-400 font-semibold';
+          remoteDom.joinStatus.className = 'text-[11px] text-rose-400';
           return;
         }
-        if (typeof Peer === 'undefined') {
-          connectViaLocalBroadcastFallback(cleanCode);
-          return;
+        remoteDom.joinStatus.textContent = `Connecting to #${rawCode}...`;
+        remoteDom.joinStatus.className = 'text-[11px] text-sky-300';
+
+        setupLocalBroadcastChannel(rawCode, false);
+        if (remoteLink.localBus) {
+          try { remoteLink.localBus.postMessage({ type: 'hello' }); } catch (e) {}
         }
 
-        remoteDom.joinStatus.textContent = `Connecting to PC #${cleanCode}...`;
-        remoteDom.joinStatus.className = 'text-[11px] text-sky-300 font-semibold';
-        remoteDom.btnConnectCode.disabled = true;
-
-        if (remoteLink.peer) {
-          try { remoteLink.peer.destroy(); } catch (e) {}
-        }
+        if (typeof Peer === 'undefined') return;
 
         try {
+          if (remoteLink.peer) {
+            try { remoteLink.peer.destroy(); } catch (e) {}
+          }
           const clientPeer = new Peer(undefined, { debug: 0 });
           remoteLink.peer = clientPeer;
-
           clientPeer.on('open', () => {
-            const conn = clientPeer.connect(`drd-highway-host-${cleanCode}`, { reliable: false });
+            const conn = clientPeer.connect(`mrhs-host-${rawCode}`, { reliable: true });
             remoteLink.conn = conn;
-
-            const timeout = setTimeout(() => {
-              if (!conn.open) {
-                connectViaLocalBroadcastFallback(cleanCode);
-              }
-            }, 4500);
-
             conn.on('open', () => {
-              clearTimeout(timeout);
-              remoteDom.btnConnectCode.disabled = false;
-              remoteDom.joinStatus.textContent = `Connected to #${cleanCode}!`;
-              remoteDom.joinStatus.className = 'text-[11px] text-emerald-400 font-semibold';
-              enterMobileControllerDeck(cleanCode);
-              sendRemoteControlPacket();
+              remoteDom.joinStatus.textContent = `Connected to #${rawCode}!`;
+              remoteDom.joinStatus.className = 'text-[11px] text-emerald-400';
+              enterMobileControllerDeck(rawCode);
             });
-
-            conn.on('data', (msg) => {
-              if (!msg || typeof msg !== 'object') return;
-              if (msg.type === 'telemetry') {
-                remoteDom.telSpeed.textContent = String(msg.speed || 0);
-                remoteDom.telGear.textContent = msg.gear || 'P';
-              }
-            });
-
-            conn.on('close', () => {
-              if (remoteLink.isControllerMode) {
-                exitMobileControllerDeck();
-                showToast('PC HOST DISCONNECTED', 'text-rose-300 border-rose-400/50');
-              }
-            });
-
+            conn.on('data', handleRemotePacket);
+            conn.on('close', exitMobileControllerDeck);
             conn.on('error', () => {
-              clearTimeout(timeout);
-              connectViaLocalBroadcastFallback(cleanCode);
+              remoteDom.joinStatus.textContent = 'Connection failed. Check code & try again.';
+              remoteDom.joinStatus.className = 'text-[11px] text-rose-400';
             });
           });
-
           clientPeer.on('error', () => {
-            connectViaLocalBroadcastFallback(cleanCode);
+            remoteDom.joinStatus.textContent = 'Could not reach host code. Verify PC screen code.';
+            remoteDom.joinStatus.className = 'text-[11px] text-rose-400';
           });
-        } catch (wsErr) {
-          connectViaLocalBroadcastFallback(cleanCode);
+        } catch (err) {
+          remoteDom.joinStatus.textContent = 'Network blocked in preview; using local tab link.';
         }
       }
 
-      remoteDom.btnConnectCode.addEventListener('click', () => {
-        connectToHostWithCode(remoteDom.inputJoinCode.value);
-      });
+      remoteDom.btnConnectCode.addEventListener('click', connectToHostCode);
       remoteDom.inputJoinCode.addEventListener('keydown', (e) => {
-        if (e.key === 'Enter') connectToHostWithCode(remoteDom.inputJoinCode.value);
+        if (e.key === 'Enter') connectToHostCode();
       });
 
-      // Rotary Touch Steering Wheel Logic on Mobile Controller Deck
-      function updateWheelVisualAndSend(normSteer) {
-        remoteLink.touchSteer = Math.max(-1, Math.min(1, normSteer));
-        const deg = remoteLink.touchSteer * 110;
-        remoteDom.wheelSvg.style.transform = `rotate(${deg}deg)`;
+      function enablePhoneTiltSensor() {
+        if (typeof DeviceOrientationEvent !== 'undefined' && typeof DeviceOrientationEvent.requestPermission === 'function') {
+          DeviceOrientationEvent.requestPermission().then((res) => {
+            if (res === 'granted') remoteLink.gyroEnabled = true;
+          }).catch(() => {});
+        } else {
+          remoteLink.gyroEnabled = true;
+        }
+      }
+
+      window.addEventListener('deviceorientation', (e) => {
+        if (!remoteLink.isControllerMode || remoteLink.steerMode !== 'tilt') return;
+        const isLandscape = window.innerWidth >= window.innerHeight;
+        const rawTilt = isLandscape ? (e.beta || 0) : (e.gamma || 0);
+        const clamped = Math.max(-38, Math.min(38, rawTilt));
+        const normalized = Math.abs(clamped) < 2.5 ? 0 : clamped / 38;
+        remoteLink.gyroSteer = normalized;
+        remoteDom.wheelSvg.style.transform = `rotate(${normalized * 125}deg)`;
+        sendRemoteControlPacket();
+      });
+
+      function setRemoteSteerMode(mode) {
+        remoteLink.steerMode = mode;
+        remoteLink.touchSteer = 0;
+        remoteLink.btnLeft = false;
+        remoteLink.btnRight = false;
+        remoteLink.gyroSteer = 0;
+        remoteDom.wheelSvg.style.transform = 'rotate(0deg)';
+
+        const showWheel = mode === 'wheel' || mode === 'tilt';
+        remoteDom.wheelContainer.classList.toggle('hidden', !showWheel);
+        remoteDom.wheelContainer.classList.toggle('flex', showWheel);
+        remoteDom.buttonsContainer.classList.toggle('hidden', mode !== 'buttons');
+        remoteDom.buttonsContainer.classList.toggle('flex', mode === 'buttons');
+
+        if (mode === 'tilt') {
+          enablePhoneTiltSensor();
+          remoteDom.wheelCaption.textContent = 'Tilt Phone Left / Right';
+          remoteDom.steerModeHint.textContent = 'Tilt your phone like a steering wheel — the wheel and car turn together.';
+        } else if (mode === 'buttons') {
+          remoteDom.steerModeHint.textContent = 'Tap Left and Right arrow buttons to steer.';
+        } else {
+          remoteDom.wheelCaption.textContent = 'Drag Wheel to Steer';
+          remoteDom.steerModeHint.textContent = 'Rotate the on-screen steering wheel with your thumb.';
+        }
+
+        document.querySelectorAll('.remote-steer-mode-btn').forEach((btn) => {
+          const active = btn.dataset.steerMode === mode;
+          btn.classList.toggle('bg-sky-500/25', active);
+          btn.classList.toggle('border-sky-400', active);
+          btn.classList.toggle('text-sky-200', active);
+          btn.classList.toggle('bg-white/5', !active);
+          btn.classList.toggle('border-white/10', !active);
+          btn.classList.toggle('text-slate-400', !active);
+        });
         sendRemoteControlPacket();
       }
 
-      function handleWheelPointer(clientX, clientY) {
+      function setRemoteAutoRace(autoOn) {
+        remoteLink.autoRace = Boolean(autoOn);
+        remoteLink.gas = false;
+        remoteDom.btnGas.classList.toggle('hidden', remoteLink.autoRace);
+        remoteDom.btnGas.classList.toggle('flex', !remoteLink.autoRace);
+        remoteDom.autoRaceBadge.classList.toggle('hidden', !remoteLink.autoRace);
+        remoteDom.accelModeHint.textContent = remoteLink.autoRace
+          ? 'Car accelerates automatically! Only BRAKE pedal stays on screen.'
+          : 'Hold RACE pedal to accelerate manually.';
+
+        document.querySelectorAll('.remote-accel-mode-btn').forEach((btn) => {
+          const active = (btn.dataset.accelMode === 'auto') === remoteLink.autoRace;
+          btn.classList.toggle('bg-emerald-500/25', active);
+          btn.classList.toggle('border-emerald-400', active);
+          btn.classList.toggle('text-emerald-200', active);
+          btn.classList.toggle('bg-white/5', !active);
+          btn.classList.toggle('border-white/10', !active);
+          btn.classList.toggle('text-slate-400', !active);
+        });
+        sendRemoteControlPacket();
+      }
+
+      document.getElementById('remote-btn-settings').addEventListener('click', () => {
+        remoteDom.settingsModal.classList.remove('hidden');
+        remoteDom.settingsModal.classList.add('flex');
+      });
+      document.getElementById('remote-settings-close').addEventListener('click', () => {
+        remoteDom.settingsModal.classList.add('hidden');
+        remoteDom.settingsModal.classList.remove('flex');
+      });
+      document.getElementById('remote-settings-done').addEventListener('click', () => {
+        remoteDom.settingsModal.classList.add('hidden');
+        remoteDom.settingsModal.classList.remove('flex');
+      });
+
+      document.querySelectorAll('.remote-steer-mode-btn').forEach((btn) => {
+        btn.addEventListener('click', () => setRemoteSteerMode(btn.dataset.steerMode));
+      });
+      document.querySelectorAll('.remote-accel-mode-btn').forEach((btn) => {
+        btn.addEventListener('click', () => setRemoteAutoRace(btn.dataset.accelMode === 'auto'));
+      });
+
+      function updateWheelFromPointer(clientX, clientY) {
+        if (remoteLink.steerMode !== 'wheel') return;
         const rect = remoteDom.wheelZone.getBoundingClientRect();
         const cx = rect.left + rect.width * 0.5;
         const cy = rect.top + rect.height * 0.5;
         const angleRad = Math.atan2(clientX - cx, -(clientY - cy));
-        const norm = Math.max(-1, Math.min(1, angleRad / 1.35));
-        updateWheelVisualAndSend(norm);
+        const deg = Math.max(-135, Math.min(135, (angleRad * 180) / Math.PI));
+        remoteLink.wheelAngle = deg;
+        remoteLink.touchSteer = deg / 135;
+        remoteDom.wheelSvg.style.transform = `rotate(${deg}deg)`;
+        sendRemoteControlPacket();
       }
 
-      remoteDom.wheelZone.addEventListener('pointerdown', (e) => {
+      function releaseWheelToCenter() {
+        if (remoteLink.steerMode !== 'wheel') return;
+        remoteLink.wheelDragging = false;
+        remoteLink.wheelAngle = 0;
+        remoteLink.touchSteer = 0;
+        remoteDom.wheelSvg.style.transform = 'rotate(0deg)';
+        sendRemoteControlPacket();
+      }
+
+      remoteDom.wheelZone.addEventListener('touchstart', (e) => {
+        if (remoteLink.steerMode !== 'wheel') return;
         e.preventDefault();
         remoteLink.wheelDragging = true;
-        handleWheelPointer(e.clientX, e.clientY);
-      });
-      window.addEventListener('pointermove', (e) => {
-        if (!remoteLink.wheelDragging) return;
-        handleWheelPointer(e.clientX, e.clientY);
-      });
-      const releaseRemoteWheel = () => {
-        if (!remoteLink.wheelDragging) return;
-        remoteLink.wheelDragging = false;
-        updateWheelVisualAndSend(0);
-      };
-      window.addEventListener('pointerup', releaseRemoteWheel);
-      window.addEventListener('pointercancel', releaseRemoteWheel);
+        if (e.touches[0]) updateWheelFromPointer(e.touches[0].clientX, e.touches[0].clientY);
+      }, { passive: false });
+      remoteDom.wheelZone.addEventListener('touchmove', (e) => {
+        if (!remoteLink.wheelDragging || remoteLink.steerMode !== 'wheel') return;
+        e.preventDefault();
+        if (e.touches[0]) updateWheelFromPointer(e.touches[0].clientX, e.touches[0].clientY);
+      }, { passive: false });
+      remoteDom.wheelZone.addEventListener('touchend', releaseWheelToCenter, { passive: false });
+      remoteDom.wheelZone.addEventListener('touchcancel', releaseWheelToCenter, { passive: false });
 
-      // Optional Tilt (DeviceOrientation Gyroscope) Steering
-      window.addEventListener('deviceorientation', (e) => {
-        if (!remoteLink.isControllerMode || !remoteLink.gyroEnabled) return;
-        const isLandscape = window.innerWidth >= window.innerHeight;
-        const rawTilt = isLandscape ? (e.beta || 0) : (e.gamma || 0);
-        const norm = Math.max(-1, Math.min(1, rawTilt / 28));
-        remoteLink.gyroSteer = Math.abs(norm) < 0.06 ? 0 : norm;
-        if (!remoteLink.wheelDragging) {
-          remoteDom.wheelSvg.style.transform = `rotate(${remoteLink.gyroSteer * 110}deg)`;
-        }
-        sendRemoteControlPacket();
+      remoteDom.wheelZone.addEventListener('mousedown', (e) => {
+        if (remoteLink.steerMode !== 'wheel') return;
+        remoteLink.wheelDragging = true;
+        updateWheelFromPointer(e.clientX, e.clientY);
+      });
+      window.addEventListener('mousemove', (e) => {
+        if (remoteLink.wheelDragging) updateWheelFromPointer(e.clientX, e.clientY);
+      });
+      window.addEventListener('mouseup', () => {
+        if (remoteLink.wheelDragging) releaseWheelToCenter();
       });
 
-      remoteDom.btnGyro.addEventListener('click', async () => {
-        if (!remoteLink.gyroEnabled) {
-          if (typeof DeviceOrientationEvent !== 'undefined' && typeof DeviceOrientationEvent.requestPermission === 'function') {
-            try {
-              const perm = await DeviceOrientationEvent.requestPermission();
-              if (perm !== 'granted') return;
-            } catch (e) {
-              return;
-            }
-          }
-          remoteLink.gyroEnabled = true;
-          remoteDom.btnGyro.textContent = 'TILT: ON';
-          remoteDom.btnGyro.classList.add('bg-sky-500/25', 'border-sky-400/50', 'text-sky-200');
-        } else {
-          remoteLink.gyroEnabled = false;
-          remoteLink.gyroSteer = 0;
-          remoteDom.btnGyro.textContent = 'TILT: OFF';
-          remoteDom.btnGyro.classList.remove('bg-sky-500/25', 'border-sky-400/50', 'text-sky-200');
-          if (!remoteLink.wheelDragging) remoteDom.wheelSvg.style.transform = 'rotate(0deg)';
-          sendRemoteControlPacket();
-        }
-      });
-
-      function bindRemoteHold(id, propName) {
+      function bindRemoteHoldBtn(id, onPress, onRelease) {
         const el = document.getElementById(id);
         if (!el) return;
-        const down = (e) => {
-          e.preventDefault();
-          remoteLink[propName] = true;
-          sendRemoteControlPacket();
-        };
-        const up = (e) => {
-          if (e) e.preventDefault();
-          remoteLink[propName] = false;
-          sendRemoteControlPacket();
-        };
-        el.addEventListener('pointerdown', down);
-        el.addEventListener('pointerup', up);
-        el.addEventListener('pointerleave', up);
-        el.addEventListener('pointercancel', up);
+        const down = (e) => { e.preventDefault(); onPress(); sendRemoteControlPacket(); };
+        const up = (e) => { if (e) e.preventDefault(); onRelease(); sendRemoteControlPacket(); };
+        el.addEventListener('touchstart', down, { passive: false });
+        el.addEventListener('touchend', up, { passive: false });
+        el.addEventListener('touchcancel', up, { passive: false });
+        el.addEventListener('mousedown', down);
+        el.addEventListener('mouseup', up);
+        el.addEventListener('mouseleave', up);
       }
 
-      bindRemoteHold('remote-btn-gas', 'gas');
-      bindRemoteHold('remote-btn-brake', 'brake');
-      bindRemoteHold('remote-btn-horn', 'horn');
+      bindRemoteHoldBtn('remote-btn-steer-left', () => { remoteLink.btnLeft = true; }, () => { remoteLink.btnLeft = false; });
+      bindRemoteHoldBtn('remote-btn-steer-right', () => { remoteLink.btnRight = true; }, () => { remoteLink.btnRight = false; });
+      bindRemoteHoldBtn('remote-btn-gas', () => { remoteLink.gas = true; }, () => { remoteLink.gas = false; });
+      bindRemoteHoldBtn('remote-btn-brake', () => { remoteLink.brake = true; }, () => { remoteLink.brake = false; });
+      bindRemoteHoldBtn('remote-btn-horn', () => { remoteLink.horn = true; }, () => { remoteLink.horn = false; });
+
+      setRemoteSteerMode('wheel');
+      setRemoteAutoRace(false);
 
       document.getElementById('remote-btn-lights').addEventListener('click', () => sendRemoteActionPacket('lights'));
       document.getElementById('remote-btn-wipers').addEventListener('click', () => sendRemoteActionPacket('wipers'));
       document.getElementById('remote-btn-start-engine').addEventListener('click', () => sendRemoteActionPacket('start'));
       document.getElementById('remote-btn-disconnect').addEventListener('click', exitMobileControllerDeck);
 
-      // Periodic heartbeat while controller is active so inputs stay rock-solid
-      setInterval(() => {
-        if (remoteLink.isControllerMode && ((remoteLink.conn && remoteLink.conn.open) || remoteLink.localBus)) {
-          sendRemoteControlPacket();
-        }
-      }, 65);
-
-      // Initialize unique 4-digit host code on every browser load
       initHostPeer(4);
 
       // =========================================================================
-      // 3. THREE.JS SCENE, RENDERER & EXPONENTIAL MIDNIGHT FOG
+      // 3. THREE.JS SCENE, CAMERA, RENDERER & DARK RAIN ATMOSPHERE
       // =========================================================================
       const container = document.getElementById('canvas-container');
       const scene = new THREE.Scene();
       scene.background = new THREE.Color(0x020306);
       scene.fog = new THREE.FogExp2(0x020306, 0.0115);
 
-      const camera = new THREE.PerspectiveCamera(
-        62,
-        window.innerWidth / window.innerHeight,
-        0.02,
-        360
-      );
-      const CABIN_EYE_Y = 1.22;
-      const CABIN_EYE_Z = 0.22;
-      camera.position.set(state.playerX, CABIN_EYE_Y, CABIN_EYE_Z);
+      const CABIN_EYE_Y = 1.135;
+      const CABIN_EYE_Z = -0.14;
+
+      const camera = new THREE.PerspectiveCamera(64, window.innerWidth / window.innerHeight, 0.05, 360);
+      camera.position.set(1.8, CABIN_EYE_Y, CABIN_EYE_Z);
 
       const renderer = new THREE.WebGLRenderer({
         antialias: !state.isTouchDevice,
-        powerPreference: 'high-performance'
+        powerPreference: 'high-performance',
+        stencil: false
       });
-      renderer.outputEncoding = THREE.sRGBEncoding;
-      renderer.setSize(window.innerWidth, window.innerHeight);
       renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, state.isTouchDevice ? 1.5 : 2));
+      renderer.setSize(window.innerWidth, window.innerHeight);
       renderer.toneMapping = THREE.ACESFilmicToneMapping;
-      renderer.toneMappingExposure = 1.18;
+      renderer.toneMappingExposure = 1.15;
+      renderer.outputEncoding = THREE.sRGBEncoding;
       container.appendChild(renderer.domElement);
 
-      (function buildNightEnvironment() {
+      (function buildNightReflectionEnv() {
         try {
-          if (!THREE.PMREMGenerator) return;
           const envScene = new THREE.Scene();
-          const R = 60;
-          const dome = new THREE.SphereGeometry(R, 48, 24);
-          const pa = dome.attributes.position;
-          const cols = new Float32Array(pa.count * 3);
-          for (let i = 0; i < pa.count; i++) {
-            const h = pa.getY(i) / R;
-            let r, g, b;
-            if (h >= 0) {
-              const t = Math.pow(h, 0.5);
-              r = 0.050 + (0.004 - 0.050) * t; g = 0.046 + (0.007 - 0.046) * t; b = 0.060 + (0.016 - 0.060) * t;
-            } else {
-              const t = Math.pow(-h, 0.5);
-              r = 0.030 + (0.003 - 0.030) * t; g = 0.030 + (0.004 - 0.030) * t; b = 0.036 + (0.006 - 0.036) * t;
-            }
-            cols[i * 3] = r; cols[i * 3 + 1] = g; cols[i * 3 + 2] = b;
-          }
-          dome.setAttribute('color', new THREE.BufferAttribute(cols, 3));
-          envScene.add(new THREE.Mesh(dome, new THREE.MeshBasicMaterial({ vertexColors: true, side: THREE.BackSide })));
-          const panel = (w, h, hex, k, x, y, z) => {
+          envScene.background = new THREE.Color(0x020408);
+          const panel = (w, h, col, em, x, y, z) => {
             const m = new THREE.Mesh(
               new THREE.PlaneGeometry(w, h),
-              new THREE.MeshBasicMaterial({ color: new THREE.Color(hex).multiplyScalar(k), side: THREE.DoubleSide })
+              new THREE.MeshBasicMaterial({ color: new THREE.Color(col).multiplyScalar(em), side: THREE.DoubleSide })
             );
             m.position.set(x, y, z);
             m.lookAt(0, 0, 0);
             envScene.add(m);
           };
-          panel(26, 6, 0xffa347, 0.35, -42, 5, -30);
+          panel(12, 4, 0xffffff, 0.85, -34, 8, -42);
           panel(10, 3, 0xdfeaff, 0.65, 36, 6, -38);
           panel(40, 5, 0xbcd4ff, 0.14, 0, 46, -10);
           panel(18, 3, 0xff3b30, 0.28, 0, 4, 48);
